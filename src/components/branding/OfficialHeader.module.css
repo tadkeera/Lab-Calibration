@@ -1,0 +1,134 @@
+.root {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  color: #0e1424;
+  border-bottom: 1px solid rgba(14, 20, 36, 0.1);
+}
+
+/* ---------- Layout shared by both variants ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  min-height: var(--lh-bar-height);
+  padding-inline: var(--lh-bar-padding-inline, 16px);
+  background: var(--brand-navy);
+  color: #ffffff;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--lh-column-gap);
+  padding: var(--lh-padding-block) var(--lh-padding-inline);
+  /* The letterhead keeps its official arrangement (English left, Arabic right)
+     regardless of the interface direction. */
+  direction: ltr;
+}
+
+.english,
+.arabic {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--lh-font-size);
+  letter-spacing: 0.005em;
+}
+
+.english p,
+.arabic p {
+  margin: 0;
+}
+
+.english {
+  text-align: left;
+  font-family: var(--font-latin);
+  line-height: 1.3;
+}
+
+.arabic {
+  text-align: right;
+  font-family: var(--font-kufi);
+  line-height: 1.5;
+}
+
+.emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem img {
+  display: block;
+  width: auto;
+  height: var(--lh-emblem-height);
+}
+
+.rule {
+  height: var(--lh-rule-height);
+  margin: 0 var(--lh-padding-inline);
+  background: var(--brand-teal);
+  border-radius: 2px;
+}
+
+/* ---------- Compact: application header ---------- */
+
+.compact .container {
+  --lh-bar-height: 46px;
+  --lh-padding-block: 10px 9px;
+  --lh-padding-inline: 24px;
+  --lh-font-size: 12.5px;
+  --lh-emblem-height: 62px;
+  --lh-rule-height: 3px;
+  --lh-column-gap: 24px;
+}
+
+@media (max-width: 991px) {
+  .compact .container {
+    --lh-padding-inline: 16px;
+    --lh-font-size: 11px;
+    --lh-emblem-height: 52px;
+    --lh-column-gap: 14px;
+  }
+}
+
+@media (max-width: 575px) {
+  .compact .container {
+    --lh-padding-block: 8px 7px;
+    --lh-padding-inline: 10px;
+    --lh-font-size: 8.6px;
+    --lh-emblem-height: 42px;
+    --lh-rule-height: 2px;
+    --lh-column-gap: 8px;
+  }
+
+  .english,
+  .arabic {
+    letter-spacing: 0;
+  }
+
+  .arabic {
+    line-height: 1.55;
+  }
+}
+
+/* ---------- Full: reports and calibration certificates ---------- */
+
+.full {
+  container-type: inline-size;
+}
+
+.full .container {
+  --lh-bar-height: 4.35cqw;
+  --lh-padding-block: 2.6cqw 1.7cqw;
+  --lh-padding-inline: 3.1cqw;
+  --lh-font-size: max(8.5px, 1.32cqw);
+  --lh-emblem-height: 8.4cqw;
+  --lh-rule-height: max(2px, 0.26cqw);
+  --lh-column-gap: 2.2cqw;
+}
+
+.full .bar {
+  padding-inline: 0;
+}

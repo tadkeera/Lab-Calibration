@@ -1,0 +1,77 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: 0;
+  padding-inline: 10px;
+  padding-block: 2px;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tag :global(.anticon) {
+  margin-inline-end: 0;
+}
+
+.tag[data-tone='success'] {
+  color: #1f6f3d;
+  background: #e7f4ec;
+  border-color: #b9dcc6;
+}
+
+.tag[data-tone='danger'] {
+  color: #b3261e;
+  background: #fdecea;
+  border-color: #f3c1bc;
+}
+
+.tag[data-tone='warning'] {
+  color: #8a5a00;
+  background: #fff4dd;
+  border-color: #f0d59a;
+}
+
+.tag[data-tone='neutral'] {
+  color: #55607a;
+  background: #eef1f6;
+  border-color: #d7dde8;
+}
+
+.tag[data-tone='info'] {
+  color: #24587a;
+  background: #e6f1f8;
+  border-color: #bcd6e8;
+}
+
+:global(:root[data-theme='dark']) .tag[data-tone='success'] {
+  color: #7fd19b;
+  background: #12301f;
+  border-color: #1f5134;
+}
+
+:global(:root[data-theme='dark']) .tag[data-tone='danger'] {
+  color: #ff9c94;
+  background: #3a1512;
+  border-color: #5e221d;
+}
+
+:global(:root[data-theme='dark']) .tag[data-tone='warning'] {
+  color: #f2c063;
+  background: #3a2a0c;
+  border-color: #5c4414;
+}
+
+:global(:root[data-theme='dark']) .tag[data-tone='neutral'] {
+  color: #aab4c8;
+  background: #1d2638;
+  border-color: #2c3852;
+}
+
+:global(:root[data-theme='dark']) .tag[data-tone='info'] {
+  color: #8fc7ea;
+  background: #10283a;
+  border-color: #1c4560;
+}

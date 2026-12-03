@@ -1,0 +1,583 @@
+{
+  "common": {
+    "emblemAlt": "SBDMAY emblem",
+    "actions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "approval": "Approval",
+    "approvalDate": "Approval date",
+    "approvedBy": "Approved by",
+    "cancel": "Cancel",
+    "close": "Close",
+    "code": "Code",
+    "create": "Create",
+    "createdAt": "Created",
+    "createdBy": "Created by",
+    "dark": "Dark",
+    "dataSavedLocally": "Data saved locally",
+    "date": "Date",
+    "description": "Description",
+    "download": "Download",
+    "edit": "Edit",
+    "file": "File",
+    "language": "Language",
+    "light": "Light",
+    "limit": "Limit",
+    "loading": "Loading…",
+    "method": "Method",
+    "name": "Name",
+    "no": "No",
+    "noData": "No data",
+    "none": "None",
+    "notAvailable": "Not available",
+    "notes": "Notes",
+    "offline": "Offline",
+    "online": "Online",
+    "open": "Open",
+    "operator": "Operator",
+    "origin": "Origin",
+    "pages": "Pages",
+    "parameter": "Parameter",
+    "reason": "Reason",
+    "remove": "Remove",
+    "required": "Required",
+    "resetFilters": "Reset filters",
+    "revision": "Revision",
+    "role": "Role",
+    "save": "Save",
+    "scope": "Scope",
+    "source": "Source",
+    "status": "Status",
+    "systemTheme": "System",
+    "test": "Test",
+    "theme": "Theme",
+    "title": "Title",
+    "totalCount": "{{total}} records",
+    "unit": "Unit",
+    "unknown": "Unknown",
+    "version": "Version",
+    "view": "View",
+    "yes": "Yes"
+  },
+  "app": {
+    "activeProfile": "Active profile",
+    "switchProfile": "Switch active profile",
+    "toggleNavigation": "Toggle navigation",
+    "connectivityHint": "All laboratory data is stored in this browser. There is no cloud synchronization in this version.",
+    "loadingDatabase": "Opening the local database…",
+    "databaseErrorTitle": "The local database could not be opened",
+    "databaseErrorHint": "Check that the browser allows storage for this site, then try again. Existing data is never modified by this step.",
+    "retry": "Retry",
+    "pageErrorTitle": "This page could not be displayed",
+    "footer": "National Quality Control Laboratory – Aden. All data is stored locally in this browser.",
+    "version": "Version {{version}}",
+    "localOnlyNotice": "Local only · no cloud sync"
+  },
+  "nav": {
+    "primary": "Primary navigation",
+    "dashboard": "Dashboard",
+    "labDevice": "LAB DEVICE",
+    "calibrationRecords": "Calibration Records",
+    "calibrationReports": "Calibration Reports",
+    "approvalCenter": "Approval Center",
+    "acceptanceCriteria": "Acceptance Criteria",
+    "auditHistory": "Audit History",
+    "referenceEquipment": "Reference Equipment",
+    "backupRestore": "Backup & Restore",
+    "settings": "Settings",
+    "stage": "Stage {{stage}}",
+    "groups": {
+      "overview": "Overview",
+      "calibration": "Calibration",
+      "governance": "Governance",
+      "system": "System"
+    }
+  },
+  "modules": {
+    "lab-device": {
+      "description": "Register laboratory instruments and control their calibration status.",
+      "scope": "Instrument registration (HPLC / PerkinElmer by default), manufacturer compatibility warnings, method verification status, device cards, calibration history and archiving that never deletes records."
+    },
+    "calibration-records": {
+      "description": "Open and manage calibration sessions for a registered instrument.",
+      "scope": "Session creation with operator, SOP reference, method revision, environmental conditions and reference equipment, and the eleven-step calibration workflow."
+    },
+    "calibration-reports": {
+      "description": "Preview, download and print calibration certificates.",
+      "scope": "PDF certificate generated from the approved, immutable record with the official header, the nine test results, graphs, a QR code and signature fields."
+    },
+    "reference-equipment": {
+      "description": "Manage the calibrated reference standards used during calibration.",
+      "scope": "Thermometers, timers and vessels with certificate numbers, calibration dates, expiry dates and validity status."
+    },
+    "approval-center": {
+      "description": "Review and approve submitted calibrations.",
+      "scope": "Technical review, approve / reject / request correction with mandatory reasons, record locking and traceable revisions."
+    },
+    "backup-restore": {
+      "description": "Export and restore the local database.",
+      "scope": "Full JSON backup, file validation, import summary, duplicate detection and confirmation before restoration."
+    }
+  },
+  "planned": {
+    "noticeTitle": "This module is scheduled for a later delivery stage",
+    "notice": "It will be implemented in stage {{stage}} of {{total}}. No placeholder controls are shown: every control in this application is functional.",
+    "approval": "The project owner approves the transition to the next stage after each quality gate."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subtitle": "The requested page does not exist.",
+    "back": "Back to dashboard"
+  },
+  "roadmap": {
+    "title": "Implementation roadmap",
+    "phases": "master prompt phases {{phases}}",
+    "status": {
+      "delivered": "Delivered",
+      "current": "In progress — stage {{stage}} of {{total}}",
+      "planned": "Planned"
+    },
+    "stage1": {
+      "title": "Foundation, architecture & design system",
+      "summary": "Repository inspection, reference analysis, ambiguity register, architecture, IndexedDB schema, acceptance-criteria registry, audit foundation and the application shell."
+    },
+    "stage2": {
+      "title": "LAB DEVICE & calibration sessions",
+      "summary": "Instrument registration, compatibility verification, device cards and the calibration session workflow."
+    },
+    "stage3": {
+      "title": "Nine HPLC tests & scientific engine",
+      "summary": "A dedicated interface per test, input validation, calculation modules, statistics and graphs built from actual readings."
+    },
+    "stage4": {
+      "title": "Results, approval & audit trail",
+      "summary": "Results dashboard, approval workflow with locking and revisions, and full audit coverage."
+    },
+    "stage5": {
+      "title": "PDF certificates, PWA & backup",
+      "summary": "Calibration certificate with the official header, offline installation, update notification and backup / restore."
+    },
+    "stage6": {
+      "title": "Testing, security & final delivery",
+      "summary": "Unit, integration and end-to-end tests, security review, complete documentation and the delivery report."
+    }
+  },
+  "roles": {
+    "ENGINEER": "Calibration Engineer",
+    "MANAGER": "Calibration Department Manager",
+    "ADMIN": "System Administrator"
+  },
+  "roleDescriptions": {
+    "ENGINEER": "Registers instruments, enters readings, executes tests and submits calibrations.",
+    "MANAGER": "Reviews data, calculations and criteria; verifies instrument compatibility; approves or rejects.",
+    "ADMIN": "Manages users, roles, settings and backups. Does not hold technical approval permissions."
+  },
+  "permissions": {
+    "device_create": "Register devices",
+    "device_edit": "Edit devices",
+    "device_archive": "Archive devices",
+    "device_verify-compatibility": "Verify instrument compatibility",
+    "session_create": "Create calibration sessions",
+    "session_enter-data": "Enter readings",
+    "session_calculate": "Run calculations",
+    "session_submit": "Submit calibrations",
+    "session_review": "Review calibrations",
+    "session_approve": "Approve calibrations",
+    "session_reject": "Reject calibrations",
+    "session_request-correction": "Request corrections",
+    "criteria_configure": "Configure acceptance criteria",
+    "criteria_approve": "Approve acceptance criteria",
+    "reference-equipment_manage": "Manage reference equipment",
+    "report_generate": "Generate reports",
+    "audit_view": "View audit history",
+    "users_manage": "Manage users and roles",
+    "settings_manage": "Manage settings",
+    "backup_manage": "Manage backups"
+  },
+  "decision": {
+    "PASS": "PASS",
+    "FAIL": "FAIL",
+    "PENDING_REVIEW": "PENDING REVIEW",
+    "NOT_EXECUTED": "NOT EXECUTED"
+  },
+  "dashboard": {
+    "title": "Calibration overview",
+    "subtitle": "Live status of {{laboratory}} — every figure is read from the local database.",
+    "kpi": {
+      "devices": "Registered devices",
+      "devicesHint": "{{verified}} with verified compatibility",
+      "sessions": "Calibration sessions",
+      "sessionsHint": "{{pending}} pending approval",
+      "criteria": "Approved criteria",
+      "criteriaHint": "{{pending}} pending technical approval",
+      "equipment": "Valid reference equipment",
+      "equipmentHint": "{{expired}} expired"
+    },
+    "readiness": {
+      "title": "Readiness for official calibration",
+      "subtitle": "Live checks",
+      "criteria": {
+        "label": "Acceptance criteria approved",
+        "detail": "{{approved}} of {{total}} criteria approved · {{pending}} pending",
+        "action": "Review"
+      },
+      "documents": {
+        "label": "Source documents on file",
+        "detail": "{{withFile}} of {{total}} documents have an attached file",
+        "action": "Open"
+      },
+      "methods": {
+        "label": "Calibration method approved",
+        "detail": "{{approved}} of {{total}} methods approved",
+        "action": "Open"
+      },
+      "compatibility": {
+        "label": "Instrument compatibility verified",
+        "none": "No devices registered yet",
+        "detail": "{{verified}} of {{total}} devices verified"
+      },
+      "equipment": {
+        "label": "Reference equipment valid",
+        "none": "No reference equipment registered yet",
+        "detail": "{{valid}} of {{total}} valid · {{expired}} expired"
+      }
+    },
+    "activity": {
+      "title": "Recent activity",
+      "viewAll": "View all",
+      "empty": "No activity recorded yet"
+    }
+  },
+  "criteria": {
+    "title": "Acceptance criteria registry",
+    "subtitle": "Every acceptance limit used by the calibration engine keeps its source document, page, method version and approval status. A limit that is not approved can only produce a provisional result.",
+    "tabs": {
+      "criteria": "Criteria",
+      "documents": "Source documents",
+      "methods": "Methods"
+    },
+    "kpi": {
+      "total": "Criteria in force",
+      "approved": "Approved",
+      "pending": "Pending approval",
+      "notConfigured": "Not configured",
+      "superseded": "Superseded revisions"
+    },
+    "filters": {
+      "searchPlaceholder": "Search code, parameter, source or method",
+      "includeSuperseded": "Include superseded"
+    },
+    "revision": "Rev. {{revision}}",
+    "pagesValue": "pp. {{pages}}",
+    "versionValue": "v {{version}}",
+    "limit": {
+      "notConfigured": "Not configured"
+    },
+    "operator": {
+      "none": "Not configured (no limit)",
+      "LTE": "≤ less than or equal to",
+      "GTE": "≥ greater than or equal to",
+      "LT": "< less than",
+      "GT": "> greater than",
+      "BETWEEN": "Between"
+    },
+    "evaluation": {
+      "DIRECT": "Direct value",
+      "ABSOLUTE_DEVIATION": "Absolute deviation from target",
+      "PERCENTAGE_DEVIATION": "Percentage deviation from target"
+    },
+    "scope": {
+      "EACH_READING": "Each reading",
+      "EACH_SETPOINT": "Each setpoint",
+      "TEST_OVERALL": "Whole test"
+    },
+    "class": {
+      "MEASUREMENT_TOLERANCE": "Measurement tolerance",
+      "MAINTENANCE_THRESHOLD": "Maintenance / operating-life threshold",
+      "METHOD_VALIDATION": "Method validation"
+    },
+    "origin": {
+      "SOURCE_DOCUMENT": "Source document",
+      "USER_SPECIFIED": "User-specified",
+      "TECHNICAL_INTERPRETATION": "Technical interpretation",
+      "PENDING_DECISION": "Pending decision"
+    },
+    "originHelp": {
+      "SOURCE_DOCUMENT": "Stated in the authoritative reference.",
+      "USER_SPECIFIED": "Specified by the project owner; requires laboratory approval.",
+      "TECHNICAL_INTERPRETATION": "Interpreted from an ambiguous statement in the source.",
+      "PENDING_DECISION": "No decision has been taken yet."
+    },
+    "status": {
+      "APPROVED": "Approved",
+      "PENDING_TECHNICAL_APPROVAL": "Pending technical approval",
+      "NOT_CONFIGURED": "Not configured",
+      "SUPERSEDED": "Superseded"
+    },
+    "statusHelp": {
+      "APPROVED": "Approved by the laboratory; may support an official decision.",
+      "PENDING_TECHNICAL_APPROVAL": "Not yet approved; results that use it are provisional.",
+      "NOT_CONFIGURED": "No limit is defined; the value is informational.",
+      "SUPERSEDED": "Replaced by a newer revision."
+    },
+    "actions": {
+      "new": "New criterion",
+      "revise": "New revision",
+      "createRevision": "Create revision",
+      "approve": "Approve",
+      "withdraw": "Withdraw approval"
+    },
+    "permission": {
+      "configure": "Requires the Calibration Department Manager or System Administrator profile",
+      "approve": "Requires the Calibration Department Manager profile",
+      "readOnly": "The active profile ({{role}}) can view the registry. Configuration requires the Calibration Department Manager or System Administrator profile; approval requires the Manager profile."
+    },
+    "messages": {
+      "created": "Criterion created",
+      "revised": "New revision created; the previous revision is superseded",
+      "approved": "Criterion approved",
+      "withdrawn": "Approval withdrawn"
+    },
+    "alerts": {
+      "pendingTitle": "Pending technical approval",
+      "pendingDescription": "Results that use this criterion are provisional and cannot support an official calibration decision.",
+      "notConfiguredTitle": "No limit configured",
+      "notConfiguredDescription": "The parameter is calculated and reported for information only; it does not contribute to the test decision.",
+      "supersededTitle": "Superseded revision",
+      "supersededDescription": "This revision has been replaced. It is kept for traceability and can no longer be changed or approved."
+    },
+    "provenance": {
+      "title": "Provenance",
+      "source": "Source",
+      "pages": "Pages",
+      "revision": "Revision",
+      "fileAttached": "File attached",
+      "fileMissing": "File not attached",
+      "method": "Method",
+      "methodVersion": "Version",
+      "origin": "Origin",
+      "approval": "Approval"
+    },
+    "sections": {
+      "requirement": "Requirement",
+      "source": "Source",
+      "ambiguities": "Related ambiguities",
+      "approval": "Approval",
+      "history": "Revision history",
+      "audit": "Audit events"
+    },
+    "sourceDocument": "Source document",
+    "sourceRevision": "Source revision",
+    "sourcePages": "Source pages",
+    "sourceSection": "Section",
+    "sourceQuote": "Source quotation",
+    "transcription": "Transcribed in",
+    "transcriptionSection": "Transcription section",
+    "decisionRequired": "Decision required",
+    "parameterKey": "Parameter key",
+    "evaluationMode": "Evaluation mode",
+    "class": "Criterion class",
+    "mandatory": "Required for the test decision",
+    "ambiguityRefs": "Ambiguity references",
+    "limitMin": "Lower limit",
+    "limitMax": "Upper limit",
+    "approvalNote": "Approval note",
+    "effectiveFrom": "Effective from",
+    "effectiveTo": "Effective to",
+    "approve": {
+      "title": "Approve acceptance criterion",
+      "sourceWarning": "The source document of this criterion is not approved or its file is not attached. Verify the limit against the controlled document before approving.",
+      "signatureNotice": "Approval is recorded with the active local profile. It is not a legally binding electronic signature.",
+      "notePlaceholder": "Approval note or reference to the approval record"
+    },
+    "withdraw": {
+      "title": "Withdraw approval"
+    },
+    "form": {
+      "titleCreate": "New acceptance criterion",
+      "titleRevise": "New criterion revision",
+      "reviseNotice": "A new revision is created and the current revision becomes superseded. The new revision starts unapproved and must be approved separately.",
+      "codeHelp": "Stable code across revisions",
+      "parameterKeyHelp": "Key of the calculated parameter",
+      "limitSection": "Limit",
+      "mandatoryHelp": "Mandatory criteria must be satisfied for the test decision",
+      "provenanceSection": "Provenance",
+      "sourceQuoteHelp": "Quote the exact sentence that states the requirement",
+      "reason": "Reason for the change",
+      "reasonRequired": "A reason of at least 5 characters is required",
+      "reasonPlaceholder": "Why is this criterion being revised?",
+      "validationFailed": "The criterion could not be saved",
+      "auditNotice": "This action is recorded in the audit history with the previous and the new value."
+    }
+  },
+  "documents": {
+    "info": "Attach the PDF of each controlled source document. The file is stored in the local database so it stays available offline, and its SHA-256 hash is recorded.",
+    "count": "{{total}} documents",
+    "notAttached": "No file attached",
+    "hashUnavailable": "Hash unavailable (Web Crypto not available)",
+    "issuedDate": "Issued date",
+    "effectiveDate": "Effective date",
+    "language": "Language",
+    "actions": {
+      "add": "Add document",
+      "upload": "Upload PDF"
+    },
+    "form": {
+      "title": "Register source document"
+    },
+    "messages": {
+      "created": "Document registered",
+      "fileAttached": "File attached: {{name}}",
+      "fileRemoved": "File removed"
+    },
+    "removeFile": {
+      "title": "Remove the attached file?",
+      "tooltip": "Remove file",
+      "reasonPlaceholder": "Reason for removing the file"
+    },
+    "status": {
+      "APPROVED": "Approved",
+      "WORKING_TEMPLATE": "Working template",
+      "DRAFT": "Draft",
+      "SUPERSEDED": "Superseded"
+    }
+  },
+  "methods": {
+    "info": "A method describes the controlled procedure and the instruments it applies to. A draft method cannot support an official calibration decision.",
+    "count": "{{total}} methods",
+    "instrumentType": "Instrument type",
+    "applicableTo": "Applicable to",
+    "manufacturers": "Applicable manufacturers",
+    "models": "Applicable models",
+    "actions": {
+      "add": "Add method",
+      "approve": "Approve"
+    },
+    "form": {
+      "title": "Register calibration method"
+    },
+    "approve": {
+      "title": "Approve calibration method"
+    },
+    "messages": {
+      "created": "Method registered",
+      "approved": "Method approved"
+    },
+    "status": {
+      "APPROVED": "Approved",
+      "DRAFT": "Draft",
+      "SUPERSEDED": "Superseded"
+    }
+  },
+  "audit": {
+    "title": "Audit history",
+    "subtitle": "Every create, update, approval and file action is recorded with the acting profile, the previous value and the new value.",
+    "limitationsTitle": "Browser-only audit log",
+    "limitationsDescription": "Audit events are stored locally and are append-only inside the application, but anyone with access to this browser profile can alter the underlying storage. This is not a server-protected audit trail.",
+    "permission": "The active profile does not have permission to view the audit history.",
+    "columns": {
+      "timestamp": "Time",
+      "user": "User",
+      "action": "Action",
+      "entity": "Entity",
+      "entityId": "Entity ID",
+      "reason": "Reason",
+      "previous": "Previous value",
+      "new": "New value"
+    },
+    "filters": {
+      "searchPlaceholder": "Search user, action, entity or reason"
+    },
+    "actions": {
+      "CREATE": "Created",
+      "UPDATE": "Updated",
+      "ARCHIVE": "Archived",
+      "RESTORE": "Restored",
+      "APPROVE": "Approved",
+      "WITHDRAW_APPROVAL": "Approval withdrawn",
+      "REJECT": "Rejected",
+      "REQUEST_CORRECTION": "Correction requested",
+      "SUBMIT": "Submitted",
+      "RESUBMIT": "Resubmitted",
+      "CALCULATE": "Calculated",
+      "REVIEW": "Reviewed",
+      "GENERATE_REPORT": "Report generated",
+      "BACKUP": "Backup exported",
+      "RESTORE_BACKUP": "Backup restored",
+      "ATTACH_FILE": "File attached",
+      "DETACH_FILE": "File removed",
+      "SWITCH_PROFILE": "Switched profile",
+      "SEED": "Configuration seeded"
+    },
+    "entities": {
+      "device": "Device",
+      "calibration_session": "Calibration session",
+      "calibration_test": "Calibration test",
+      "raw_reading": "Raw reading",
+      "calculated_result": "Calculated result",
+      "calibration_graph": "Graph",
+      "acceptance_criterion": "Acceptance criterion",
+      "reference_document": "Reference document",
+      "calibration_method": "Calibration method",
+      "user": "User profile",
+      "role": "Role",
+      "approval_record": "Approval record",
+      "reference_equipment": "Reference equipment",
+      "attachment": "Attachment",
+      "application_setting": "Application setting",
+      "backup": "Backup",
+      "system": "System"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Interface preferences, organization identity, local profiles and storage information.",
+    "tabs": {
+      "general": "General",
+      "organization": "Organization",
+      "users": "Users & roles",
+      "storage": "Storage",
+      "about": "About"
+    },
+    "general": {
+      "note": "Language and theme are device preferences stored in this browser. Laboratory data is never affected by them."
+    },
+    "organization": {
+      "note": "This letterhead is used on the application header, on calibration reports and on calibration certificates. The wording is fixed by the laboratory.",
+      "application": "Application",
+      "module": "Primary module",
+      "location": "Location"
+    },
+    "users": {
+      "note": "Local profiles identify who performs an action; they are not authenticated accounts. Permissions are enforced in the browser only and do not replace server-side authorization.",
+      "count": "{{total}} profiles",
+      "add": "Add profile",
+      "addTitle": "Add local profile",
+      "editTitle": "Edit local profile",
+      "created": "Profile created",
+      "updated": "Profile updated",
+      "permission": "Requires the System Administrator profile"
+    },
+    "storage": {
+      "warning": "Clearing browser storage can cause permanent loss of local data. Export a backup before clearing storage or reinstalling the browser.",
+      "dbName": "Database",
+      "schemaVersion": "Schema version",
+      "engine": "Engine",
+      "quota": "Storage used",
+      "table": "Table",
+      "records": "Records",
+      "migrations": "Applied migrations",
+      "appVersion": "app {{version}}"
+    },
+    "about": {
+      "application": "Application",
+      "version": "Version",
+      "dbSchema": "Database schema",
+      "seedVersion": "Configuration seed",
+      "disclaimerTitle": "Compliance statement",
+      "disclaimer": "This application does not claim compliance with 21 CFR Part 11 or ISO/IEC 17025. Browser-based approval is not a legally binding electronic signature, and browser-only audit logs are not server-protected records.",
+      "deliveryTitle": "Progressive delivery",
+      "delivery": "The system is delivered in six stages. Modules that belong to a later stage are labelled with their stage number in the navigation."
+    }
+  }
+}

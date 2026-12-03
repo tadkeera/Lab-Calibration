@@ -1,0 +1,86 @@
+:root {
+  --brand-navy: #0e1424;
+  --brand-navy-raised: #17213a;
+  --brand-teal: #3e7c78;
+  --brand-teal-strong: #2f6f6b;
+  --brand-gold: #c9a227;
+  --font-latin: 'IBM Plex Sans', 'Segoe UI', Tahoma, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Segoe UI', Tahoma, sans-serif;
+  --font-kufi: 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-latin), var(--font-arabic);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f3f5f9;
+}
+
+:root[data-theme='dark'] body {
+  background: #0a0f1a;
+}
+
+html[dir='rtl'] body {
+  font-family: var(--font-arabic), var(--font-latin);
+}
+
+/* Laboratory values are always shown with tabular Latin numerals. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Long technical identifiers must never be clipped in tables. */
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+
+/* Compact, consistent description lists inside drawers and cards. */
+.ant-descriptions .ant-descriptions-item-label {
+  font-weight: 600;
+}
+
+/* Tables: keep the header readable and rows scannable. */
+.ant-table-wrapper .ant-table-thead > tr > th {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+}

@@ -1,0 +1,153 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  border-radius: 14px;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.check:first-child {
+  padding-top: 4px;
+}
+
+.check:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+:global(:root[data-theme='dark']) .check {
+  border-bottom-color: #222d49;
+}
+
+.checkIcon {
+  flex: none;
+  margin-top: 2px;
+  font-size: 18px;
+}
+
+.checkIcon[data-state='ok'] {
+  color: #2e7d32;
+}
+
+.checkIcon[data-state='attention'] {
+  color: #b7791f;
+}
+
+.checkIcon[data-state='idle'] {
+  color: #8793ab;
+}
+
+.checkBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.checkLabel {
+  font-weight: 600;
+}
+
+.checkDetail {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #5a667d;
+}
+
+:global(:root[data-theme='dark']) .checkDetail {
+  color: #a3aec4;
+}
+
+.events {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.event:first-child {
+  padding-top: 0;
+}
+
+.event:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+:global(:root[data-theme='dark']) .event {
+  border-bottom-color: #222d49;
+}
+
+.eventMain {
+  min-width: 0;
+  font-size: 13.5px;
+}
+
+.eventMeta {
+  flex: none;
+  font-size: 12px;
+  color: #6b7690;
+  font-variant-numeric: tabular-nums;
+}
+
+:global(:root[data-theme='dark']) .eventMeta {
+  color: #8f9bb3;
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

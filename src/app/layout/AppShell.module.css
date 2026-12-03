@@ -1,0 +1,77 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  min-height: 0;
+}
+
+.sider {
+  position: sticky !important;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sider :global(.ant-layout-sider-children) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.navScroll {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.contentLayout {
+  min-width: 0;
+  background: transparent;
+}
+
+.content {
+  padding: 24px;
+}
+
+.contentInner {
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 14px 24px;
+  font-size: 12.5px;
+  color: #6b7690;
+  background: transparent;
+  border-top: 1px solid #e3e8ef;
+}
+
+:global(:root[data-theme='dark']) .footer {
+  color: #8f9bb3;
+  border-top-color: #222d49;
+}
+
+.footerMeta {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+  .content {
+    padding: 16px 12px 20px;
+  }
+
+  .footer {
+    padding: 12px;
+  }
+}
