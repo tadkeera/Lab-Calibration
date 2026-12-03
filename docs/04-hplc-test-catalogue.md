@@ -25,10 +25,10 @@ official PASS decision.
 
 **Seeded criteria:** 2
 
-| Code                 | Parameter                     | Limit          | Unit | Scope         | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities |
-| -------------------- | ----------------------------- | -------------- | ---- | ------------- | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | ----------- |
-| HPLC-01-FLOW-ABS-DEV | Absolute Percentage Deviation | ≤ 1            | %    | EACH_READING  | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 3–6   | §10     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-02      |
-| HPLC-01-FLOW-RSD     | Flow Rate %RSD (per setpoint) | Not configured | %    | EACH_SETPOINT | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 3–6   | §10     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | AMB-12      |
+| Code                 | Parameter                     | Limit          | Unit | Scope         | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin          | Approval                   | Ambiguities |
+| -------------------- | ----------------------------- | -------------- | ---- | ------------- | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | --------------- | -------------------------- | ----------- |
+| HPLC-01-FLOW-ABS-DEV | Absolute Percentage Deviation | ≤ 1            | %    | EACH_READING  | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 3     | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-02      |
+| HPLC-01-FLOW-RSD     | Flow Rate %RSD (per setpoint) | Not configured | %    | EACH_SETPOINT | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 3     | PROCEDURE           | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | AMB-12      |
 
 ## HPLC-02 — UV Lamp Operating Hours
 
@@ -46,9 +46,9 @@ official PASS decision.
 
 **Seeded criteria:** 1
 
-| Code               | Parameter                           | Limit  | Unit  | Scope        | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin         | Approval                   | Ambiguities |
-| ------------------ | ----------------------------------- | ------ | ----- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | -------------- | -------------------------- | ----------- |
-| HPLC-02-LAMP-HOURS | Accumulated UV Lamp Operating Hours | ≤ 1000 | hours | TEST_OVERALL | MAINTENANCE_THRESHOLD | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 8–10  | §11     | HPLC-CAL-9T 1.0-DRAFT | USER_SPECIFIED | PENDING_TECHNICAL_APPROVAL | AMB-04      |
+| Code               | Parameter                           | Limit  | Unit  | Scope        | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin         | Approval                   | Ambiguities |
+| ------------------ | ----------------------------------- | ------ | ----- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | -------------- | -------------------------- | ----------- |
+| HPLC-02-LAMP-HOURS | Accumulated UV Lamp Operating Hours | ≤ 1000 | hours | TEST_OVERALL | MAINTENANCE_THRESHOLD | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 8     | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | USER_SPECIFIED | PENDING_TECHNICAL_APPROVAL | AMB-04      |
 
 ## HPLC-03 — Column Oven Temperature
 
@@ -66,10 +66,10 @@ official PASS decision.
 
 **Seeded criteria:** 2
 
-| Code                      | Parameter                                  | Limit          | Unit | Scope         | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities |
-| ------------------------- | ------------------------------------------ | -------------- | ---- | ------------- | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | ----------- |
-| HPLC-03-TEMP-ABS-ERROR    | Absolute Temperature Error                 | ≤ 2            | °C   | EACH_SETPOINT | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 11–13 | §12     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-07      |
-| HPLC-03-TEMP-DISPLAY-DIFF | Instrument Display − Reference Temperature | Not configured | °C   | EACH_SETPOINT | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 11–13 | §12     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | AMB-07      |
+| Code                      | Parameter                                  | Limit          | Unit | Scope         | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin          | Approval                   | Ambiguities |
+| ------------------------- | ------------------------------------------ | -------------- | ---- | ------------- | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | --------------- | -------------------------- | ----------- |
+| HPLC-03-TEMP-ABS-ERROR    | Absolute Temperature Error                 | ≤ 2            | °C   | EACH_SETPOINT | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 11    | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-07      |
+| HPLC-03-TEMP-DISPLAY-DIFF | Instrument Display − Reference Temperature | Not configured | °C   | EACH_SETPOINT | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 11    | PROCEDURE           | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | AMB-07      |
 
 ## HPLC-04 — System and Injector Precision
 
@@ -87,10 +87,10 @@ official PASS decision.
 
 **Seeded criteria:** 2
 
-| Code             | Parameter           | Limit | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities |
-| ---------------- | ------------------- | ----- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | ----------- |
-| HPLC-04-RT-RSD   | Retention Time %RSD | ≤ 1   | %    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 14–16 | §13     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | —           |
-| HPLC-04-AREA-RSD | Peak Area %RSD      | ≤ 2   | %    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 14–16 | §13     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | —           |
+| Code             | Parameter           | Limit | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin          | Approval                   | Ambiguities |
+| ---------------- | ------------------- | ----- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | --------------- | -------------------------- | ----------- |
+| HPLC-04-RT-RSD   | Retention Time %RSD | ≤ 1   | %    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 14    | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | —           |
+| HPLC-04-AREA-RSD | Peak Area %RSD      | ≤ 2   | %    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 14    | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | —           |
 
 ## HPLC-05 — Wavelength Accuracy
 
@@ -108,9 +108,9 @@ official PASS decision.
 
 **Seeded criteria:** 1
 
-| Code               | Parameter     | Limit     | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities |
-| ------------------ | ------------- | --------- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | ----------- |
-| HPLC-05-LAMBDA-MAX | Observed λmax | 270 – 274 | nm   | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 17–19 | §14     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-06      |
+| Code               | Parameter     | Limit     | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin          | Approval                   | Ambiguities |
+| ------------------ | ------------- | --------- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | --------------- | -------------------------- | ----------- |
+| HPLC-05-LAMBDA-MAX | Observed λmax | 270 – 274 | nm   | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 17    | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-06      |
 
 ## HPLC-06 — Detector Linearity
 
@@ -128,10 +128,10 @@ official PASS decision.
 
 **Seeded criteria:** 2
 
-| Code              | Parameter                           | Limit          | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities |
-| ----------------- | ----------------------------------- | -------------- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | ----------- |
-| HPLC-06-PEARSON-R | Pearson Correlation Coefficient (r) | ≥ 0.99         | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 20–22 | §15     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-03      |
-| HPLC-06-R-SQUARED | Coefficient of Determination (R²)   | Not configured | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 20–22 | §15     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | AMB-03      |
+| Code              | Parameter                           | Limit          | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section                    | Method                | Origin          | Approval                   | Ambiguities |
+| ----------------- | ----------------------------------- | -------------- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | -------------------------- | --------------------- | --------------- | -------------------------- | ----------- |
+| HPLC-06-PEARSON-R | Pearson Correlation Coefficient (r) | ≥ 0.99         | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 20    | ACCEPTANCE CRITERIA        | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-03      |
+| HPLC-06-R-SQUARED | Coefficient of Determination (R²)   | Not configured | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 20    | EQUATIONS AND CALCULATIONS | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | AMB-03      |
 
 ## HPLC-07 — Autosampler Linearity
 
@@ -149,10 +149,10 @@ official PASS decision.
 
 **Seeded criteria:** 2
 
-| Code              | Parameter                           | Limit          | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities |
-| ----------------- | ----------------------------------- | -------------- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | ----------- |
-| HPLC-07-PEARSON-R | Pearson Correlation Coefficient (r) | ≥ 0.99         | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 23–25 | §16     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | —           |
-| HPLC-07-R-SQUARED | Coefficient of Determination (R²)   | Not configured | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 23–25 | §16     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | —           |
+| Code              | Parameter                           | Limit          | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section                    | Method                | Origin          | Approval                   | Ambiguities |
+| ----------------- | ----------------------------------- | -------------- | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | -------------------------- | --------------------- | --------------- | -------------------------- | ----------- |
+| HPLC-07-PEARSON-R | Pearson Correlation Coefficient (r) | ≥ 0.99         | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 23    | ACCEPTANCE CRITERIA        | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | —           |
+| HPLC-07-R-SQUARED | Coefficient of Determination (R²)   | Not configured | —    | TEST_OVERALL | MEASUREMENT_TOLERANCE | No        | HPLC-9-TESTS-EN-REVISED (REVISED) | 23    | EQUATIONS AND CALCULATIONS | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | NOT_CONFIGURED             | —           |
 
 ## HPLC-08 — Carryover
 
@@ -170,9 +170,9 @@ official PASS decision.
 
 **Seeded criteria:** 1
 
-| Code              | Parameter | Limit  | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin          | Approval                   | Ambiguities    |
-| ----------------- | --------- | ------ | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | --------------- | -------------------------- | -------------- |
-| HPLC-08-CARRYOVER | Carryover | ≤ 0.01 | %    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 26–28 | §17     | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-05, AMB-17 |
+| Code              | Parameter | Limit  | Unit | Scope        | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin          | Approval                   | Ambiguities    |
+| ----------------- | --------- | ------ | ---- | ------------ | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | --------------- | -------------------------- | -------------- |
+| HPLC-08-CARRYOVER | Carryover | ≤ 0.01 | %    | TEST_OVERALL | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 26    | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | SOURCE_DOCUMENT | PENDING_TECHNICAL_APPROVAL | AMB-05, AMB-17 |
 
 ## HPLC-09 — Gradient Proportioning Valve
 
@@ -190,9 +190,9 @@ official PASS decision.
 
 **Seeded criteria:** 1
 
-| Code                    | Parameter                                 | Limit | Unit              | Scope         | Class                 | Mandatory | Source document                   | Pages | Section | Method                | Origin                   | Approval                   | Ambiguities |
-| ----------------------- | ----------------------------------------- | ----- | ----------------- | ------------- | --------------------- | --------- | --------------------------------- | ----- | ------- | --------------------- | ------------------------ | -------------------------- | ----------- |
-| HPLC-09-COMPOSITION-DEV | Composition Deviation (percentage points) | ≤ 2   | percentage points | EACH_SETPOINT | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 29–31 | §18     | HPLC-CAL-9T 1.0-DRAFT | TECHNICAL_INTERPRETATION | PENDING_TECHNICAL_APPROVAL | AMB-01      |
+| Code                    | Parameter                                 | Limit | Unit              | Scope         | Class                 | Mandatory | Source document                   | Pages | Section             | Method                | Origin                   | Approval                   | Ambiguities |
+| ----------------------- | ----------------------------------------- | ----- | ----------------- | ------------- | --------------------- | --------- | --------------------------------- | ----- | ------------------- | --------------------- | ------------------------ | -------------------------- | ----------- |
+| HPLC-09-COMPOSITION-DEV | Composition Deviation (percentage points) | ≤ 2   | percentage points | EACH_SETPOINT | MEASUREMENT_TOLERANCE | Yes       | HPLC-9-TESTS-EN-REVISED (REVISED) | 29    | ACCEPTANCE CRITERIA | HPLC-CAL-9T 1.0-DRAFT | TECHNICAL_INTERPRETATION | PENDING_TECHNICAL_APPROVAL | AMB-01      |
 
 ## Source quotations
 
@@ -200,17 +200,17 @@ Verbatim text recorded with each seeded criterion. Where the authoritative PDF h
 not been attached, the quotation is the transcription in the master engineering
 prompt and the criterion stays `PENDING_TECHNICAL_APPROVAL`.
 
-- **HPLC-01-FLOW-ABS-DEV** (HPLC-9-TESTS-EN-REVISED, 3–6, §10): "ACCEPTANCE: Absolute Percentage Deviation <= 1.0%. Apply the limit to each individual reading unless the formally approved SOP specifies another rule."
-- **HPLC-01-FLOW-RSD** (HPLC-9-TESTS-EN-REVISED, 3–6, §10): "Relative Standard Deviation: RSD (%) = (SD / Mean) × 100. For each setpoint calculate: Mean Flow, Sample Standard Deviation, %RSD, Maximum Absolute Deviation, Minimum Actual Flow, Maximum Actual Flow, Individual Reading Status, Overall Setpoint Status."
-- **HPLC-02-LAMP-HOURS** (HPLC-9-TESTS-EN-REVISED, 8–10, §11): "USER-SPECIFIED ACCEPTANCE LIMIT: 1000 HOURS. This requirement replaces the original 2000-hour recommendation recorded in the historical source."
-- **HPLC-03-TEMP-ABS-ERROR** (HPLC-9-TESTS-EN-REVISED, 11–13, §12): "Absolute Error = |Reference Temperature - Set Temperature|. ACCEPTANCE: Absolute Temperature Error <= 2.0°C. Evaluate every temperature point separately."
-- **HPLC-03-TEMP-DISPLAY-DIFF** (HPLC-9-TESTS-EN-REVISED, 11–13, §12): "Record the reference thermometer reading. Record instrument display temperature. Calculate temperature errors."
-- **HPLC-04-RT-RSD** (HPLC-9-TESTS-EN-REVISED, 14–16, §13): "ACCEPTANCE: Retention Time RSD <= 1.0%. Peak Area RSD <= 2.0%. Both must pass."
-- **HPLC-04-AREA-RSD** (HPLC-9-TESTS-EN-REVISED, 14–16, §13): "ACCEPTANCE: Retention Time RSD <= 1.0%. Peak Area RSD <= 2.0%. Both must pass."
-- **HPLC-05-LAMBDA-MAX** (HPLC-9-TESTS-EN-REVISED, 17–19, §14): "REFERENCE: 272 nm. ACCEPTANCE: 272 ±2 nm. Acceptable observed wavelength: 270–274 nm."
-- **HPLC-06-PEARSON-R** (HPLC-9-TESTS-EN-REVISED, 20–22, §15): "ACCEPTANCE: Pearson r >= 0.99. IMPORTANT: Do not substitute R² >= 0.99 for r >= 0.99. The source summary contains contradictory wording. The detailed procedure specifies r >= 0.99."
-- **HPLC-06-R-SQUARED** (HPLC-9-TESTS-EN-REVISED, 20–22, §15): "Calculate: Slope, Intercept, Pearson Correlation Coefficient (r), Coefficient of Determination (R²), Residuals, Regression Statistics."
-- **HPLC-07-PEARSON-R** (HPLC-9-TESTS-EN-REVISED, 23–25, §16): "ACCEPTANCE: Pearson r >= 0.99."
-- **HPLC-07-R-SQUARED** (HPLC-9-TESTS-EN-REVISED, 23–25, §16): "Calculate: Slope, Intercept, Pearson r, R², Residuals, Regression Statistics."
-- **HPLC-08-CARRYOVER** (HPLC-9-TESTS-EN-REVISED, 26–28, §17): "Carryover (%) = (Blank Analyte Peak Area / High-Concentration Analyte Peak Area) × 100. ACCEPTANCE: Carryover <= 0.01%."
-- **HPLC-09-COMPOSITION-DEV** (HPLC-9-TESTS-EN-REVISED, 29–31, §18): "The source states: Set Value ±2.0. The approved SOP must define whether this means: A. ±2.0 percentage points. OR B. ±2.0% relative deviation. The revised technical reconstruction interprets this as percentage points, but the final rule must remain subject to formal SOP approval."
+- **HPLC-01-FLOW-ABS-DEV** (HPLC-9-TESTS-EN-REVISED, 3, ACCEPTANCE CRITERIA): "The detailed source reconstruction specifies absolute flow deviation ≤1.0%. Apply this limit to each reading unless the approved SOP explicitly defines an alternative summary rule. Do not substitute the illustrative graph bands for the approved acceptance criterion."
+- **HPLC-01-FLOW-RSD** (HPLC-9-TESTS-EN-REVISED, 3, PROCEDURE): "Calculate actual flow and percentage deviation for each reading. Calculate mean, sample standard deviation and %RSD for each setpoint."
+- **HPLC-02-LAMP-HOURS** (HPLC-9-TESTS-EN-REVISED, 8, ACCEPTANCE CRITERIA): "USER-SPECIFIED acceptance limit: accumulated operating hours ≤1,000 h. This replaces the 2,000-hour recommendation transcribed in the source report."
+- **HPLC-03-TEMP-ABS-ERROR** (HPLC-9-TESTS-EN-REVISED, 11, ACCEPTANCE CRITERIA): "|Temperature difference| ≤2.0 °C at every test point."
+- **HPLC-03-TEMP-DISPLAY-DIFF** (HPLC-9-TESTS-EN-REVISED, 11, PROCEDURE): "Allow stabilization at each point and record instrument display and reference thermometer reading."
+- **HPLC-04-RT-RSD** (HPLC-9-TESTS-EN-REVISED, 14, ACCEPTANCE CRITERIA): "Retention-time %RSD ≤1.0%; peak-area %RSD ≤2.0%. Both must comply."
+- **HPLC-04-AREA-RSD** (HPLC-9-TESTS-EN-REVISED, 14, ACCEPTANCE CRITERIA): "Retention-time %RSD ≤1.0%; peak-area %RSD ≤2.0%. Both must comply."
+- **HPLC-05-LAMBDA-MAX** (HPLC-9-TESTS-EN-REVISED, 17, ACCEPTANCE CRITERIA): "Observed λmax must be 270–274 nm (272 ±2 nm)."
+- **HPLC-06-PEARSON-R** (HPLC-9-TESTS-EN-REVISED, 20, ACCEPTANCE CRITERIA): "Correlation coefficient r ≥0.99, following detailed procedure wording. The source summary wording appears reversed; verify the approved SOP."
+- **HPLC-06-R-SQUARED** (HPLC-9-TESTS-EN-REVISED, 20, EQUATIONS AND CALCULATIONS): "Pearson r = cov(X,Y)/(SDx × SDy). Report R² and residuals as supplementary diagnostics."
+- **HPLC-07-PEARSON-R** (HPLC-9-TESTS-EN-REVISED, 23, ACCEPTANCE CRITERIA): "Correlation coefficient r ≥0.99."
+- **HPLC-07-R-SQUARED** (HPLC-9-TESTS-EN-REVISED, 23, EQUATIONS AND CALCULATIONS): "Calculate Pearson r and R²; inspect residuals and point-wise deviations."
+- **HPLC-08-CARRYOVER** (HPLC-9-TESTS-EN-REVISED, 26, ACCEPTANCE CRITERIA): "%Carryover ≤0.01%."
+- **HPLC-09-COMPOSITION-DEV** (HPLC-9-TESTS-EN-REVISED, 29, ACCEPTANCE CRITERIA): "Set value ±2.0. SOP must define whether this is ±2.0 percentage points or ±2.0% relative deviation. Source reconstruction assessed as percentage points."

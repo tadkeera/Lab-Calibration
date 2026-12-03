@@ -5,19 +5,22 @@
 
 ## Status of the authoritative reference
 
-| Document                                                        | Code                        | Status           | File attached |
-| --------------------------------------------------------------- | --------------------------- | ---------------- | ------------- |
-| HPLC 9 Tests – Instructions and Data Entry Forms (EN) – REVISED | `HPLC-9-TESTS-EN-REVISED`   | WORKING_TEMPLATE | No            |
-| Master engineering prompt (transcription)                       | `MASTER-ENGINEERING-PROMPT` | DRAFT            | No            |
+| Document                                                                                    | Code                        | Status           | File attached                            |
+| ------------------------------------------------------------------------------------------- | --------------------------- | ---------------- | ---------------------------------------- |
+| HPLC Calibration – Nine Tests – Instructions, Equations, Data-Entry Forms & Graph Templates | `HPLC-9-TESTS-EN-REVISED`   | WORKING_TEMPLATE | Supplied and verified; attach it locally |
+| Master engineering prompt (first transcription)                                             | `MASTER-ENGINEERING-PROMPT` | DRAFT            | Not distributed                          |
 
-The file `HPLC_9_Tests_Instructions_and_Data_Entry_Forms_EN_REVISED.pdf` has not been
-supplied to the project. Until it is attached and reviewed, every limit transcribed
-from the master engineering prompt remains `PENDING_TECHNICAL_APPROVAL` and cannot
-produce an official PASS. The application never invents a limit or a reading.
+The 32-page PDF was supplied by the laboratory on 2026-12-04 and inspected. Every
+seeded quotation and page reference was verified verbatim against it. The file is not
+distributed with the application: attach it to the document record (Acceptance criteria
+→ Source documents) so that reviewers can open the cited pages. The document states
+that it is a working template and not an approved SOP, so every seeded criterion
+remains `PENDING_TECHNICAL_APPROVAL` and cannot produce an official PASS. The
+application never invents a limit or a reading.
 
 ## Open decisions
 
-20 of 20 entries are open. Each entry states the current
+19 of 20 entries are open. Each entry states the current
 behaviour of the application and the laboratory decision that is required. None of
 them may be closed by the software: a decision is closed only by an approved
 criterion revision created by the laboratory.
@@ -154,16 +157,16 @@ criterion revision created by the laboratory.
 - **Decision required:** Decide whether an RSD limit is required; if so, approve it as a new criterion.
 - **القرار المطلوب:** تقرير ما إذا كان حد RSD مطلوباً؛ وإذا كان كذلك، اعتماده كمعيار جديد.
 
-### AMB-13 — Primary reference PDF not supplied
+### AMB-13 — Primary reference PDF supplied and verified
 
-**العنوان:** ملف PDF المرجعي الأساسي لم يُزوَّد
+**العنوان:** ملف PDF المرجعي الأساسي زُوِّد وتم التحقق منه
 
 - **Tests:**
-- **Status:** OPEN
-- **Current behaviour:** Page references and quotations are transcribed from the master engineering prompt. The PDF itself has not been inspected.
-- **السلوك الحالي:** أرقام الصفحات والاقتباسات منقولة من البرومبت الهندسي الرئيسي. لم يتم فحص ملف PDF نفسه.
-- **Decision required:** Upload the revised PDF to the application and verify every page reference and quotation.
-- **القرار المطلوب:** رفع ملف PDF المنقح إلى التطبيق والتحقق من كل رقم صفحة واقتباس.
+- **Status:** RESOLVED
+- **Current behaviour:** The 32-page PDF was supplied by the laboratory on 2026-12-04 and inspected. Every seeded quotation and page reference was verified verbatim against it.
+- **السلوك الحالي:** زُوِّد ملف PDF المكوّن من 32 صفحة من المختبر بتاريخ 2026-12-04 وتم فحصه. تم التحقق حرفياً من كل اقتباس ورقم صفحة في المعايير الأولية مقابله.
+- **Decision required:** Attach the PDF to the document record in the application so that reviewers can open the cited pages. No scientific decision is pending.
+- **القرار المطلوب:** إرفاق ملف PDF بسجل الوثيقة في التطبيق حتى يتمكن المراجعون من فتح الصفحات المستشهد بها. لا يوجد قرار علمي معلّق.
 
 ### AMB-14 — Reference equipment requirements not specified
 
@@ -237,7 +240,7 @@ criterion revision created by the laboratory.
 
 - **Tests:** HPLC-09
 - **Status:** OPEN
-- **Current behaviour:** The calculation uses a 0 % and a 100 % response for each condition. The source does not state whether the endpoints are measured per pump pair or per channel.
-- **السلوك الحالي:** يستخدم الحساب استجابة 0٪ و100٪ لكل حالة. لا تحدد الوثيقة ما إذا كانت نقطتا النهاية تُقاس لكل زوج مضخات أم لكل قناة.
-- **Decision required:** Define how the 0 % and 100 % endpoint responses are measured.
-- **القرار المطلوب:** تحديد كيفية قياس استجابات نقطتي النهاية 0٪ و100٪.
+- **Current behaviour:** The calculation uses a 0 % and a 100 % response for each condition. The source requires the endpoint responses to be recorded for each pump pair, while the data-entry form provides an endpoint column on every setpoint row.
+- **السلوك الحالي:** يستخدم الحساب استجابة 0٪ و100٪ لكل حالة. تطلب الوثيقة تسجيل استجابات نقطتي النهاية لكل زوج مضخات، بينما يوفر نموذج الإدخال عموداً لنقطتي النهاية في كل صف نقطة ضبط.
+- **Decision required:** Define whether the endpoints are measured once per pump pair or for every setpoint row, and in which sequence.
+- **القرار المطلوب:** تحديد ما إذا كانت نقطتا النهاية تُقاس مرة واحدة لكل زوج مضخات أم لكل صف نقطة ضبط، وبأي تسلسل.

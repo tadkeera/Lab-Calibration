@@ -30,10 +30,11 @@ the laboratory's own validation and qualification.
 
 ## Scientific limitations
 
-- The authoritative reference `HPLC_9_Tests_Instructions_and_Data_Entry_Forms_EN_REVISED.pdf`
-  has not been supplied. Criteria were transcribed from the master engineering prompt and are
-  seeded as `PENDING_TECHNICAL_APPROVAL`. They must be verified against the source document
-  before approval.
+- The authoritative reference (32-page PDF) was supplied on 2026-12-04 and every seeded
+  quotation and page reference was verified against it. The document is a working template, not
+  an approved SOP, so all criteria remain `PENDING_TECHNICAL_APPROVAL` until the laboratory
+  approves them. The PDF is not distributed with the application; attach it to the document
+  record so reviewers can open the cited pages.
 - Twenty scientific decisions are open (see the ambiguity register). The software does not
   resolve them; it records the current behaviour and the decision required.
 - The calibration method is a draft and references a Shimadzu LC-2030 PLUS while the registered

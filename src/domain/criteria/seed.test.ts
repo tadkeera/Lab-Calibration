@@ -1,10 +1,31 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { SEED_VERSION } from '@/core/config/app';
 import { db } from '@/core/db/database';
 import { ensureSeeded } from '@/core/db/seed';
+import { nowIso } from '@/core/services/clock';
 import { HPLC_TEST_DEFINITIONS, TEST_CODES } from '@/domain/calibration/testDefinitions';
 import { criteriaRepository } from '@/domain/criteria/criteriaRepository';
 import { CRITERIA_SEED } from '@/domain/criteria/seed';
+import { AMBIGUITY_REGISTER } from '@/domain/criteria/ambiguityRegister';
+import { SYSTEM_ACTOR } from '@/domain/identity/seed';
+import { SETTINGS_KEYS } from '@/domain/settings/types';
 import { resetDatabase } from '@/test/database';
+
+/** Simulates an installation that applied an older seed version. */
+async function markSeedVersion(version: number): Promise<void> {
+  await db.application_settings.put({
+    key: SETTINGS_KEYS.seedVersion,
+    value: { version, appliedAt: nowIso() },
+    updatedAt: nowIso(),
+    updatedBy: SYSTEM_ACTOR.userId,
+    updatedByName: SYSTEM_ACTOR.userName,
+  });
+}
+
+async function appliedSeedVersion(): Promise<number> {
+  const marker = await db.application_settings.get(SETTINGS_KEYS.seedVersion);
+  return (marker?.value as { version: number }).version;
+}
 
 describe('configuration seed', () => {
   beforeEach(async () => {
@@ -100,6 +121,48 @@ describe('configuration seed', () => {
     expect(gradient?.ambiguityRefs).toContain('AMB-01');
   });
 
+  it('cites a single page of the 32-page reference and names its section', () => {
+    for (const criterion of CRITERIA_SEED) {
+      expect(criterion.sourcePages).toMatch(/^\d{1,2}$/);
+      expect(Number(criterion.sourcePages)).toBeGreaterThanOrEqual(1);
+      expect(Number(criterion.sourcePages)).toBeLessThanOrEqual(32);
+      expect(criterion.sourceSection.length).toBeGreaterThan(0);
+      expect(criterion.transcriptionDocumentId).toBe('doc-master-engineering-prompt');
+      expect(criterion.transcriptionSection).toMatch(/^§\d+$/);
+      expect(criterion.sourceDocumentTitle).toContain('Nine Tests');
+    }
+  });
+
+  it('quotes the acceptance wording of the reference for every mandatory limit', () => {
+    const expected: Record<string, string> = {
+      'HPLC-01-FLOW-ABS-DEV': 'absolute flow deviation ≤1.0%',
+      'HPLC-02-LAMP-HOURS': 'accumulated operating hours ≤1,000 h',
+      'HPLC-03-TEMP-ABS-ERROR': '|Temperature difference| ≤2.0 °C at every test point.',
+      'HPLC-04-RT-RSD': 'Retention-time %RSD ≤1.0%; peak-area %RSD ≤2.0%. Both must comply.',
+      'HPLC-04-AREA-RSD': 'Retention-time %RSD ≤1.0%; peak-area %RSD ≤2.0%. Both must comply.',
+      'HPLC-05-LAMBDA-MAX': 'Observed λmax must be 270–274 nm (272 ±2 nm).',
+      'HPLC-06-PEARSON-R': 'Correlation coefficient r ≥0.99',
+      'HPLC-07-PEARSON-R': 'Correlation coefficient r ≥0.99.',
+      'HPLC-08-CARRYOVER': '%Carryover ≤0.01%.',
+      'HPLC-09-COMPOSITION-DEV': 'Set value ±2.0.',
+    };
+    const mandatory = CRITERIA_SEED.filter((criterion) => criterion.mandatory);
+    expect(mandatory.map((criterion) => criterion.code).sort()).toEqual(
+      Object.keys(expected).sort(),
+    );
+    for (const criterion of mandatory) {
+      expect(criterion.sourceQuote).toContain(expected[criterion.code]);
+    }
+  });
+
+  it('closes the ambiguity about the missing reference and keeps the others open', () => {
+    const missing = AMBIGUITY_REGISTER.find((entry) => entry.id === 'AMB-13');
+    expect(missing?.status).toBe('RESOLVED');
+    expect(AMBIGUITY_REGISTER.filter((entry) => entry.status === 'OPEN')).toHaveLength(
+      AMBIGUITY_REGISTER.length - 1,
+    );
+  });
+
   it('is idempotent', async () => {
     const before = await db.acceptance_criteria.count();
     await ensureSeeded();
@@ -111,5 +174,71 @@ describe('configuration seed', () => {
     const events = await db.audit_events.where('action').equals('SEED').toArray();
     expect(events).toHaveLength(1);
     expect(events[0]?.entity).toBe('system');
+  });
+
+  describe('upgrade to a newer seed version', () => {
+    it('corrects untouched system criteria and records the upgrade', async () => {
+      await db.acceptance_criteria.update('crit-hplc-01-flow-abs-dev-r1', {
+        sourcePages: '3–6',
+        sourceQuote: 'Wording transcribed before the PDF was supplied',
+      });
+      await markSeedVersion(SEED_VERSION - 1);
+
+      await ensureSeeded();
+
+      const criterion = await db.acceptance_criteria.get('crit-hplc-01-flow-abs-dev-r1');
+      expect(criterion?.sourcePages).toBe('3');
+      expect(criterion?.sourceQuote).toContain('absolute flow deviation ≤1.0%');
+      expect(criterion?.sourceSection).toBe('ACCEPTANCE CRITERIA');
+      expect(await appliedSeedVersion()).toBe(SEED_VERSION);
+
+      const events = await db.audit_events.where('action').equals('SEED').toArray();
+      expect(events).toHaveLength(2);
+      const upgrade = events.find((event) => event.entityId === `seed-v${SEED_VERSION}`);
+      expect(upgrade?.previousValue).toEqual({ seedVersion: SEED_VERSION - 1 });
+      expect((upgrade?.newValue as { refreshedCriteria: string[] }).refreshedCriteria).toContain(
+        'HPLC-01-FLOW-ABS-DEV',
+      );
+    });
+
+    it('does not reset a criterion that the laboratory approved', async () => {
+      await db.acceptance_criteria.update('crit-hplc-01-flow-abs-dev-r1', {
+        approvalStatus: 'APPROVED',
+        sourceQuote: 'Wording approved by the laboratory',
+      });
+      await markSeedVersion(SEED_VERSION - 1);
+
+      await ensureSeeded();
+
+      const criterion = await db.acceptance_criteria.get('crit-hplc-01-flow-abs-dev-r1');
+      expect(criterion?.approvalStatus).toBe('APPROVED');
+      expect(criterion?.sourceQuote).toBe('Wording approved by the laboratory');
+    });
+
+    it('does not reset a profile that the laboratory edited', async () => {
+      await db.users.update('user-admin', { name: { en: 'Renamed Administrator', ar: null } });
+      await markSeedVersion(SEED_VERSION - 1);
+
+      await ensureSeeded();
+
+      const user = await db.users.get('user-admin');
+      expect(user?.name.en).toBe('Renamed Administrator');
+    });
+
+    it('preserves a file attached to a source document', async () => {
+      await db.reference_documents.update('doc-hplc-9-tests-en-revised', {
+        attachmentId: 'attachment-1',
+        fileName: 'reference.pdf',
+        sha256: 'abc',
+      });
+      await markSeedVersion(SEED_VERSION - 1);
+
+      await ensureSeeded();
+
+      const document = await db.reference_documents.get('doc-hplc-9-tests-en-revised');
+      expect(document?.attachmentId).toBe('attachment-1');
+      expect(document?.fileName).toBe('reference.pdf');
+      expect(document?.title).toContain('Nine Tests');
+    });
   });
 });

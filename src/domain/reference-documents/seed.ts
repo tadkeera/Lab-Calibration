@@ -11,8 +11,10 @@ export const REFERENCE_DOCUMENT_SEED: ReferenceDocument[] = [
   {
     id: 'doc-hplc-9-tests-en-revised',
     code: 'HPLC-9-TESTS-EN-REVISED',
-    title: 'HPLC 9 Tests – Instructions and Data Entry Forms (EN) – REVISED',
-    titleAr: 'اختبارات HPLC التسعة – التعليمات ونماذج إدخال البيانات (إنجليزي) – النسخة المنقحة',
+    title:
+      'HPLC Calibration – Nine Tests – Instructions, Equations, Data-Entry Forms & Graph Templates',
+    titleAr:
+      'معايرة HPLC – الاختبارات التسعة – التعليمات والمعادلات ونماذج إدخال البيانات وقوالب الرسوم',
     revision: 'REVISED',
     language: 'en',
     pageCount: 32,
@@ -24,10 +26,10 @@ export const REFERENCE_DOCUMENT_SEED: ReferenceDocument[] = [
     sha256: null,
     notes:
       'Mandatory primary technical reference for the HPLC calibration module (32 pages). ' +
-      'The PDF file was not supplied with the project, so page references are taken from the ' +
-      'master engineering prompt, which transcribes this document. Upload the PDF to verify ' +
-      'every page reference and quotation. The document is a technical working template, not ' +
-      'an approved SOP.',
+      'The PDF was supplied by the laboratory on 2026-12-04 and inspected; every seeded page ' +
+      'reference and quotation was verified against it. The file itself is not distributed with ' +
+      'the application: attach it to this record so that reviewers can open the cited pages. ' +
+      'The document states that it is a working template, not an approved SOP.',
     createdAt: SEED_AUTHORED_AT,
     createdBy: SYSTEM_ACTOR.userId,
     createdByName: SYSTEM_ACTOR.userName,
@@ -49,8 +51,9 @@ export const REFERENCE_DOCUMENT_SEED: ReferenceDocument[] = [
     notes:
       'Engineering specification supplied by the project owner. Sections 10–18 transcribe the ' +
       'nine tests, their equations and acceptance criteria from the revised PDF together with ' +
-      'page references. Used as the transcription source until the PDF is inspected. A copy is ' +
-      'kept in docs/reference/ of the repository.',
+      'page references. It is recorded as the document in which each requirement was first ' +
+      'transcribed. The specification is held by the project owner and is not distributed with ' +
+      'the application.',
     createdAt: SEED_AUTHORED_AT,
     createdBy: SYSTEM_ACTOR.userId,
     createdByName: SYSTEM_ACTOR.userName,

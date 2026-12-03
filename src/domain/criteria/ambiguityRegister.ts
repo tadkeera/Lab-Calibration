@@ -214,17 +214,20 @@ export const AMBIGUITY_REGISTER: readonly AmbiguityEntry[] = [
   },
   {
     id: 'AMB-13',
-    title: localized('Primary reference PDF not supplied', 'ملف PDF المرجعي الأساسي لم يُزوَّد'),
+    title: localized(
+      'Primary reference PDF supplied and verified',
+      'ملف PDF المرجعي الأساسي زُوِّد وتم التحقق منه',
+    ),
     summary: localized(
-      'Page references and quotations are transcribed from the master engineering prompt. The PDF itself has not been inspected.',
-      'أرقام الصفحات والاقتباسات منقولة من البرومبت الهندسي الرئيسي. لم يتم فحص ملف PDF نفسه.',
+      'The 32-page PDF was supplied by the laboratory on 2026-12-04 and inspected. Every seeded quotation and page reference was verified verbatim against it.',
+      'زُوِّد ملف PDF المكوّن من 32 صفحة من المختبر بتاريخ 2026-12-04 وتم فحصه. تم التحقق حرفياً من كل اقتباس ورقم صفحة في المعايير الأولية مقابله.',
     ),
     decisionRequired: localized(
-      'Upload the revised PDF to the application and verify every page reference and quotation.',
-      'رفع ملف PDF المنقح إلى التطبيق والتحقق من كل رقم صفحة واقتباس.',
+      'Attach the PDF to the document record in the application so that reviewers can open the cited pages. No scientific decision is pending.',
+      'إرفاق ملف PDF بسجل الوثيقة في التطبيق حتى يتمكن المراجعون من فتح الصفحات المستشهد بها. لا يوجد قرار علمي معلّق.',
     ),
     tests: [],
-    status: 'OPEN',
+    status: 'RESOLVED',
   },
   {
     id: 'AMB-14',
@@ -329,12 +332,12 @@ export const AMBIGUITY_REGISTER: readonly AmbiguityEntry[] = [
       'استجابات نقطتي النهاية للتدرج (0٪ و100٪)',
     ),
     summary: localized(
-      'The calculation uses a 0 % and a 100 % response for each condition. The source does not state whether the endpoints are measured per pump pair or per channel.',
-      'يستخدم الحساب استجابة 0٪ و100٪ لكل حالة. لا تحدد الوثيقة ما إذا كانت نقطتا النهاية تُقاس لكل زوج مضخات أم لكل قناة.',
+      'The calculation uses a 0 % and a 100 % response for each condition. The source requires the endpoint responses to be recorded for each pump pair, while the data-entry form provides an endpoint column on every setpoint row.',
+      'يستخدم الحساب استجابة 0٪ و100٪ لكل حالة. تطلب الوثيقة تسجيل استجابات نقطتي النهاية لكل زوج مضخات، بينما يوفر نموذج الإدخال عموداً لنقطتي النهاية في كل صف نقطة ضبط.',
     ),
     decisionRequired: localized(
-      'Define how the 0 % and 100 % endpoint responses are measured.',
-      'تحديد كيفية قياس استجابات نقطتي النهاية 0٪ و100٪.',
+      'Define whether the endpoints are measured once per pump pair or for every setpoint row, and in which sequence.',
+      'تحديد ما إذا كانت نقطتا النهاية تُقاس مرة واحدة لكل زوج مضخات أم لكل صف نقطة ضبط، وبأي تسلسل.',
     ),
     tests: ['HPLC-09'],
     status: 'OPEN',

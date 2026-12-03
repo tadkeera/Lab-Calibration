@@ -27,8 +27,11 @@ the criterion revision that produced it.
 | `NOT_CONFIGURED`             | No limit defined; the parameter is reported for information    | No                            |
 | `SUPERSEDED`                 | Replaced by a newer revision; kept for traceability            | No                            |
 
-All 14 criteria shipped in version 0.1.0 are unapproved. They are transcribed from the master
-engineering prompt because the authoritative PDF has not been supplied.
+All 14 criteria shipped with the application are unapproved. Their quotations and page
+references were verified verbatim against the 32-page PDF supplied by the laboratory on
+2026-12-04. The document states that it is a working template and not an approved SOP, and
+page 32 requires that no overall PASS is issued until the source discrepancies are resolved and
+the acceptance criteria are confirmed in the approved SOP.
 
 ## Revisions are append-only
 
@@ -69,6 +72,8 @@ The administrator does not hold technical approval permissions (separation of du
   registered instrument is a PerkinElmer. The method stays in `DRAFT` and official approval is
   blocked until instrument-specific compatibility is verified.
 
-The complete list of seeded criteria with their sources is in
+Each criterion also records the section of the master engineering prompt in which the
+requirement was first transcribed, so the path from the source document to the application is
+complete. The complete list of seeded criteria with their sources is in
 [04-hplc-test-catalogue.md](04-hplc-test-catalogue.md); the open decisions are in
 [03-requirements-and-ambiguity-register.md](03-requirements-and-ambiguity-register.md).

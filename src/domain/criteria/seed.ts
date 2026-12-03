@@ -13,7 +13,8 @@ import type {
 
 const PDF_DOCUMENT_ID = 'doc-hplc-9-tests-en-revised';
 const PDF_DOCUMENT_CODE = 'HPLC-9-TESTS-EN-REVISED';
-const PDF_DOCUMENT_TITLE = 'HPLC 9 Tests – Instructions and Data Entry Forms (EN) – REVISED';
+const PDF_DOCUMENT_TITLE =
+  'HPLC Calibration – Nine Tests – Instructions, Equations, Data-Entry Forms & Graph Templates';
 const PROMPT_DOCUMENT_ID = 'doc-master-engineering-prompt';
 const METHOD_CODE = 'HPLC-CAL-9T';
 const METHOD_VERSION = '1.0-DRAFT';
@@ -35,9 +36,14 @@ interface SeedCriterion {
   scope: CriterionScope;
   criterionClass: CriterionClass;
   mandatory: boolean;
+  /** Page of the source document on which the requirement is stated. */
   sourcePages: string;
+  /** Heading of the section on that page. */
   sourceSection: string;
+  /** Verbatim text of the source document. */
   sourceQuote: string;
+  /** Section of the master engineering prompt in which the requirement was first transcribed. */
+  transcriptionSection: string;
   origin: CriterionOrigin;
   ambiguityRefs: string[];
   notes: string;
@@ -68,7 +74,7 @@ function build(seed: SeedCriterion): AcceptanceCriterion {
     sourceSection: seed.sourceSection,
     sourceQuote: seed.sourceQuote,
     transcriptionDocumentId: PROMPT_DOCUMENT_ID,
-    transcriptionSection: seed.sourceSection,
+    transcriptionSection: seed.transcriptionSection,
     origin: seed.origin,
     methodId: HPLC_METHOD_ID,
     methodCode: METHOD_CODE,
@@ -111,10 +117,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'EACH_READING',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '3–6',
-    sourceSection: '§10',
+    sourcePages: '3',
+    sourceSection: 'ACCEPTANCE CRITERIA',
     sourceQuote:
-      'ACCEPTANCE: Absolute Percentage Deviation <= 1.0%. Apply the limit to each individual reading unless the formally approved SOP specifies another rule.',
+      'The detailed source reconstruction specifies absolute flow deviation ≤1.0%. Apply this limit to each reading unless the approved SOP explicitly defines an alternative summary rule. Do not substitute the illustrative graph bands for the approved acceptance criterion.',
+    transcriptionSection: '§10',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-02'],
     notes:
@@ -139,10 +146,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'EACH_SETPOINT',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: false,
-    sourcePages: '3–6',
-    sourceSection: '§10',
+    sourcePages: '3',
+    sourceSection: 'PROCEDURE',
     sourceQuote:
-      'Relative Standard Deviation: RSD (%) = (SD / Mean) × 100. For each setpoint calculate: Mean Flow, Sample Standard Deviation, %RSD, Maximum Absolute Deviation, Minimum Actual Flow, Maximum Actual Flow, Individual Reading Status, Overall Setpoint Status.',
+      'Calculate actual flow and percentage deviation for each reading. Calculate mean, sample standard deviation and %RSD for each setpoint.',
+    transcriptionSection: '§10',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-12'],
     notes: 'Informational parameter. No limit is defined in the source.',
@@ -166,10 +174,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MAINTENANCE_THRESHOLD',
     mandatory: true,
-    sourcePages: '8–10',
-    sourceSection: '§11',
+    sourcePages: '8',
+    sourceSection: 'ACCEPTANCE CRITERIA',
     sourceQuote:
-      'USER-SPECIFIED ACCEPTANCE LIMIT: 1000 HOURS. This requirement replaces the original 2000-hour recommendation recorded in the historical source.',
+      'USER-SPECIFIED acceptance limit: accumulated operating hours ≤1,000 h. This replaces the 2,000-hour recommendation transcribed in the source report.',
+    transcriptionSection: '§11',
     origin: 'USER_SPECIFIED',
     ambiguityRefs: ['AMB-04'],
     notes:
@@ -194,10 +203,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'EACH_SETPOINT',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '11–13',
-    sourceSection: '§12',
-    sourceQuote:
-      'Absolute Error = |Reference Temperature - Set Temperature|. ACCEPTANCE: Absolute Temperature Error <= 2.0°C. Evaluate every temperature point separately.',
+    sourcePages: '11',
+    sourceSection: 'ACCEPTANCE CRITERIA',
+    sourceQuote: '|Temperature difference| ≤2.0 °C at every test point.',
+    transcriptionSection: '§12',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-07'],
     notes:
@@ -222,10 +231,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'EACH_SETPOINT',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: false,
-    sourcePages: '11–13',
-    sourceSection: '§12',
+    sourcePages: '11',
+    sourceSection: 'PROCEDURE',
     sourceQuote:
-      'Record the reference thermometer reading. Record instrument display temperature. Calculate temperature errors.',
+      'Allow stabilization at each point and record instrument display and reference thermometer reading.',
+    transcriptionSection: '§12',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-07'],
     notes: 'Informational parameter. No limit is defined in the source.',
@@ -248,9 +258,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '14–16',
-    sourceSection: '§13',
-    sourceQuote: 'ACCEPTANCE: Retention Time RSD <= 1.0%. Peak Area RSD <= 2.0%. Both must pass.',
+    sourcePages: '14',
+    sourceSection: 'ACCEPTANCE CRITERIA',
+    sourceQuote: 'Retention-time %RSD ≤1.0%; peak-area %RSD ≤2.0%. Both must comply.',
+    transcriptionSection: '§13',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: [],
     notes: 'Both HPLC-04 criteria must pass for the test to pass.',
@@ -273,9 +284,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '14–16',
-    sourceSection: '§13',
-    sourceQuote: 'ACCEPTANCE: Retention Time RSD <= 1.0%. Peak Area RSD <= 2.0%. Both must pass.',
+    sourcePages: '14',
+    sourceSection: 'ACCEPTANCE CRITERIA',
+    sourceQuote: 'Retention-time %RSD ≤1.0%; peak-area %RSD ≤2.0%. Both must comply.',
+    transcriptionSection: '§13',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: [],
     notes: 'Both HPLC-04 criteria must pass for the test to pass.',
@@ -299,10 +311,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '17–19',
-    sourceSection: '§14',
-    sourceQuote:
-      'REFERENCE: 272 nm. ACCEPTANCE: 272 ±2 nm. Acceptable observed wavelength: 270–274 nm.',
+    sourcePages: '17',
+    sourceSection: 'ACCEPTANCE CRITERIA',
+    sourceQuote: 'Observed λmax must be 270–274 nm (272 ±2 nm).',
+    transcriptionSection: '§14',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-06'],
     notes:
@@ -326,10 +338,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '20–22',
-    sourceSection: '§15',
+    sourcePages: '20',
+    sourceSection: 'ACCEPTANCE CRITERIA',
     sourceQuote:
-      'ACCEPTANCE: Pearson r >= 0.99. IMPORTANT: Do not substitute R² >= 0.99 for r >= 0.99. The source summary contains contradictory wording. The detailed procedure specifies r >= 0.99.',
+      'Correlation coefficient r ≥0.99, following detailed procedure wording. The source summary wording appears reversed; verify the approved SOP.',
+    transcriptionSection: '§15',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-03'],
     notes:
@@ -353,10 +366,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: false,
-    sourcePages: '20–22',
-    sourceSection: '§15',
+    sourcePages: '20',
+    sourceSection: 'EQUATIONS AND CALCULATIONS',
     sourceQuote:
-      'Calculate: Slope, Intercept, Pearson Correlation Coefficient (r), Coefficient of Determination (R²), Residuals, Regression Statistics.',
+      'Pearson r = cov(X,Y)/(SDx × SDy). Report R² and residuals as supplementary diagnostics.',
+    transcriptionSection: '§15',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-03'],
     notes: 'Informational parameter. No limit is defined in the source.',
@@ -379,9 +393,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '23–25',
-    sourceSection: '§16',
-    sourceQuote: 'ACCEPTANCE: Pearson r >= 0.99.',
+    sourcePages: '23',
+    sourceSection: 'ACCEPTANCE CRITERIA',
+    sourceQuote: 'Correlation coefficient r ≥0.99.',
+    transcriptionSection: '§16',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: [],
     notes: '',
@@ -404,9 +419,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: false,
-    sourcePages: '23–25',
-    sourceSection: '§16',
-    sourceQuote: 'Calculate: Slope, Intercept, Pearson r, R², Residuals, Regression Statistics.',
+    sourcePages: '23',
+    sourceSection: 'EQUATIONS AND CALCULATIONS',
+    sourceQuote: 'Calculate Pearson r and R²; inspect residuals and point-wise deviations.',
+    transcriptionSection: '§16',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: [],
     notes: 'Informational parameter. No limit is defined in the source.',
@@ -430,10 +446,10 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'TEST_OVERALL',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '26–28',
-    sourceSection: '§17',
-    sourceQuote:
-      'Carryover (%) = (Blank Analyte Peak Area / High-Concentration Analyte Peak Area) × 100. ACCEPTANCE: Carryover <= 0.01%.',
+    sourcePages: '26',
+    sourceSection: 'ACCEPTANCE CRITERIA',
+    sourceQuote: '%Carryover ≤0.01%.',
+    transcriptionSection: '§17',
     origin: 'SOURCE_DOCUMENT',
     ambiguityRefs: ['AMB-05', 'AMB-17'],
     notes:
@@ -458,10 +474,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
     scope: 'EACH_SETPOINT',
     criterionClass: 'MEASUREMENT_TOLERANCE',
     mandatory: true,
-    sourcePages: '29–31',
-    sourceSection: '§18',
+    sourcePages: '29',
+    sourceSection: 'ACCEPTANCE CRITERIA',
     sourceQuote:
-      'The source states: Set Value ±2.0. The approved SOP must define whether this means: A. ±2.0 percentage points. OR B. ±2.0% relative deviation. The revised technical reconstruction interprets this as percentage points, but the final rule must remain subject to formal SOP approval.',
+      'Set value ±2.0. SOP must define whether this is ±2.0 percentage points or ±2.0% relative deviation. Source reconstruction assessed as percentage points.',
+    transcriptionSection: '§18',
     origin: 'TECHNICAL_INTERPRETATION',
     ambiguityRefs: ['AMB-01'],
     notes:
@@ -472,9 +489,11 @@ const SEED_CRITERIA: SeedCriterion[] = [
 /**
  * Acceptance criteria shipped with the application.
  *
- * None of them is approved: the source is a working template that has not been
- * inspected directly, and several limits are user-specified or interpreted. They
- * therefore start as `PENDING_TECHNICAL_APPROVAL` and can only support provisional
- * results until the laboratory approves them.
+ * Every quotation and page reference was verified verbatim against the 32-page PDF
+ * supplied by the laboratory on 2026-12-04. None of the criteria is approved: the
+ * source is a working template, not an approved SOP, and several limits are
+ * user-specified or interpreted. They therefore start as
+ * `PENDING_TECHNICAL_APPROVAL` and can only support provisional results until the
+ * laboratory approves them.
  */
 export const CRITERIA_SEED: AcceptanceCriterion[] = SEED_CRITERIA.map(build);

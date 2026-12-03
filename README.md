@@ -7,7 +7,7 @@ The system manages HPLC calibration sessions, keeps every acceptance limit trace
 source document, page, method revision and approval status, and produces calibration reports
 and certificates with the official laboratory letterhead.
 
-> **Release status: 0.1.0 — Stage 1 of 6 (foundation, acceptance-criteria governance, audit
+> **Release status: 0.1.1 — Stage 1 of 6 (foundation, acceptance-criteria governance, audit
 > trail, settings).** Calibration data entry, the calculation engine, approvals, reports and
 > backup are delivered in the following stages. See
 > [docs/00-implementation-plan.md](docs/00-implementation-plan.md).
@@ -84,9 +84,11 @@ scripts/          documentation generator
 
 ## Important limitations
 
-- The authoritative reference `HPLC_9_Tests_Instructions_and_Data_Entry_Forms_EN_REVISED.pdf`
-  has not been supplied. Limits transcribed from the master engineering prompt are seeded as
-  `PENDING_TECHNICAL_APPROVAL` and cannot support an official PASS decision.
+- The authoritative reference is a working template, not an approved SOP. Every seeded limit was
+  verified against the PDF supplied on 2026-12-04, but all criteria remain
+  `PENDING_TECHNICAL_APPROVAL` and cannot support an official PASS decision until the laboratory
+  approves them. The PDF is not distributed with the application; attach it under
+  Acceptance criteria → Source documents.
 - Selecting a local profile is **not** authentication, and approving in the browser is not a
   server-enforced electronic signature.
 - The system makes no claim of 21 CFR Part 11 or ISO/IEC 17025 compliance.

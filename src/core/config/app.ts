@@ -14,8 +14,13 @@ export const DB_NAME = 'SBDMA-LabCalibration';
 /** Current Dexie schema version. Increment together with a migration. */
 export const DB_SCHEMA_VERSION = 1;
 
-/** Version of the configuration seed (roles, reference documents, methods, criteria). */
-export const SEED_VERSION = 1;
+/**
+ * Version of the configuration seed (roles, reference documents, methods, criteria).
+ *
+ * Increment when seeded configuration changes. Version 2: criteria quotations and page
+ * references verified against the reference PDF supplied on 2026-12-04.
+ */
+export const SEED_VERSION = 2;
 
 export const SUPPORTED_LANGUAGES = ['en', 'ar'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];
