@@ -229,7 +229,9 @@ export function MethodsTab({
       <div
         style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}
       >
-        <Text type="secondary">{t('methods.count', { total: methods.length })}</Text>
+        <Text type="secondary">
+          {t('methods.count', { total: methods.length, count: methods.length })}
+        </Text>
         <Tooltip title={canConfigure ? undefined : t('criteria.permission.configure')}>
           <span>
             <Button
@@ -260,7 +262,7 @@ export function MethodsTab({
         okText={t('common.create')}
         cancelText={t('common.cancel')}
         title={t('methods.form.title')}
-        destroyOnClose
+        destroyOnHidden
       >
         <Form
           form={form}
@@ -359,7 +361,7 @@ export function MethodsTab({
         okText={t('methods.actions.approve')}
         cancelText={t('common.cancel')}
         title={t('methods.approve.title')}
-        destroyOnClose
+        destroyOnHidden
       >
         <Space direction="vertical" size={12} style={{ width: '100%' }}>
           {approveTarget ? (

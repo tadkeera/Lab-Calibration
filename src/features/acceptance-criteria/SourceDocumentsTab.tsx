@@ -311,7 +311,9 @@ export function SourceDocumentsTab({ documents, loading, canConfigure }: SourceD
       <Alert type="info" showIcon message={t('documents.info')} />
 
       <div className={styles.toolbar}>
-        <Text type="secondary">{t('documents.count', { total: documents.length })}</Text>
+        <Text type="secondary">
+          {t('documents.count', { total: documents.length, count: documents.length })}
+        </Text>
         <Tooltip title={canConfigure ? undefined : t('criteria.permission.configure')}>
           <span>
             <Button
@@ -376,7 +378,7 @@ export function SourceDocumentsTab({ documents, loading, canConfigure }: SourceD
         okText={t('common.create')}
         cancelText={t('common.cancel')}
         title={t('documents.form.title')}
-        destroyOnClose
+        destroyOnHidden
       >
         <Form
           form={form}

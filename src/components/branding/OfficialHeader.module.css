@@ -3,7 +3,11 @@
   width: 100%;
   background: #ffffff;
   color: #0e1424;
-  border-bottom: 1px solid rgba(14, 20, 36, 0.1);
+  /* Colours of the double rule, taken from the laboratory letterhead. */
+  --lh-rule-color: #5d7c77;
+  --lh-hairline-color: #dce0e1;
+  --lh-rule-gap: 3px;
+  --lh-hairline-height: 1px;
 }
 
 /* ---------- Layout shared by both variants ---------- */
@@ -65,11 +69,21 @@
   height: var(--lh-emblem-height);
 }
 
+/* Double rule: a teal line with a light hairline underneath. */
 .rule {
+  position: relative;
   height: var(--lh-rule-height);
-  margin: 0 var(--lh-padding-inline);
-  background: var(--brand-teal);
-  border-radius: 2px;
+  margin: 0 var(--lh-padding-inline) calc(var(--lh-rule-gap) + var(--lh-hairline-height));
+  background: var(--lh-rule-color);
+}
+
+.rule::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--lh-rule-gap));
+  height: var(--lh-hairline-height);
+  background: var(--lh-hairline-color);
 }
 
 /* ---------- Compact: application header ---------- */
@@ -125,7 +139,9 @@
   --lh-padding-inline: 3.1cqw;
   --lh-font-size: max(8.5px, 1.32cqw);
   --lh-emblem-height: 8.4cqw;
-  --lh-rule-height: max(2px, 0.26cqw);
+  --lh-rule-height: max(2px, 0.3cqw);
+  --lh-rule-gap: 0.3cqw;
+  --lh-hairline-height: max(1px, 0.1cqw);
   --lh-column-gap: 2.2cqw;
 }
 

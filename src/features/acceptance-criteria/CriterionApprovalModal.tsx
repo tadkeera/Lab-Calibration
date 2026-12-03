@@ -90,7 +90,7 @@ export function CriterionApprovalModal({
       cancelText={t('common.cancel')}
       confirmLoading={submitting}
       okButtonProps={{ danger: mode === 'withdraw' }}
-      destroyOnClose
+      destroyOnHidden
       title={mode === 'approve' ? t('criteria.approve.title') : t('criteria.withdraw.title')}
     >
       <Space direction="vertical" size={12} style={{ width: '100%' }}>

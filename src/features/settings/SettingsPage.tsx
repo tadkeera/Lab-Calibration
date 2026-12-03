@@ -225,7 +225,9 @@ function UsersTab() {
       <Alert type="warning" showIcon message={t('settings.users.note')} />
 
       <div className={styles.toolbar}>
-        <Text type="secondary">{t('settings.users.count', { total: users?.length ?? 0 })}</Text>
+        <Text type="secondary">
+          {t('settings.users.count', { total: users?.length ?? 0, count: users?.length ?? 0 })}
+        </Text>
         <Tooltip title={canManage ? undefined : t('settings.users.permission')}>
           <span>
             <Button
@@ -278,7 +280,7 @@ function UsersTab() {
         okText={editing ? t('common.save') : t('common.create')}
         cancelText={t('common.cancel')}
         title={editing ? t('settings.users.editTitle') : t('settings.users.addTitle')}
-        destroyOnClose
+        destroyOnHidden
       >
         <Form form={form} layout="vertical">
           <Form.Item

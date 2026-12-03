@@ -214,7 +214,7 @@ export function CriteriaTable({
         pageSize: 10,
         showSizeChanger: true,
         pageSizeOptions: ['10', '20', '50'],
-        showTotal: (total) => t('common.totalCount', { total }),
+        showTotal: (total) => t('common.totalCount', { total, count: total }),
       }}
       onRow={(criterion) => ({
         onDoubleClick: () => onSelect(criterion),

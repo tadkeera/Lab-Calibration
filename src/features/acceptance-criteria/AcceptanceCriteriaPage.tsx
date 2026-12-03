@@ -170,7 +170,7 @@ export function AcceptanceCriteriaPage() {
               children: (
                 <Space direction="vertical" size={16} style={{ width: '100%' }}>
                   <Row gutter={[12, 12]} align="middle">
-                    <Col xs={24} md={8} lg={7}>
+                    <Col xs={24} md={9} lg={9}>
                       <Input.Search
                         allowClear
                         placeholder={t('criteria.filters.searchPlaceholder')}
@@ -191,7 +191,7 @@ export function AcceptanceCriteriaPage() {
                         }))}
                       />
                     </Col>
-                    <Col xs={12} md={5} lg={5}>
+                    <Col xs={12} md={4} lg={4}>
                       <Select
                         allowClear
                         style={{ width: '100%' }}
@@ -206,7 +206,7 @@ export function AcceptanceCriteriaPage() {
                         ].map((value) => ({ value, label: t(`criteria.status.${value}`) }))}
                       />
                     </Col>
-                    <Col xs={12} md={4} lg={4}>
+                    <Col xs={12} md={4} lg={3}>
                       <Select
                         allowClear
                         style={{ width: '100%' }}

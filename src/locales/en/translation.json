@@ -52,7 +52,10 @@
     "test": "Test",
     "theme": "Theme",
     "title": "Title",
-    "totalCount": "{{total}} records",
+    "totalCount": {
+      "one": "{{total}} record",
+      "other": "{{total}} records"
+    },
     "unit": "Unit",
     "unknown": "Unknown",
     "version": "Version",
@@ -134,7 +137,6 @@
     "phases": "master prompt phases {{phases}}",
     "status": {
       "delivered": "Delivered",
-      "current": "In progress — stage {{stage}} of {{total}}",
       "planned": "Planned"
     },
     "stage1": {
@@ -264,7 +266,7 @@
       "superseded": "Superseded revisions"
     },
     "filters": {
-      "searchPlaceholder": "Search code, parameter, source or method",
+      "searchPlaceholder": "Search code, parameter or source",
       "includeSuperseded": "Include superseded"
     },
     "revision": "Rev. {{revision}}",
@@ -291,11 +293,7 @@
       "EACH_SETPOINT": "Each setpoint",
       "TEST_OVERALL": "Whole test"
     },
-    "class": {
-      "MEASUREMENT_TOLERANCE": "Measurement tolerance",
-      "MAINTENANCE_THRESHOLD": "Maintenance / operating-life threshold",
-      "METHOD_VALIDATION": "Method validation"
-    },
+    "class": "Criterion class",
     "origin": {
       "SOURCE_DOCUMENT": "Source document",
       "USER_SPECIFIED": "User-specified",
@@ -376,7 +374,6 @@
     "decisionRequired": "Decision required",
     "parameterKey": "Parameter key",
     "evaluationMode": "Evaluation mode",
-    "class": "Criterion class",
     "mandatory": "Required for the test decision",
     "ambiguityRefs": "Ambiguity references",
     "limitMin": "Lower limit",
@@ -412,7 +409,10 @@
   },
   "documents": {
     "info": "Attach the PDF of each controlled source document. The file is stored in the local database so it stays available offline, and its SHA-256 hash is recorded.",
-    "count": "{{total}} documents",
+    "count": {
+      "one": "{{total}} document",
+      "other": "{{total}} documents"
+    },
     "notAttached": "No file attached",
     "hashUnavailable": "Hash unavailable (Web Crypto not available)",
     "issuedDate": "Issued date",
@@ -444,7 +444,10 @@
   },
   "methods": {
     "info": "A method describes the controlled procedure and the instruments it applies to. A draft method cannot support an official calibration decision.",
-    "count": "{{total}} methods",
+    "count": {
+      "one": "{{total}} method",
+      "other": "{{total}} methods"
+    },
     "instrumentType": "Instrument type",
     "applicableTo": "Applicable to",
     "manufacturers": "Applicable manufacturers",
@@ -550,7 +553,10 @@
     },
     "users": {
       "note": "Local profiles identify who performs an action; they are not authenticated accounts. Permissions are enforced in the browser only and do not replace server-side authorization.",
-      "count": "{{total}} profiles",
+      "count": {
+        "one": "{{total}} profile",
+        "other": "{{total}} profiles"
+      },
       "add": "Add profile",
       "addTitle": "Add local profile",
       "editTitle": "Edit local profile",

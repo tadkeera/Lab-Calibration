@@ -225,7 +225,7 @@ export function AuditHistoryPage() {
               pageSize: 20,
               showSizeChanger: true,
               pageSizeOptions: ['20', '50', '100'],
-              showTotal: (total) => t('common.totalCount', { total }),
+              showTotal: (total) => t('common.totalCount', { total, count: total }),
             }}
             expandable={{
               rowExpandable: (event) => event.previousValue !== null || event.newValue !== null,

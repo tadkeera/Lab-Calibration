@@ -1,7 +1,7 @@
 import { Timeline, Typography } from 'antd';
-import { CheckCircleFilled, ClockCircleFilled, MinusCircleOutlined } from '@ant-design/icons';
+import { CheckCircleFilled, MinusCircleOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { CURRENT_STAGE, TOTAL_STAGES } from '@/app/navigation';
+import { CURRENT_STAGE } from '@/app/navigation';
 import { STAGES } from '@/app/roadmap';
 
 const { Text } = Typography;
@@ -13,15 +13,12 @@ export function RoadmapCard() {
   return (
     <Timeline
       items={STAGES.map((entry) => {
-        const delivered = entry.stage < CURRENT_STAGE;
-        const current = entry.stage === CURRENT_STAGE;
+        const delivered = entry.stage <= CURRENT_STAGE;
         return {
           key: entry.stage,
-          color: delivered ? 'green' : current ? 'blue' : 'gray',
+          color: delivered ? 'green' : 'gray',
           dot: delivered ? (
             <CheckCircleFilled style={{ color: '#2e7d32', fontSize: 16 }} />
-          ) : current ? (
-            <ClockCircleFilled style={{ color: '#2f6f6b', fontSize: 16 }} />
           ) : (
             <MinusCircleOutlined style={{ color: '#8793ab', fontSize: 16 }} />
           ),
@@ -37,14 +34,10 @@ export function RoadmapCard() {
                 </Text>
               </div>
               <Text
-                type={delivered ? 'success' : current ? undefined : 'secondary'}
+                type={delivered ? 'success' : 'secondary'}
                 style={{ fontSize: 12, fontWeight: 600 }}
               >
-                {delivered
-                  ? t('roadmap.status.delivered')
-                  : current
-                    ? t('roadmap.status.current', { stage: CURRENT_STAGE, total: TOTAL_STAGES })
-                    : t('roadmap.status.planned')}
+                {t(delivered ? 'roadmap.status.delivered' : 'roadmap.status.planned')}
               </Text>
             </div>
           ),

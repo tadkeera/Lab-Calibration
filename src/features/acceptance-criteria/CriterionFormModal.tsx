@@ -211,7 +211,7 @@ export function CriterionFormModal({
       cancelText={t('common.cancel')}
       confirmLoading={submitting}
       width={860}
-      destroyOnClose
+      destroyOnHidden
       title={mode === 'create' ? t('criteria.form.titleCreate') : t('criteria.form.titleRevise')}
     >
       <Space direction="vertical" size={12} style={{ width: '100%' }}>

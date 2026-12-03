@@ -10,10 +10,27 @@ import en from '@/locales/en/translation.json';
 
 type Dictionary = Record<string, unknown>;
 
+/** Plural suffixes understood by i18next. */
+const PLURAL_FORMS = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
+
+function isPluralGroup(value: Dictionary): boolean {
+  const keys = Object.keys(value);
+  return keys.length > 0 && keys.every((key) => PLURAL_FORMS.has(key));
+}
+
+/**
+ * Leaf keys of a dictionary. A group of plural forms counts as one key, because
+ * English and Arabic use different sets of forms for the same key.
+ */
 function flatten(dictionary: Dictionary, prefix = ''): string[] {
   return Object.entries(dictionary).flatMap(([key, value]) => {
     const fullKey = prefix ? `${prefix}.${key}` : key;
-    if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+    if (
+      value !== null &&
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      !isPluralGroup(value as Dictionary)
+    ) {
       return flatten(value as Dictionary, fullKey);
     }
     return [fullKey];
@@ -27,6 +44,16 @@ function resolve(dictionary: Dictionary, key: string): unknown {
     }
     return undefined;
   }, dictionary);
+}
+
+/** A key is defined when it is a string or a group of plural forms. */
+function isDefined(value: unknown): boolean {
+  if (typeof value === 'string') return true;
+  if (value !== null && typeof value === 'object') {
+    const forms = Object.values(value as Dictionary);
+    return forms.length > 0 && forms.every((form) => typeof form === 'string');
+  }
+  return false;
 }
 
 function sourceFiles(directory: string): string[] {
@@ -50,10 +77,30 @@ describe('translation dictionaries', () => {
     const empty = [en, ar].flatMap((dictionary) =>
       flatten(dictionary).filter((key) => {
         const value = resolve(dictionary, key);
-        return typeof value === 'string' && value.trim().length === 0;
+        if (typeof value === 'string') return value.trim().length === 0;
+        if (value !== null && typeof value === 'object') {
+          return Object.values(value as Dictionary).some(
+            (form) => typeof form === 'string' && form.trim().length === 0,
+          );
+        }
+        return false;
       }),
     );
     expect(empty).toEqual([]);
+  });
+
+  it('defines the plural forms required by each language', () => {
+    expect(isPluralGroup(en.common.totalCount)).toBe(true);
+    expect(Object.keys(en.common.totalCount).sort()).toEqual(['one', 'other']);
+    // Arabic uses six forms.
+    expect(Object.keys(ar.common.totalCount).sort()).toEqual([
+      'few',
+      'many',
+      'one',
+      'other',
+      'two',
+      'zero',
+    ]);
   });
 
   it('defines every literal translation key used in the source', () => {
@@ -66,7 +113,7 @@ describe('translation dictionaries', () => {
       for (const match of content.matchAll(pattern)) {
         const key = match[2];
         if (key === undefined || key.includes('${')) continue;
-        if (typeof resolve(en, key) !== 'string') {
+        if (!isDefined(resolve(en, key))) {
           missing.push(`${path.relative(srcRoot, file)}: ${key}`);
         }
       }
@@ -77,7 +124,7 @@ describe('translation dictionaries', () => {
 
   it('defines labels for every permission, role, audit action and audit entity', () => {
     for (const permission of ALL_PERMISSIONS) {
-      expect(typeof resolve(en, `permissions.${permission.replace(':', '_')}`)).toBe('string');
+      expect(isDefined(resolve(en, `permissions.${permission.replace(':', '_')}`))).toBe(true);
     }
     for (const role of ROLE_CODES) {
       expect(typeof resolve(en, `roles.${role}`)).toBe('string');
