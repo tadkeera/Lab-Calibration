@@ -59,7 +59,8 @@ a past decision.
 ## Services and auditing
 
 Domain services (`criteriaService`, `referenceDocumentsService`, `methodsService`,
-`identityService`, `attachmentsService`) validate input with Zod, check permissions through
+`identityService`, `attachmentsService`, `devicesService`, `referenceEquipmentService`,
+`sessionsService`) validate input with Zod, check permissions through
 `requirePermission`, write inside a Dexie transaction and record an audit event in the same
 transaction. File reading and hashing happen before the transaction opens, because an IndexedDB
 transaction commits as soon as the code awaits a non-database operation.
@@ -82,11 +83,23 @@ light and dark modes. The official header (`components/branding/OfficialHeader`)
 variant for the application chrome and a full letterhead variant (container queries) used later
 by reports and certificates.
 
+### Calibration workflow
+
+A session carries its own copy of the eleven workflow steps
+(`domain/calibration/workflow.ts`): instrument verification, environmental verification, test
+selection, data entry, run calibration, mathematical calculations, statistical analysis, graph
+generation, technical review, manager approval and certificate generation. Each step records
+who completed it, when and with which note. Confirming step 3 freezes the acceptance-criteria
+revisions in force on the nine test records, so later criterion changes cannot alter what was
+applied to the session. Steps that belong to a later delivery stage are displayed as scheduled;
+the application never shows a control that does not work.
+
 ## Routing
 
 `HashRouter` keeps every URL valid on static hosting without rewrite rules. Each route is
 wrapped in an error boundary. Modules that belong to a later stage render a planned-module
-screen that states the stage in which they are delivered.
+screen that states the stage in which they are delivered. A calibration session is opened at
+`#/calibration-records/:sessionId`.
 
 ## Testing
 

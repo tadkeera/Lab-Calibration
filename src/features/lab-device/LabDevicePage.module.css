@@ -1,0 +1,71 @@
+.alert {
+  margin-bottom: 16px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.emptyCard {
+  border-radius: 14px;
+  padding-block: 24px;
+}
+
+.emptyIcon {
+  font-size: 56px;
+  color: #8793ab;
+}
+
+.deviceCard {
+  height: 100%;
+  border-radius: 14px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 12px;
+  font-size: 20px;
+  color: #2f6f6b;
+  background: #e4efee;
+}
+
+.identity {
+  min-width: 0;
+}
+
+.tags {
+  margin-block: 8px 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 1199px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

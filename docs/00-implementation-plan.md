@@ -16,15 +16,18 @@ for approval from the project owner before the next stage starts.
 | Audit trail and local profiles with roles and permissions                             | Done   |
 | Dashboard, settings, planned-module screens, documentation                            | Done   |
 
-## Stage 2 — Lab device and session structure (phases 7–8)
+## Stage 2 — Lab device and session structure (phases 7–8) · delivered in 0.2.0
 
-- LAB DEVICE module: instrument registry (HPLC / PerkinElmer defaults; serial number,
-  manufacturer, instrument ID and model number; SOP number empty until entered), instrument
-  compatibility verification status.
-- Reference equipment registry (thermometer, certified reference materials) with calibration
-  certificate number and expiry.
-- Calibration session structure: the 11-step workflow, the nine tests per session, environment
-  and instrument identification, session states.
+| Item                                                                                                                                                                  | Result |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| LAB DEVICE registry: HPLC / PerkinElmer defaults, model, serial number, instrument ID and SOP number empty until entered                                              | Done   |
+| Device cards with View, Edit, History, Start Calibration and Archive; no deletion of historical records                                                               | Done   |
+| Compatibility review (Shimadzu method on a PerkinElmer instrument): automatic assessment never verifies; the technical reviewer decides                               | Done   |
+| Reference equipment registry with certificate number, calibration and expiry dates, validity and out-of-service state                                                 | Done   |
+| Calibration session: unique ID `CAL-YYYY-NNNN`, instrument, date, operator, SOP, method revision, environment, reference equipment, nine test records                 | Done   |
+| Eleven-step workflow; steps 1–3 (instrument verification, environmental verification, test selection with frozen criteria) implemented, steps 4–11 shown as scheduled | Done   |
+| Session cancellation with reason; one open session per instrument                                                                                                     | Done   |
+| English and Arabic dictionaries, unit tests for the three services, smoke tests for the new pages                                                                     | Done   |
 
 ## Stage 3 — Data entry and calculation engine (phases 9–12)
 

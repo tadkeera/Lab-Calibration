@@ -43,6 +43,7 @@ import { identityRepository } from '@/domain/identity/identityRepository';
 import { identityService } from '@/domain/identity/identityService';
 import type { Role, RoleCode, User, UserInput } from '@/domain/identity/types';
 import { listMigrations } from '@/domain/migrations/migrationsService';
+import { APPROVAL_PERMISSIONS } from '@/domain/shared/permissions';
 import { hasPermission } from '@/domain/shared/requirePermission';
 import { pickText } from '@/domain/shared/localized';
 import { toErrorMessage } from '@/domain/shared/errors';
@@ -250,6 +251,10 @@ function UsersTab() {
         pagination={false}
       />
 
+      <Paragraph type="secondary" style={{ marginTop: 16, marginBottom: 8 }}>
+        {t('settings.users.approvalLegend')}
+      </Paragraph>
+
       <div className={styles.roles}>
         {(roles ?? []).map((role: Role) => (
           <Card
@@ -263,7 +268,12 @@ function UsersTab() {
             </Paragraph>
             <Space size={[6, 6]} wrap>
               {role.permissions.map((permission) => (
-                <Tag key={permission}>{t(permissionLabelKey(permission))}</Tag>
+                <Tag
+                  key={permission}
+                  color={APPROVAL_PERMISSIONS.includes(permission) ? 'gold' : undefined}
+                >
+                  {t(permissionLabelKey(permission))}
+                </Tag>
               ))}
             </Space>
           </Card>

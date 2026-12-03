@@ -19,6 +19,8 @@ export const AUDIT_ACTIONS = [
   'RESTORE_BACKUP',
   'ATTACH_FILE',
   'DETACH_FILE',
+  'VERIFY_COMPATIBILITY',
+  'CANCEL',
   'SWITCH_PROFILE',
   'SEED',
 ] as const;

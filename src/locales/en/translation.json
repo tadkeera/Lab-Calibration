@@ -10,6 +10,7 @@
     "cancel": "Cancel",
     "close": "Close",
     "code": "Code",
+    "confirm": "Confirm",
     "create": "Create",
     "createdAt": "Created",
     "createdBy": "Created by",
@@ -52,10 +53,8 @@
     "test": "Test",
     "theme": "Theme",
     "title": "Title",
-    "totalCount": {
-      "one": "{{total}} record",
-      "other": "{{total}} records"
-    },
+    "totalCount_one": "{{total}} record",
+    "totalCount_other": "{{total}} records",
     "unit": "Unit",
     "unknown": "Unknown",
     "version": "Version",
@@ -172,7 +171,7 @@
   "roleDescriptions": {
     "ENGINEER": "Registers instruments, enters readings, executes tests and submits calibrations.",
     "MANAGER": "Reviews data, calculations and criteria; verifies instrument compatibility; approves or rejects.",
-    "ADMIN": "Manages users, roles, settings and backups. Does not hold technical approval permissions."
+    "ADMIN": "Manages users, roles, settings and backups. Holds every permission, including technical approvals."
   },
   "permissions": {
     "device_create": "Register devices",
@@ -197,6 +196,7 @@
     "backup_manage": "Manage backups"
   },
   "decision": {
+    "title": "Decision",
     "PASS": "PASS",
     "FAIL": "FAIL",
     "PENDING_REVIEW": "PENDING REVIEW",
@@ -327,8 +327,8 @@
     },
     "permission": {
       "configure": "Requires the Calibration Department Manager or System Administrator profile",
-      "approve": "Requires the Calibration Department Manager profile",
-      "readOnly": "The active profile ({{role}}) can view the registry. Configuration requires the Calibration Department Manager or System Administrator profile; approval requires the Manager profile."
+      "approve": "Requires the Calibration Department Manager or System Administrator profile",
+      "readOnly": "The active profile ({{role}}) can view the registry. Configuration and approval require the Calibration Department Manager or System Administrator profile."
     },
     "messages": {
       "created": "Criterion created",
@@ -409,10 +409,8 @@
   },
   "documents": {
     "info": "Attach the PDF of each controlled source document. The file is stored in the local database so it stays available offline, and its SHA-256 hash is recorded.",
-    "count": {
-      "one": "{{total}} document",
-      "other": "{{total}} documents"
-    },
+    "count_one": "{{total}} document",
+    "count_other": "{{total}} documents",
     "notAttached": "No file attached",
     "hashUnavailable": "Hash unavailable (Web Crypto not available)",
     "issuedDate": "Issued date",
@@ -444,10 +442,8 @@
   },
   "methods": {
     "info": "A method describes the controlled procedure and the instruments it applies to. A draft method cannot support an official calibration decision.",
-    "count": {
-      "one": "{{total}} method",
-      "other": "{{total}} methods"
-    },
+    "count_one": "{{total}} method",
+    "count_other": "{{total}} methods",
     "instrumentType": "Instrument type",
     "applicableTo": "Applicable to",
     "manufacturers": "Applicable manufacturers",
@@ -470,6 +466,314 @@
       "APPROVED": "Approved",
       "DRAFT": "Draft",
       "SUPERSEDED": "Superseded"
+    }
+  },
+  "devices": {
+    "title": "LAB DEVICE",
+    "subtitle": "Instrument registry. The initial configuration is HPLC / PerkinElmer; the model, serial number, instrument ID and SOP number stay empty until entered.",
+    "actions": {
+      "add": "Add instrument",
+      "archive": "Archive",
+      "edit": "Edit",
+      "history": "History",
+      "start": "Start Calibration",
+      "verify": "Compatibility review",
+      "view": "View"
+    },
+    "archive": {
+      "confirm": "Archive",
+      "description": "Archiving removes the instrument from active use. Historical calibration records are kept; instruments are never deleted.",
+      "reason": "Reason",
+      "reasonHelp": "Provide a reason of at least 5 characters",
+      "title": "Archive instrument"
+    },
+    "compatibility": {
+      "assessmentTitle": "Automatic assessment",
+      "blocking": "Official approval is blocked until the technical reviewer completes the compatibility review.",
+      "decision": "Decision",
+      "issues": {
+        "METHOD_NOT_ASSIGNED": "No calibration method is assigned to this instrument.",
+        "MANUFACTURER_MISMATCH": "The method was not written for this manufacturer.",
+        "MODEL_MISMATCH": "The method was not written for this model.",
+        "METHOD_NOT_APPROVED": "The method is not approved yet."
+      },
+      "method": "Calibration method",
+      "modalTitle": "Technical compatibility review",
+      "noReview": "Not reviewed yet",
+      "note": "Review note",
+      "noteHelp": "Provide a note of at least 5 characters",
+      "reviewedAt": "Reviewed at",
+      "reviewedBy": "Reviewed by",
+      "save": "Save review",
+      "status": {
+        "UNVERIFIED": "Unverified",
+        "REVIEW_REQUIRED": "Review required",
+        "VERIFIED": "Verified",
+        "NOT_COMPATIBLE": "Not compatible"
+      },
+      "title": "Method compatibility",
+      "warning": "The HPLC method is written for Shimadzu instruments. A PerkinElmer instrument requires a technical compatibility review; the application never assumes compatibility."
+    },
+    "details": {
+      "calibration": "Calibration",
+      "calibrationStatus": "Calibration status",
+      "dueNotConfigured": "Not configured",
+      "identity": "Identity",
+      "lastCalibration": "Last calibration",
+      "nextDue": "Next calibration due",
+      "noSessions": "No calibration session has been recorded for this instrument.",
+      "notFound": "Instrument not found",
+      "overview": "Overview",
+      "sessions": "History",
+      "tests": "Tests",
+      "title": "Instrument details"
+    },
+    "empty": {
+      "description": "Add the HPLC instrument to start a calibration.",
+      "title": "No instrument registered"
+    },
+    "fields": {
+      "idNumber": "Instrument ID",
+      "instrumentType": "Instrument type",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "name": "Name",
+      "notEntered": "Not entered",
+      "serialNumber": "Serial number",
+      "sopNumber": "SOP number"
+    },
+    "form": {
+      "createTitle": "Add instrument",
+      "editTitle": "Edit instrument",
+      "hint": "Only the name, type and manufacturer are required. The model, serial number, instrument ID and SOP number can be entered later by an authorized user.",
+      "validationFailed": "The instrument could not be saved"
+    },
+    "kpi": {
+      "active": "Active",
+      "inProgress": "Calibration in progress",
+      "reviewRequired": "Review required",
+      "total": "Instruments"
+    },
+    "messages": {
+      "archived": "Instrument archived",
+      "created": "Instrument registered",
+      "reviewed": "Compatibility review recorded",
+      "sessionCreated": "Calibration session {{id}} created",
+      "updated": "Instrument updated"
+    },
+    "permission": {
+      "create": "Your role cannot register instruments.",
+      "start": "Your role cannot start a calibration."
+    },
+    "startBlocked": {
+      "openSession": "This instrument already has an open calibration session."
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "ARCHIVED": "Archived"
+    },
+    "calibrationStatus": {
+      "NOT_CALIBRATED": "Not calibrated",
+      "IN_PROGRESS": "In progress",
+      "PENDING_APPROVAL": "Pending approval",
+      "CALIBRATED_PASS": "Calibrated – pass",
+      "CALIBRATED_FAIL": "Calibrated – fail",
+      "OVERDUE": "Overdue"
+    }
+  },
+  "referenceEquipment": {
+    "title": "Reference Equipment",
+    "subtitle": "Calibrated reference standards used during calibration, with their certificates.",
+    "actions": {
+      "add": "Add equipment",
+      "edit": "Edit",
+      "outOfService": "Take out of service",
+      "returnToService": "Return to service"
+    },
+    "categories": {
+      "THERMOMETER": "Thermometer",
+      "STOPWATCH": "Stopwatch / timer",
+      "VOLUMETRIC_GLASSWARE": "Volumetric glassware",
+      "REFERENCE_MATERIAL": "Reference material",
+      "BALANCE": "Balance",
+      "OTHER": "Other"
+    },
+    "empty": "No reference equipment registered.",
+    "expiredAlert": "Expired certificates: {{expired}}",
+    "fields": {
+      "calibratedBy": "Calibrated by",
+      "calibrationDate": "Calibration date",
+      "category": "Category",
+      "certificateNumber": "Certificate number",
+      "expiryDate": "Expiry date",
+      "idNumber": "Equipment ID",
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "name": "Name",
+      "notes": "Notes",
+      "serialNumber": "Serial number",
+      "uncertainty": "Uncertainty"
+    },
+    "form": {
+      "createTitle": "Add reference equipment",
+      "editTitle": "Edit reference equipment",
+      "validationFailed": "The equipment could not be saved"
+    },
+    "messages": {
+      "created": "Reference equipment registered",
+      "outOfService": "Equipment taken out of service",
+      "returned": "Equipment returned to service",
+      "updated": "Reference equipment updated"
+    },
+    "permission": {
+      "manage": "Your role cannot manage reference equipment."
+    },
+    "reason": "Reason",
+    "reasonHelp": "Provide a reason of at least 5 characters",
+    "status": {
+      "VALID": "Valid",
+      "EXPIRED": "Expired",
+      "OUT_OF_SERVICE": "Out of service"
+    }
+  },
+  "sessions": {
+    "title": "Calibration Records",
+    "subtitle": "Every calibration session with its workflow progress, state and approval.",
+    "empty": "No calibration session has been created yet. Start a calibration from the instrument registry.",
+    "fields": {
+      "calibrationId": "Calibration ID",
+      "instrument": "Instrument",
+      "date": "Calibration date",
+      "operator": "Operator",
+      "method": "Method",
+      "sop": "SOP",
+      "progress": "Steps completed",
+      "status": "State"
+    },
+    "detail": {
+      "cancel": "Cancel session",
+      "cancelDescription": "Cancelling closes the session with a reason. The record is kept and the instrument becomes available again.",
+      "cancelReason": "Reason",
+      "cancelTitle": "Cancel calibration session",
+      "closedNotice": "This session is closed. Its data is read-only.",
+      "executed": "Executed",
+      "humidity": "Relative humidity",
+      "information": "Session information",
+      "noReferenceEquipment": "No reference equipment selected",
+      "notFound": "Calibration session not found",
+      "open": "Open",
+      "pressure": "Ambient pressure",
+      "referenceEquipment": "Reference equipment",
+      "steps": "Workflow",
+      "temperature": "Temperature",
+      "tests": "Tests"
+    },
+    "messages": {
+      "cancelled": "Calibration session cancelled",
+      "stepCompleted": "Step {{step}} completed"
+    },
+    "step": {
+      "complete": "Completed",
+      "scheduled": "This step is delivered in stage {{stage}}."
+    },
+    "step1": {
+      "confirm": "Confirm instrument verification",
+      "equipmentHelp": "Only equipment with a valid certificate can be selected.",
+      "openInstrument": "Open instrument",
+      "sopMissingTitle": "The instrument has no SOP number",
+      "sopMissingDescription": "Enter the approved SOP number on the instrument record before completing this step.",
+      "thermometerWarning": "No thermometer is selected. The temperature test (HPLC-03) requires a reference thermometer."
+    },
+    "step2": {
+      "confirm": "Confirm environmental verification",
+      "rule": "Temperature and relative humidity are required. The application records the values; the acceptance limits are defined by the approved SOP."
+    },
+    "step3": {
+      "confirm": "Confirm test selection",
+      "criteriaInForce": "Criteria in force",
+      "frozen": "Criteria frozen",
+      "pendingApproval": "Pending approval",
+      "prerequisites": "Complete instrument verification and environmental verification first.",
+      "rule": "Confirming freezes the acceptance criteria revisions used for this session. Criteria pending technical approval are recorded as such."
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "IN_PROGRESS": "In progress",
+      "CALCULATED": "Calculated",
+      "SUBMITTED": "Submitted",
+      "UNDER_REVIEW": "Under review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CORRECTION_REQUESTED": "Correction requested",
+      "SUPERSEDED": "Superseded",
+      "CANCELLED": "Cancelled"
+    },
+    "approvalStatus": {
+      "NOT_SUBMITTED": "Not submitted",
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "CORRECTION_REQUESTED": "Correction requested"
+    },
+    "overallStatus": {
+      "NOT_EVALUATED": "Not evaluated",
+      "PASS": "Pass",
+      "FAIL": "Fail",
+      "PENDING_REVIEW": "Pending review"
+    },
+    "testStatus": {
+      "NOT_STARTED": "Not started",
+      "IN_PROGRESS": "In progress",
+      "CALCULATED": "Calculated",
+      "REVIEWED": "Reviewed"
+    }
+  },
+  "workflow": {
+    "steps": {
+      "instrumentVerification": {
+        "title": "Instrument verification",
+        "description": "Confirm the instrument identity, the SOP reference and the reference equipment."
+      },
+      "environmentalVerification": {
+        "title": "Environmental verification",
+        "description": "Record the temperature, relative humidity and ambient pressure."
+      },
+      "testSelection": {
+        "title": "Test selection",
+        "description": "Confirm the nine tests and freeze the acceptance criteria revisions."
+      },
+      "dataEntry": {
+        "title": "Data entry",
+        "description": "Enter the raw readings for each test."
+      },
+      "runCalibration": {
+        "title": "Run calibration",
+        "description": "Record the execution of each test."
+      },
+      "mathematicalCalculations": {
+        "title": "Mathematical calculations",
+        "description": "Compute the results with the equations of the method."
+      },
+      "statisticalAnalysis": {
+        "title": "Statistical analysis",
+        "description": "Compute means, standard deviations and relative standard deviations."
+      },
+      "graphGeneration": {
+        "title": "Graph generation",
+        "description": "Generate the calibration graphs."
+      },
+      "technicalReview": {
+        "title": "Technical review",
+        "description": "Review the raw data, results and attachments."
+      },
+      "managerApproval": {
+        "title": "Manager approval",
+        "description": "Approve, reject or request a correction."
+      },
+      "certificateGeneration": {
+        "title": "Certificate generation",
+        "description": "Issue the calibration certificate."
+      }
     }
   },
   "audit": {
@@ -510,7 +814,9 @@
       "ATTACH_FILE": "File attached",
       "DETACH_FILE": "File removed",
       "SWITCH_PROFILE": "Switched profile",
-      "SEED": "Configuration seeded"
+      "SEED": "Configuration seeded",
+      "VERIFY_COMPATIBILITY": "Verify compatibility",
+      "CANCEL": "Cancel"
     },
     "entities": {
       "device": "Device",
@@ -553,16 +859,15 @@
     },
     "users": {
       "note": "Local profiles identify who performs an action; they are not authenticated accounts. Permissions are enforced in the browser only and do not replace server-side authorization.",
-      "count": {
-        "one": "{{total}} profile",
-        "other": "{{total}} profiles"
-      },
+      "count_one": "{{total}} profile",
+      "count_other": "{{total}} profiles",
       "add": "Add profile",
       "addTitle": "Add local profile",
       "editTitle": "Edit local profile",
       "created": "Profile created",
       "updated": "Profile updated",
-      "permission": "Requires the System Administrator profile"
+      "permission": "Requires the System Administrator profile",
+      "approvalLegend": "Gold tags mark technical approval permissions."
     },
     "storage": {
       "warning": "Clearing browser storage can cause permanent loss of local data. Export a backup before clearing storage or reinstalling the browser.",

@@ -5,9 +5,13 @@ import { AppShell } from '@/app/layout/AppShell';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { AcceptanceCriteriaPage } from '@/features/acceptance-criteria/AcceptanceCriteriaPage';
 import { AuditHistoryPage } from '@/features/audit-history/AuditHistoryPage';
+import { CalibrationRecordsPage } from '@/features/calibration-records/CalibrationRecordsPage';
+import { SessionDetailPage } from '@/features/calibration-records/SessionDetailPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
+import { LabDevicePage } from '@/features/lab-device/LabDevicePage';
 import { NotFoundPage } from '@/features/planned/NotFoundPage';
 import { PlannedModulePage } from '@/features/planned/PlannedModulePage';
+import { ReferenceEquipmentPage } from '@/features/reference-equipment/ReferenceEquipmentPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 
 /**
@@ -28,19 +32,14 @@ export function AppRouter() {
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={page(<DashboardPage />)} />
-          <Route path="lab-device" element={page(<PlannedModulePage moduleKey="lab-device" />)} />
-          <Route
-            path="calibration-records"
-            element={page(<PlannedModulePage moduleKey="calibration-records" />)}
-          />
+          <Route path="lab-device" element={page(<LabDevicePage />)} />
+          <Route path="calibration-records" element={page(<CalibrationRecordsPage />)} />
+          <Route path="calibration-records/:sessionId" element={page(<SessionDetailPage />)} />
           <Route
             path="calibration-reports"
             element={page(<PlannedModulePage moduleKey="calibration-reports" />)}
           />
-          <Route
-            path="reference-equipment"
-            element={page(<PlannedModulePage moduleKey="reference-equipment" />)}
-          />
+          <Route path="reference-equipment" element={page(<ReferenceEquipmentPage />)} />
           <Route
             path="approval-center"
             element={page(<PlannedModulePage moduleKey="approval-center" />)}

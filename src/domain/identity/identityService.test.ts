@@ -4,6 +4,7 @@ import { identityRepository } from '@/domain/identity/identityRepository';
 import { identityService } from '@/domain/identity/identityService';
 import type { UserInput } from '@/domain/identity/types';
 import { ConflictError, PermissionDeniedError } from '@/domain/shared/errors';
+import { ALL_PERMISSIONS } from '@/domain/shared/permissions';
 import { ADMIN_ID, ENGINEER_ID, MANAGER_ID, actorFor, resetDatabase } from '@/test/database';
 
 const newUser: UserInput = {
@@ -34,6 +35,14 @@ describe('identityService', () => {
 
     const manager = await actorFor(MANAGER_ID);
     expect(manager.permissions).toContain('criteria:approve');
+    expect(manager.permissions).not.toContain('users:manage');
+
+    // Owner decision of 2026-12-04: the administrator holds every permission.
+    const admin = await actorFor(ADMIN_ID);
+    expect(admin.permissions).toEqual(ALL_PERMISSIONS);
+    expect(admin.permissions).toContain('criteria:approve');
+    expect(admin.permissions).toContain('session:approve');
+    expect(admin.permissions).toContain('device:verify-compatibility');
   });
 
   it('denies user management to non-administrators', async () => {

@@ -7,6 +7,69 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- **LAB DEVICE — instrument registry.** The initial configuration is HPLC / PerkinElmer; the
+  model, serial number, instrument ID and SOP number stay empty until an authorized user enters
+  them. Every card offers View, Edit, History, Start Calibration and Archive. Instruments are
+  archived with a reason and never deleted; an instrument with an open session cannot be
+  archived.
+- **Compatibility review.** The seeded HPLC method is written for Shimadzu instruments, so a
+  PerkinElmer instrument raises a compatibility warning and its method-verification status.
+  The automatic assessment reports the issues (method not assigned, manufacturer mismatch, model
+  mismatch, method not approved) but never marks compatibility as verified: only the technical
+  reviewer can record that decision. Changing the manufacturer, model or type resets the review.
+- **Reference equipment registry.** Thermometers, timers, volumetric glassware, reference
+  materials and balances with certificate number (required and unique), calibration and expiry
+  dates, uncertainty, validity state, and out-of-service / return-to-service with a reason. An
+  expired certificate is reported as expired without rewriting the stored record.
+- **Calibration sessions.** A session is created for an active instrument with an assigned
+  method and no open session; it receives the unique identifier `CAL-YYYY-NNNN`, the instrument,
+  date, operator, SOP reference, method and method revision, environment, reference equipment
+  and nine test records. One open session per instrument is allowed. A session can be cancelled
+  with a reason, which frees the instrument.
+- **Eleven-step workflow.** Steps 1–3 are implemented: instrument verification (only reference
+  equipment with a valid certificate; the instrument must carry an SOP number), environmental
+  verification (temperature and relative humidity required; sanity bounds only, AMB-15) and test
+  selection, which freezes the acceptance-criteria revisions in force on the nine test records.
+  Steps 4–11 are displayed as scheduled for their delivery stage.
+- **Pages and dictionaries.** LAB DEVICE, Reference Equipment, Calibration Records and the
+  session detail page in English and Arabic; status tags for instruments, sessions, tests and
+  reference equipment.
+- **Quality.** Unit tests for the device, reference-equipment and session services and smoke
+  tests that register an instrument, run steps 1–3 and register reference equipment through the
+  interface (113 tests in total).
+
+### Fixed
+
+- Count labels with plural forms (records, profiles, source documents, methods) showed a
+  "returned an object instead of string" message instead of the text. The dictionaries now use
+  the plural key format of i18next 25 (`key_one`, `key_other`, …), and a test resolves the
+  counts at runtime in both languages.
+
+### Changed
+
+- Navigation reports stage 2 as the delivered stage; the planned-module screen now covers only
+  modules of stages 3–6.
+- Audit actions `VERIFY_COMPATIBILITY` and `CANCEL` were added to the catalogue.
+- **System Administrator permissions (owner decision of 2026-12-04).** The administrator profile
+  now holds every permission, including the technical approvals (compatibility verification,
+  review, approval, rejection, correction request and criterion approval). Seed version raised
+  to 3 so that existing installations receive the updated role; roles and permissions are
+  code-owned and are refreshed on upgrade. In Settings → Users & roles the technical approval
+  permissions are marked with gold tags.
+- The Calibration Engineer is the active profile on first launch; a profile chosen by the user
+  is remembered.
+
+### Notes
+
+- No laboratory data is seeded. The instrument, its reference equipment and its sessions are
+  created by the laboratory.
+- Steps 4–11 (data entry, calculation, review, approval, certificate) are not part of this
+  release; an open session cannot be approved or certified yet.
+
 ## [0.1.1] - 2026-12-04
 
 ### Changed

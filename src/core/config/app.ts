@@ -17,10 +17,14 @@ export const DB_SCHEMA_VERSION = 1;
 /**
  * Version of the configuration seed (roles, reference documents, methods, criteria).
  *
- * Increment when seeded configuration changes. Version 2: criteria quotations and page
- * references verified against the reference PDF supplied on 2026-12-04.
+ * Increment when seeded configuration changes.
+ *
+ * - Version 2: criteria quotations and page references verified against the reference
+ *   PDF supplied on 2026-12-04.
+ * - Version 3: the System Administrator role holds every permission (owner decision of
+ *   2026-12-04). Roles and permissions are code-owned and are refreshed on upgrade.
  */
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 export const SUPPORTED_LANGUAGES = ['en', 'ar'] as const;
 export type Language = (typeof SUPPORTED_LANGUAGES)[number];

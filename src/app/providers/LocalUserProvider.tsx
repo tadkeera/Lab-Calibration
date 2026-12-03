@@ -50,7 +50,11 @@ export function LocalUserProvider({ children }: { children: ReactNode }) {
   const activeUser = useMemo<User | null>(() => {
     if (!users) return null;
     const stored = users.find((user) => user.id === activeUserId && user.active);
-    return stored ?? users.find((user) => user.active) ?? null;
+    if (stored) return stored;
+    // First launch (or a stored profile that no longer exists): the engineer is the
+    // profile that registers instruments and enters data, so it is the default.
+    const active = users.filter((user) => user.active);
+    return active.find((user) => user.roleId === 'ENGINEER') ?? active[0] ?? null;
   }, [users, activeUserId]);
 
   useEffect(() => {

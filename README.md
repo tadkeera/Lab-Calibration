@@ -7,9 +7,9 @@ The system manages HPLC calibration sessions, keeps every acceptance limit trace
 source document, page, method revision and approval status, and produces calibration reports
 and certificates with the official laboratory letterhead.
 
-> **Release status: 0.1.1 — Stage 1 of 6 (foundation, acceptance-criteria governance, audit
-> trail, settings).** Calibration data entry, the calculation engine, approvals, reports and
-> backup are delivered in the following stages. See
+> **Release status: 0.2.0 — Stage 2 of 6 (instrument registry, reference equipment,
+> calibration sessions).** Calibration data entry, the calculation engine, approvals, reports
+> and backup are delivered in the following stages. See
 > [docs/00-implementation-plan.md](docs/00-implementation-plan.md).
 
 ## What is delivered in this release
@@ -22,7 +22,10 @@ and certificates with the official laboratory letterhead.
 | Source documents and calibration methods registry with local PDF storage (SHA-256)                               | Delivered |
 | Audit history (append-only event log with filters)                                                               | Delivered |
 | Settings: organization, local profiles, roles and permissions, storage, about                                    | Delivered |
-| Lab device, calibration sessions, nine HPLC tests, calculation engine                                            | Stage 2–3 |
+| LAB DEVICE registry: instrument cards (View, Edit, History, Start Calibration, Archive), compatibility review    | Delivered |
+| Reference equipment registry with certificates, validity and out-of-service state                                | Delivered |
+| Calibration sessions: unique ID, 11-step workflow (steps 1–3 active), nine test records, cancellation            | Delivered |
+| Raw data entry for the nine HPLC tests, calculation and statistics engine, graphs                                | Stage 3   |
 | Approval workflow                                                                                                | Stage 4   |
 | Reports, PDF certificates, backup and restore, PWA offline install                                               | Stage 5   |
 | End-to-end tests, final delivery report                                                                          | Stage 6   |
@@ -62,7 +65,8 @@ src/
   components/     reusable UI (official header, status tags, provenance trail, …)
   core/           configuration, database schema and seed, services, hooks, i18n, utilities
   domain/         business rules: criteria, audit, identity, documents, methods, attachments…
-  features/       pages: dashboard, acceptance criteria, audit history, settings
+  features/       pages: dashboard, lab device, reference equipment, calibration records,
+                  acceptance criteria, audit history, settings
   locales/        English and Arabic dictionaries
   styles/ theme/  design tokens and global styles
   test/           test environment

@@ -13,9 +13,9 @@ import type { TestCode } from './testDefinitions';
  * Calibration domain entities.
  *
  * The type definitions are the single source of truth for the IndexedDB schema
- * (see `core/db/schema.ts`). The calibration workflows that create and modify these
- * records are implemented in later delivery stages; the schema is established now so
- * that the database is versioned and normalized from the start.
+ * (see `core/db/schema.ts`). The session shell (creation, instrument and environmental
+ * verification, test selection) is implemented in stage 2; data entry, calculation,
+ * approval and certificate generation follow in later stages.
  */
 
 export const SESSION_STATUSES = [
@@ -28,8 +28,25 @@ export const SESSION_STATUSES = [
   'REJECTED',
   'CORRECTION_REQUESTED',
   'SUPERSEDED',
+  'CANCELLED',
 ] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
+
+/** Session states in which the calibration is still being worked on. */
+export const OPEN_SESSION_STATUSES: readonly SessionStatus[] = ['DRAFT', 'IN_PROGRESS'];
+
+export const STEP_STATUSES = ['PENDING', 'COMPLETE'] as const;
+export type StepStatus = (typeof STEP_STATUSES)[number];
+
+/** State of one of the eleven workflow steps of a session. */
+export interface SessionStepState {
+  step: number;
+  status: StepStatus;
+  completedAt: ISODateTime | null;
+  completedBy: EntityId | null;
+  completedByName: string | null;
+  note: string;
+}
 
 export const APPROVAL_STATUSES = [
   'NOT_SUBMITTED',
@@ -86,6 +103,8 @@ export interface CalibrationSession extends CreationMetadata, ModificationMetada
   methodVersion: string;
   environmental: EnvironmentalConditions;
   referenceEquipmentIds: EntityId[];
+  /** Progress through the eleven workflow steps. */
+  workflow: SessionStepState[];
   status: SessionStatus;
   approvalStatus: ApprovalStatus;
   overallStatus: OverallStatus;

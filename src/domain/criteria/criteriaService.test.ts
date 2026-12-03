@@ -171,11 +171,20 @@ describe('criteriaService', () => {
   describe('approval', () => {
     it('denies a profile without criteria:approve', async () => {
       const manager = await actorFor(MANAGER_ID);
-      const admin = await actorFor(ADMIN_ID);
+      const engineer = await actorFor(ENGINEER_ID);
       const criterion = await criteriaService.create(baseInput(), manager);
-      await expect(criteriaService.approve(criterion.id, '', admin)).rejects.toBeInstanceOf(
+      await expect(criteriaService.approve(criterion.id, '', engineer)).rejects.toBeInstanceOf(
         PermissionDeniedError,
       );
+    });
+
+    it('allows the administrator to approve (owner decision of 2026-12-04)', async () => {
+      const manager = await actorFor(MANAGER_ID);
+      const admin = await actorFor(ADMIN_ID);
+      const criterion = await criteriaService.create(baseInput(), manager);
+      const approved = await criteriaService.approve(criterion.id, 'Reviewed', admin);
+      expect(approved.approvalStatus).toBe('APPROVED');
+      expect(approved.approvedBy).toBe(ADMIN_ID);
     });
 
     it('approves a pending criterion with approver and date', async () => {

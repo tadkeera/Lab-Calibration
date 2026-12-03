@@ -40,9 +40,12 @@ export const ALL_PERMISSIONS = Object.keys(PERMISSION_MODULES) as PermissionCode
 /**
  * Technical approval permissions.
  *
- * They are deliberately withheld from the System Administrator role: the
- * administrator manages the system, while technical approvals belong to the
- * Calibration Department Manager (separation of duties).
+ * These permissions change the official status of a record: compatibility
+ * verification, review, approval, rejection, correction request and criterion
+ * approval. They are listed as a named group so that the interface can mark them.
+ *
+ * By decision of the project owner (2026-12-04) the System Administrator holds every
+ * permission, including these.
  */
 export const APPROVAL_PERMISSIONS: readonly PermissionCode[] = [
   'device:verify-compatibility',
@@ -77,5 +80,5 @@ export const PERMISSION_CODES_BY_ROLE = {
     'report:generate',
     'audit:view',
   ],
-  ADMIN: ALL_PERMISSIONS.filter((permission) => !APPROVAL_PERMISSIONS.includes(permission)),
+  ADMIN: ALL_PERMISSIONS,
 } as const satisfies Record<string, readonly PermissionCode[]>;

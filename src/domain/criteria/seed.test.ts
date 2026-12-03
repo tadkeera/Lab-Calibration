@@ -8,6 +8,7 @@ import { criteriaRepository } from '@/domain/criteria/criteriaRepository';
 import { CRITERIA_SEED } from '@/domain/criteria/seed';
 import { AMBIGUITY_REGISTER } from '@/domain/criteria/ambiguityRegister';
 import { SYSTEM_ACTOR } from '@/domain/identity/seed';
+import { ALL_PERMISSIONS } from '@/domain/shared/permissions';
 import { SETTINGS_KEYS } from '@/domain/settings/types';
 import { resetDatabase } from '@/test/database';
 
@@ -194,11 +195,24 @@ describe('configuration seed', () => {
 
       const events = await db.audit_events.where('action').equals('SEED').toArray();
       expect(events).toHaveLength(2);
-      const upgrade = events.find((event) => event.entityId === `seed-v${SEED_VERSION}`);
+      // Identifiers are random, so the upgrade event is located by its previous value.
+      const upgrade = events.find((event) => event.previousValue !== null);
+      expect(upgrade?.entityId).toBe(`seed-v${SEED_VERSION}`);
       expect(upgrade?.previousValue).toEqual({ seedVersion: SEED_VERSION - 1 });
       expect((upgrade?.newValue as { refreshedCriteria: string[] }).refreshedCriteria).toContain(
         'HPLC-01-FLOW-ABS-DEV',
       );
+    });
+
+    it('refreshes the code-owned roles, including the administrator permissions', async () => {
+      await db.roles.update('ADMIN', { permissions: ['users:manage', 'settings:manage'] });
+      await markSeedVersion(SEED_VERSION - 1);
+
+      await ensureSeeded();
+
+      const admin = await db.roles.get('ADMIN');
+      expect(admin?.permissions).toEqual(ALL_PERMISSIONS);
+      expect(admin?.permissions).toContain('criteria:approve');
     });
 
     it('does not reset a criterion that the laboratory approved', async () => {

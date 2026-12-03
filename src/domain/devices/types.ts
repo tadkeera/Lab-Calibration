@@ -60,3 +60,24 @@ export interface Device extends CreationMetadata, ModificationMetadata {
   archivedBy: EntityId | null;
   archiveReason: string | null;
 }
+
+/** Initial instrument configuration required by the specification. */
+export const DEFAULT_DEVICE_NAME = 'HPLC';
+export const DEFAULT_DEVICE_MANUFACTURER = 'PerkinElmer';
+
+/**
+ * Fields of the add/edit device form.
+ *
+ * Only the name, the instrument type and the manufacturer are required. The model,
+ * serial number, instrument ID and SOP number remain empty until an authorized user
+ * enters them.
+ */
+export interface DeviceInput {
+  name: string;
+  instrumentType: string;
+  manufacturer: string;
+  model: string;
+  serialNumber: string;
+  idNumber: string;
+  sopNumber: string;
+}

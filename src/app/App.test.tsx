@@ -1,9 +1,10 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
+import { STORAGE_KEYS } from '@/core/config/app';
 import { db } from '@/core/db/database';
-import { resetDatabase } from '@/test/database';
+import { ENGINEER_ID, MANAGER_ID, resetDatabase } from '@/test/database';
 
 /**
  * Smoke tests: the complete application is mounted against the real database
@@ -13,6 +14,9 @@ import { resetDatabase } from '@/test/database';
  * The database is reset once for the file: resetting it between tests would close
  * it while live queries of the previous render are still settling.
  */
+
+// The full application renders slowly in jsdom; allow every wait a generous budget.
+configure({ asyncUtilTimeout: 15_000 });
 
 async function renderAt(hash: string): Promise<void> {
   window.location.hash = hash;
@@ -24,6 +28,21 @@ async function renderAt(hash: string): Promise<void> {
     },
     { timeout: 10_000 },
   );
+}
+
+/**
+ * The button whose label contains `label`.
+ *
+ * Text queries are used on purpose: accessibility-tree queries (`getByRole`) are
+ * extremely slow on this document in jsdom and starve the event loop when polled.
+ */
+function buttonByText(label: string, container: HTMLElement = document.body): HTMLButtonElement {
+  const button = within(container)
+    .getAllByText(label)
+    .map((node) => node.closest('button'))
+    .find((candidate): candidate is HTMLButtonElement => candidate !== null);
+  if (!button) throw new Error(`No button labelled "${label}"`);
+  return button;
 }
 
 async function expectPageTitle(title: string): Promise<void> {
@@ -84,9 +103,111 @@ describe('application', () => {
     expect(screen.getByRole('tab', { name: 'Storage' })).toBeInTheDocument();
   });
 
-  it('shows a planned-module screen for modules of later stages', async () => {
+  it('registers the initial instrument and starts a calibration session', async () => {
+    window.localStorage.setItem(STORAGE_KEYS.activeUserId, ENGINEER_ID);
+    const user = userEvent.setup();
     await renderAt('#/lab-device');
     await expectPageTitle('LAB DEVICE');
+
+    await waitFor(() => expect(screen.getByText('No instrument registered')).toBeInTheDocument());
+    // The action becomes available once the active profile and its permissions are resolved.
+    await waitFor(() => expect(buttonByText('Add instrument')).toBeEnabled());
+    await user.click(buttonByText('Add instrument'));
+
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByLabelText('Name')).toHaveValue('HPLC');
+    expect(within(dialog).getByLabelText('Manufacturer')).toHaveValue('PerkinElmer');
+    expect(within(dialog).getByLabelText(/^Model/)).toHaveValue('');
+    expect(within(dialog).getByLabelText(/^Serial number/)).toHaveValue('');
+    expect(within(dialog).getByLabelText(/^Instrument ID/)).toHaveValue('');
+    await user.type(within(dialog).getByLabelText(/^SOP number/), 'SOP-HPLC-01');
+    await user.click(buttonByText('Save', dialog));
+
+    await waitFor(() => expect(screen.getByText('PerkinElmer')).toBeInTheDocument());
+    expect(screen.getAllByText('Review required').length).toBeGreaterThan(0);
+    expect(screen.getByText('Not calibrated')).toBeInTheDocument();
+    // Serial number and instrument ID are still empty.
+    expect(screen.getAllByText('Not entered')).toHaveLength(2);
+
+    await waitFor(() => expect(buttonByText('Start Calibration')).toBeEnabled());
+    await user.click(buttonByText('Start Calibration'));
+    await waitFor(() => expect(screen.getByText(/^CAL-\d{4}-0001$/)).toBeInTheDocument());
+    expect(screen.getByText(/No thermometer is selected/)).toBeInTheDocument();
+
+    // Step 1 — instrument verification.
+    await user.click(buttonByText('Confirm instrument verification'));
+    // Step 2 — environmental verification.
+    await waitFor(() => expect(screen.getByLabelText('Temperature (°C)')).toBeInTheDocument());
+    await user.type(screen.getByLabelText('Temperature (°C)'), '22.4');
+    await user.type(screen.getByLabelText('Relative humidity (%)'), '48');
+    await user.click(buttonByText('Confirm environmental verification'));
+
+    // Step 3 — test selection with frozen criteria.
+    await waitFor(() => expect(screen.getByText('Confirm test selection')).toBeInTheDocument());
+    await user.click(buttonByText('Confirm test selection'));
+
+    // Step 4 belongs to stage 3 and is shown as scheduled.
+    await waitFor(() =>
+      expect(screen.getByText('This step is delivered in stage 3.')).toBeInTheDocument(),
+    );
+    for (const code of ['HPLC-01', 'HPLC-05', 'HPLC-09']) {
+      expect(screen.getByText(code)).toBeInTheDocument();
+    }
+  }, 60_000);
+
+  it('lists the calibration session in the records registry', async () => {
+    await renderAt('#/calibration-records');
+    await expectPageTitle('Calibration Records');
+
+    await waitFor(() => expect(screen.getByText(/^CAL-\d{4}-0001$/)).toBeInTheDocument());
+    expect(screen.getByText('3 / 11')).toBeInTheDocument();
+    expect(screen.getByText('Not submitted')).toBeInTheDocument();
+  }, 60_000);
+
+  it('keeps reference equipment read-only for the engineer profile', async () => {
+    window.localStorage.setItem(STORAGE_KEYS.activeUserId, ENGINEER_ID);
+    await renderAt('#/reference-equipment');
+    await expectPageTitle('Reference Equipment');
+
+    // The control is disabled while the profile is still being resolved, so the check
+    // is only meaningful after the toolbar shows the active profile and the actor
+    // context has settled.
+    await waitFor(() =>
+      expect(screen.getByText('Calibration Engineer (local profile)')).toBeInTheDocument(),
+    );
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    });
+    expect(buttonByText('Add equipment')).toBeDisabled();
+  }, 60_000);
+
+  it('registers reference equipment with the manager profile', async () => {
+    window.localStorage.setItem(STORAGE_KEYS.activeUserId, MANAGER_ID);
+    const user = userEvent.setup();
+    await renderAt('#/reference-equipment');
+    await expectPageTitle('Reference Equipment');
+
+    await waitFor(() =>
+      expect(screen.getByText('No reference equipment registered.')).toBeInTheDocument(),
+    );
+    await waitFor(() => expect(buttonByText('Add equipment')).toBeEnabled());
+    await user.click(buttonByText('Add equipment'));
+
+    const dialog = await screen.findByRole('dialog');
+    await user.type(within(dialog).getByLabelText('Name'), 'Reference thermometer PT100');
+    await user.type(within(dialog).getByLabelText('Certificate number'), 'CERT-2026-01');
+    await user.click(buttonByText('Save', dialog));
+
+    await waitFor(() =>
+      expect(screen.getByText('Reference thermometer PT100')).toBeInTheDocument(),
+    );
+    expect(screen.getByText('CERT-2026-01')).toBeInTheDocument();
+    expect(screen.getByText('Valid')).toBeInTheDocument();
+  }, 60_000);
+
+  it('shows a planned-module screen for modules of later stages', async () => {
+    await renderAt('#/approval-center');
+    await expectPageTitle('Approval Center');
     expect(screen.getByText(/scheduled for a later delivery stage/)).toBeInTheDocument();
   });
 
