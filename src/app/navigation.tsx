@@ -29,7 +29,7 @@ export interface NavGroup {
 }
 
 /** Stage delivered by the current application release. */
-export const CURRENT_STAGE = 2;
+export const CURRENT_STAGE = 3;
 export const TOTAL_STAGES = 6;
 
 export const NAV_GROUPS: readonly NavGroup[] = [

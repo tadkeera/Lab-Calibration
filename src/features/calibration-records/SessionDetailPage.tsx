@@ -35,7 +35,7 @@ import { useMediaQuery } from '@/core/hooks/useMediaQuery';
 import { formatDate, formatDateTime } from '@/core/utils/format';
 import { sessionsService } from '@/domain/calibration/sessionsService';
 import { getTestDefinition } from '@/domain/calibration/testDefinitions';
-import { OPEN_SESSION_STATUSES, type CalibrationTestRecord } from '@/domain/calibration/types';
+import { ACTIVE_SESSION_STATUSES, type CalibrationTestRecord } from '@/domain/calibration/types';
 import {
   CALIBRATION_WORKFLOW_STEPS,
   currentStep,
@@ -44,6 +44,7 @@ import {
 import { toErrorMessage } from '@/domain/shared/errors';
 import { pickText } from '@/domain/shared/localized';
 import { hasPermission } from '@/domain/shared/requirePermission';
+import { CalibrationDataWorkspace } from '@/features/calibration-data/CalibrationDataWorkspace';
 import {
   EnvironmentPanel,
   InstrumentVerificationPanel,
@@ -89,6 +90,7 @@ export function SessionDetailPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelForm] = Form.useForm<{ reason: string }>();
   const [cancelling, setCancelling] = useState(false);
+  const [showTable, setShowTable] = useState(false);
 
   if (session === undefined) {
     return <Skeleton active paragraph={{ rows: 8 }} />;
@@ -101,7 +103,7 @@ export function SessionDetailPage() {
     );
   }
 
-  const isOpen = OPEN_SESSION_STATUSES.includes(session.status);
+  const isActive = ACTIVE_SESSION_STATUSES.includes(session.status);
   const canCancel = hasPermission(actor, 'session:create');
   const next = Math.min(currentStep(session.workflow), WORKFLOW_STEP_COUNT);
   const activeStep = selectedStep ?? next;
@@ -172,6 +174,17 @@ export function SessionDetailPage() {
   const stepState = (step: number) =>
     session.workflow.find((state) => state.step === step)?.status ?? 'PENDING';
 
+  // Steps 4 to 8 are produced by one calculation run and share a single workspace.
+  const showWorkspace = activeStep >= 4 && activeStep <= 8;
+
+  const workspace = showWorkspace ? (
+    <CalibrationDataWorkspace
+      session={session}
+      tests={tests ?? []}
+      onCalculated={() => setSelectedStep(4)}
+    />
+  ) : null;
+
   return (
     <>
       <PageHeader
@@ -188,7 +201,7 @@ export function SessionDetailPage() {
           </Space>
         }
         extra={
-          isOpen ? (
+          isActive ? (
             <Button
               danger
               icon={<StopOutlined />}
@@ -204,7 +217,7 @@ export function SessionDetailPage() {
         }
       />
 
-      {!isOpen ? (
+      {!isActive ? (
         <Alert
           className={styles.alert}
           type="info"
@@ -214,7 +227,7 @@ export function SessionDetailPage() {
       ) : null}
 
       <Row gutter={[16, 16]}>
-        <Col xs={24} lg={7}>
+        <Col xs={24} lg={showWorkspace ? 5 : 7}>
           <Card
             className={styles.card}
             title={t('sessions.detail.steps')}
@@ -240,36 +253,57 @@ export function SessionDetailPage() {
           </Card>
         </Col>
 
-        <Col xs={24} lg={17}>
+        <Col xs={24} lg={showWorkspace ? 19 : 17}>
           <Space direction="vertical" size={16} style={{ width: '100%' }}>
+            {showWorkspace ? (
+              workspace
+            ) : (
+              <Card
+                className={styles.card}
+                size="small"
+                title={`${activeStep}. ${t(
+                  `workflow.steps.${CALIBRATION_WORKFLOW_STEPS[activeStep - 1]?.key ?? 'dataEntry'}.title`,
+                )}`}
+                extra={
+                  stepState(activeStep) === 'COMPLETE' ? (
+                    <Text type="success">{t('sessions.step.complete')}</Text>
+                  ) : null
+                }
+              >
+                {activeStep === 1 ? <InstrumentVerificationPanel {...panelProps} /> : null}
+                {activeStep === 2 ? <EnvironmentPanel {...panelProps} /> : null}
+                {activeStep === 3 ? <TestSelectionPanel {...panelProps} /> : null}
+                {activeStep >= 9 ? <ScheduledStepPanel step={activeStep} /> : null}
+              </Card>
+            )}
+
             <Card
               className={styles.card}
               size="small"
-              title={`${activeStep}. ${t(
-                `workflow.steps.${CALIBRATION_WORKFLOW_STEPS[activeStep - 1]?.key ?? 'dataEntry'}.title`,
-              )}`}
+              title={t('sessions.detail.tests')}
               extra={
-                stepState(activeStep) === 'COMPLETE' ? (
-                  <Text type="success">{t('sessions.step.complete')}</Text>
+                showWorkspace ? (
+                  <Button size="small" onClick={() => setShowTable((value) => !value)}>
+                    {showTable
+                      ? t('sessions.detail.hideSummary')
+                      : t('sessions.detail.showSummary')}
+                  </Button>
                 ) : null
               }
             >
-              {activeStep === 1 ? <InstrumentVerificationPanel {...panelProps} /> : null}
-              {activeStep === 2 ? <EnvironmentPanel {...panelProps} /> : null}
-              {activeStep === 3 ? <TestSelectionPanel {...panelProps} /> : null}
-              {activeStep >= 4 ? <ScheduledStepPanel step={activeStep} /> : null}
-            </Card>
-
-            <Card className={styles.card} size="small" title={t('sessions.detail.tests')}>
-              <Table
-                rowKey="id"
-                size="small"
-                columns={testColumns}
-                dataSource={tests ?? []}
-                loading={tests === undefined}
-                pagination={false}
-                scroll={{ x: 640 }}
-              />
+              {!showWorkspace || showTable ? (
+                <Table
+                  rowKey="id"
+                  size="small"
+                  columns={testColumns}
+                  dataSource={tests ?? []}
+                  loading={tests === undefined}
+                  pagination={false}
+                  scroll={{ x: 640 }}
+                />
+              ) : (
+                <Text type="secondary">{t('sessions.detail.summaryHidden')}</Text>
+              )}
             </Card>
 
             <Card className={styles.card} size="small" title={t('sessions.detail.information')}>

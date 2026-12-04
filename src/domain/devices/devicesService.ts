@@ -2,7 +2,7 @@ import { db } from '@/core/db/database';
 import { nowIso } from '@/core/services/clock';
 import { newId } from '@/core/services/id';
 import { recordAuditEvent } from '@/domain/audit/auditService';
-import { OPEN_SESSION_STATUSES } from '@/domain/calibration/types';
+import { ACTIVE_SESSION_STATUSES } from '@/domain/calibration/types';
 import type { ActorContext } from '@/domain/identity/types';
 import type { CalibrationMethod } from '@/domain/methods/types';
 import { ConflictError, NotFoundError, ValidationError } from '@/domain/shared/errors';
@@ -192,7 +192,7 @@ export const devicesService = {
       const openSessions = await db.calibration_sessions
         .where('deviceId')
         .equals(id)
-        .filter((session) => OPEN_SESSION_STATUSES.includes(session.status))
+        .filter((session) => ACTIVE_SESSION_STATUSES.includes(session.status))
         .count();
       if (openSessions > 0) {
         throw new ConflictError(

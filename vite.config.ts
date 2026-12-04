@@ -47,6 +47,7 @@ export default defineConfig({
           antd: ['antd', '@ant-design/icons'],
           data: ['dexie', 'dexie-react-hooks', 'zod'],
           i18n: ['i18next', 'react-i18next', 'dayjs'],
+          charts: ['echarts'],
         },
       },
     },

@@ -126,6 +126,9 @@ export interface CriterionSnapshot {
   limitMax: number | null;
   unit: string;
   scope: CriterionScope;
+  /** Whether the criterion is required for the test decision. */
+  mandatory: boolean;
+  criterionClass: CriterionClass;
   sourceDocumentCode: string;
   sourceDocumentTitle: string;
   sourceRevision: string;

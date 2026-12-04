@@ -7,6 +7,74 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+### Added
+
+- **Data entry for the nine tests.** One form per test reproduces the measurement structure of
+  the reference: HPLC-01 (1.0 / 1.5 / 2.0 mL/min, ten readings each, 10.0 mL collection),
+  HPLC-02 (lamp identification, accumulated and previous hours, dates, status, maintenance
+  remarks), HPLC-03 (25 / 40 / 50 / 60 °C with reference and display readings), HPLC-04 (five
+  consecutive injections with retention time, peak area and chromatogram ID), HPLC-05 (267–277 nm
+  in 1 nm steps), HPLC-06 (10 / 20 / 30 / 40 / 50 ppm), HPLC-07 (5 / 10 / 20 / 50 / 80 / 100 µL),
+  HPLC-08 (high-concentration injection followed immediately by the water blank) and HPLC-09
+  (A+B, A+C and A+D at 10 / 50 / 90 % with the 0 % and 100 % endpoint responses). Fixed columns
+  are read-only, the calculated columns show the formulas applied to the values entered so far,
+  and each form shows the purpose, procedure, materials, equations, technical notes and the open
+  laboratory decisions of the test.
+- **Raw data service.** `dataEntryService.saveTestData` requires `session:enter-data`, a
+  completed test selection and an editable session. Readings are stored exactly as entered (a
+  missing value stays missing, nothing is rounded), the payload is the complete row set, each
+  changed row increments its revision, and the audit event keeps the previous row values.
+- **Scientific engine.** `src/domain/calibration/engine` calculates in decimal arithmetic
+  (precision 34, rounding for display only): actual flow and deviation, lamp hours, temperature
+  errors, mean / sample standard deviation / %RSD, observed λmax, linear regression with Pearson
+  r and R² kept separate, residuals, carryover and gradient composition. A test module never
+  defines a limit: limits come from the criteria registry. Missing or invalid data, wrong
+  reading counts, impossible measurements and division by zero block the test with the reason.
+- **Graphs from measurements only.** Every module returns serializable graph specifications
+  (flow per setpoint, lamp hours, oven temperature, retention-time and peak-area precision,
+  wavelength response, detector and autosampler curves with residuals, carryover, gradient
+  responses and deviations). They are stored with the results and drawn with ECharts; no
+  illustrative or simulated data is ever produced.
+- **Calculation run.** `calibrationEngine.run` requires `session:calculate` and, for each test,
+  validates, calculates, evaluates and persists `calculated_results` and `calibration_graphs`
+  with the criterion snapshot, engine version, formula version and method revision. A blocked
+  test stays `NOT_EXECUTED` with its prior results removed. The session becomes `CALCULATED`
+  with a provisional result only when all nine tests were calculated, and steps 4–8 are
+  completed by the run.
+- **Results and decisions.** Every test reports PASS / FAIL / PENDING_REVIEW / NOT_EXECUTED. The
+  overall status is PASS only when no test failed, none is unexecuted or pending, every mandatory
+  criterion is `APPROVED` and the instrument compatibility is `VERIFIED`; otherwise the reasons
+  are listed. Criteria that are `PENDING_TECHNICAL_APPROVAL` or `NOT_CONFIGURED` cannot support
+  an official PASS.
+- **Workspace.** The session page shows the nine tests with their state, the data-entry and
+  results tabs of the selected test, the calculation progress, the overall result and the
+  reasons of the last run. The results tab lists the calculated values with the acceptance limit
+  and the criterion revision, the graphs, the criteria in force and the provenance (method,
+  engine, formula and input-schema versions).
+- **Quality.** 87 engine tests, 12 data-entry tests, 14 calculation-run tests and 3 interface
+  tests of the workspace were added.
+
+### Changed
+
+- Workflow steps 4–8 are delivered. Changing the raw data of a calculated test removes its
+  results and graphs, reopens the steps and returns the session to `IN_PROGRESS`.
+- Navigation reports stage 3 as the delivered stage.
+- The charting library is built as its own cached chunk (`charts`).
+
+### Fixed
+
+- A data-entry test located an audit event by its position although audit identifiers are
+  random; the event is now located by its content.
+
+### Security
+
+- `npm audit` reports five advisories in dependencies that already existed before this stage
+  (`vitest` tool chain, `i18next`, `zod`). Their fixes require major upgrades and are scheduled
+  with the security review of stage 6; the assessment is recorded in
+  `docs/05-security-and-limitations.md`.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added

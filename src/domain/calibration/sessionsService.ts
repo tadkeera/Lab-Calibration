@@ -11,6 +11,7 @@ import { requirePermission } from '@/domain/shared/requirePermission';
 import type { EntityId } from '@/domain/shared/types';
 import { HPLC_TEST_DEFINITIONS } from './testDefinitions';
 import {
+  ACTIVE_SESSION_STATUSES,
   OPEN_SESSION_STATUSES,
   type CalibrationSession,
   type CalibrationTestRecord,
@@ -89,6 +90,15 @@ async function getOpenSession(id: EntityId): Promise<CalibrationSession> {
   return session;
 }
 
+async function getActiveSession(id: EntityId): Promise<CalibrationSession> {
+  const session = await db.calibration_sessions.get(id);
+  if (!session) throw new NotFoundError(`Calibration session not found: ${id}`);
+  if (!ACTIVE_SESSION_STATUSES.includes(session.status)) {
+    throw new ConflictError('The session is closed and can no longer be cancelled.');
+  }
+  return session;
+}
+
 function isStepComplete(session: CalibrationSession, step: number): boolean {
   return session.workflow.some((state) => state.step === step && state.status === 'COMPLETE');
 }
@@ -137,10 +147,10 @@ export const sessionsService = {
         const open = await db.calibration_sessions
           .where('deviceId')
           .equals(deviceId)
-          .filter((session) => OPEN_SESSION_STATUSES.includes(session.status))
+          .filter((session) => ACTIVE_SESSION_STATUSES.includes(session.status))
           .count();
         if (open > 0) {
-          throw new ConflictError('The instrument already has an open calibration session.');
+          throw new ConflictError('The instrument already has an active calibration session.');
         }
 
         const now = nowIso();
@@ -450,7 +460,7 @@ export const sessionsService = {
       'rw',
       [db.calibration_sessions, db.devices, db.audit_events],
       async () => {
-        const session = await getOpenSession(sessionId);
+        const session = await getActiveSession(sessionId);
         const now = nowIso();
         const updated: CalibrationSession = {
           ...session,

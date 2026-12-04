@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '@/core/db/database';
 import { sessionsRepository } from '@/domain/calibration/sessionsRepository';
-import { OPEN_SESSION_STATUSES } from '@/domain/calibration/types';
+import { ACTIVE_SESSION_STATUSES } from '@/domain/calibration/types';
 import { devicesRepository } from '@/domain/devices/devicesRepository';
 import { methodsService } from '@/domain/methods/methodsService';
 
@@ -30,14 +30,14 @@ export function useDeviceSessions(deviceId: string | null) {
   );
 }
 
-/** The open session of each instrument, if any. */
+/** The active session of each instrument, if any. */
 export function useOpenSessionsByDevice() {
   return useLiveQuery(
     async () => {
       const sessions = await db.calibration_sessions.toArray();
       const map = new Map<string, string>();
       for (const session of sessions) {
-        if (OPEN_SESSION_STATUSES.includes(session.status)) {
+        if (ACTIVE_SESSION_STATUSES.includes(session.status)) {
           map.set(session.deviceId, session.id);
         }
       }

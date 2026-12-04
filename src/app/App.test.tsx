@@ -146,13 +146,18 @@ describe('application', () => {
     await waitFor(() => expect(screen.getByText('Confirm test selection')).toBeInTheDocument());
     await user.click(buttonByText('Confirm test selection'));
 
-    // Step 4 belongs to stage 3 and is shown as scheduled.
-    await waitFor(() =>
-      expect(screen.getByText('This step is delivered in stage 3.')).toBeInTheDocument(),
-    );
+    // Steps 4 to 8 are delivered by the data-entry and calculation workspace.
+    await waitFor(() => expect(screen.getByText('0 of 9 tests calculated')).toBeInTheDocument());
+    expect(buttonByText('Run calculation')).toBeInTheDocument();
     for (const code of ['HPLC-01', 'HPLC-05', 'HPLC-09']) {
-      expect(screen.getByText(code)).toBeInTheDocument();
+      expect(screen.getAllByText(code).length).toBeGreaterThan(0);
     }
+
+    // Step 9 belongs to stage 4 and is shown as scheduled.
+    await user.click(screen.getByText('9. Technical review'));
+    await waitFor(() =>
+      expect(screen.getByText('This step is delivered in stage 4.')).toBeInTheDocument(),
+    );
   }, 60_000);
 
   it('lists the calibration session in the records registry', async () => {

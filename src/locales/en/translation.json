@@ -59,7 +59,8 @@
     "unknown": "Unknown",
     "version": "Version",
     "view": "View",
-    "yes": "Yes"
+    "yes": "Yes",
+    "session": "Session"
   },
   "app": {
     "activeProfile": "Active profile",
@@ -666,7 +667,10 @@
       "referenceEquipment": "Reference equipment",
       "steps": "Workflow",
       "temperature": "Temperature",
-      "tests": "Tests"
+      "tests": "Tests",
+      "hideSummary": "Hide test summary",
+      "showSummary": "Show test summary",
+      "summaryHidden": "The test summary is hidden. The workspace above shows the data of each test."
     },
     "messages": {
       "cancelled": "Calibration session cancelled",
@@ -727,6 +731,77 @@
       "CALCULATED": "Calculated",
       "REVIEWED": "Reviewed"
     }
+  },
+  "dataEntry": {
+    "title": "Data entry",
+    "purpose": "Purpose",
+    "structure": "Measurement structure",
+    "procedure": "Procedure",
+    "materials": "Materials",
+    "equations": "Equations",
+    "technicalNotes": "Technical notes",
+    "ambiguities": "Open laboratory decisions",
+    "inputs": "Test inputs",
+    "highlightMissing": "Highlight missing values",
+    "hideMissing": "Hide missing values",
+    "ready": "The data are complete and ready for the calculation",
+    "issuesCount_one": "{{count}} problem must be resolved",
+    "issuesCount_other": "{{count}} problems must be resolved",
+    "calculatedNotice": "This test has been calculated. Any change to the raw data removes the result and requires a new calculation.",
+    "defaultsNote": "Default values come from the form of the reference document. Verify them before saving.",
+    "summary": "Statistical summary",
+    "issueDetails": "Problem details ({{errors}} errors, {{warnings}} warnings)",
+    "remarks": "Remarks",
+    "save": "Save data",
+    "discard": "Discard changes",
+    "unsaved": "There are unsaved changes",
+    "readOnly": "The data are read-only",
+    "saved": "Raw data saved"
+  },
+  "results": {
+    "title": "Results",
+    "chartUnavailable": "The chart cannot be drawn in this environment",
+    "graphInvalid": "The stored graph specification is not valid and cannot be drawn.",
+    "columns": {
+      "parameter": "Parameter",
+      "scope": "Scope",
+      "value": "Value",
+      "limit": "Acceptance limit",
+      "outcome": "Evaluation"
+    },
+    "outcome": {
+      "NOT_EVALUATED": "Not evaluated",
+      "MEETS": "Meets",
+      "DOES_NOT_MEET": "Does not meet"
+    },
+    "calculatedAt": "Calculated on {{date}}",
+    "engineVersion": "Engine version",
+    "formulaVersion": "Formula version",
+    "inputSchemaVersion": "Input schema version",
+    "notCalculated": "This test has not been calculated yet",
+    "notCalculatedDescription": "Enter the raw data, then run the calculation for the whole session.",
+    "run": "Run calculation",
+    "runCompleted": "Calculation run completed",
+    "runRule": "One run completes steps 4 to 8 for the whole session. The overall result cannot be PASS when a mandatory test fails, has incomplete data, has unapproved criteria or when compatibility is not verified.",
+    "editData": "Edit data",
+    "criteriaPendingTitle": "Mandatory criteria are not approved yet",
+    "tabs": {
+      "values": "Calculated values",
+      "graphs": "Graphs",
+      "criteria": "Acceptance criteria",
+      "provenance": "Provenance"
+    },
+    "noGraphs": "No graph is defined for this test",
+    "mandatory": "Mandatory",
+    "informational": "Informational",
+    "provenanceNote": "Every result keeps the acceptance criterion snapshot and the versions used at the time of the calculation.",
+    "progress": "Calculation progress",
+    "progressDetail": "{{calculated}} of {{total}} tests calculated",
+    "overall": "Overall result",
+    "lastRun": "Result of the last run",
+    "selectTest": "Select a test to open its data-entry form and results",
+    "readingsCount_one": "{{count}} reading stored",
+    "readingsCount_other": "{{count}} readings stored"
   },
   "workflow": {
     "steps": {

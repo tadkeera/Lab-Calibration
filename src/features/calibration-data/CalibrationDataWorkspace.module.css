@@ -1,0 +1,62 @@
+.summary {
+  background: var(--color-bg-subtle, transparent);
+}
+
+.testList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.testItem,
+.testItemActive {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.testItem:hover {
+  background: var(--color-bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+.testItemActive {
+  border-color: var(--color-primary, #2f6f6b);
+  background: var(--color-bg-selected, rgba(47, 111, 107, 0.08));
+}
+
+.testCode {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.testName {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.testTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+:global(:root[data-theme='dark']) .testItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:global(:root[data-theme='dark']) .testItemActive {
+  background: rgba(95, 179, 172, 0.16);
+}

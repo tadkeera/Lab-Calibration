@@ -67,6 +67,25 @@ export function completeStep(
   );
 }
 
+/** Resets the given steps to pending, for example when raw data changed after a run. */
+export function reopenSteps(
+  workflow: readonly SessionStepState[],
+  steps: readonly number[],
+): SessionStepState[] {
+  return workflow.map((state) =>
+    steps.includes(state.step)
+      ? {
+          ...state,
+          status: 'PENDING',
+          completedAt: null,
+          completedBy: null,
+          completedByName: null,
+          note: '',
+        }
+      : state,
+  );
+}
+
 /** Number of the first step that is not complete yet (12 when all are complete). */
 export function currentStep(workflow: readonly SessionStepState[]): number {
   const pending = workflow.find((state) => state.status !== 'COMPLETE');

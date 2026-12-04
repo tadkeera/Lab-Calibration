@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db } from '@/core/db/database';
+import { calibrationEngine } from '@/domain/calibration/calibrationEngine';
+import { dataEntryService } from '@/domain/calibration/dataEntryService';
 import { sessionsRepository } from '@/domain/calibration/sessionsRepository';
 import { sessionsService } from '@/domain/calibration/sessionsService';
 import { TEST_CODES } from '@/domain/calibration/testDefinitions';
@@ -9,6 +11,7 @@ import { devicesService } from '@/domain/devices/devicesService';
 import { referenceEquipmentService } from '@/domain/reference-equipment/referenceEquipmentService';
 import { ConflictError, PermissionDeniedError, ValidationError } from '@/domain/shared/errors';
 import { ENGINEER_ID, MANAGER_ID, actorFor, resetDatabase } from '@/test/database';
+import { validSessionData } from '@/test/hplcData';
 
 const hplc = {
   name: 'HPLC',
@@ -249,5 +252,48 @@ describe('sessionsService', () => {
         engineer,
       ),
     ).rejects.toBeInstanceOf(ConflictError);
+  });
+
+  it('keeps a calculated session active: it blocks a second session and can be cancelled', async () => {
+    const engineer = await actorFor(ENGINEER_ID);
+    const deviceId = await createDevice();
+    const session = await sessionsService.create(deviceId, engineer);
+    await sessionsService.completeInstrumentVerification(
+      session.id,
+      { referenceEquipmentIds: [], note: '' },
+      engineer,
+    );
+    await sessionsService.saveEnvironment(session.id, environment, engineer);
+    await sessionsService.confirmTests(session.id, engineer);
+    const data = validSessionData();
+    for (const code of TEST_CODES) {
+      await dataEntryService.saveTestData(session.id, code, data[code], engineer);
+    }
+    await calibrationEngine.run(session.id, engineer);
+    expect((await sessionsRepository.getById(session.id))?.status).toBe('CALCULATED');
+
+    // The calibration is not finished: the instrument cannot receive a second session
+    // and cannot be archived.
+    await expect(sessionsService.create(deviceId, engineer)).rejects.toBeInstanceOf(ConflictError);
+    await expect(
+      devicesService.archive(deviceId, 'Instrument decommissioned', await actorFor(MANAGER_ID)),
+    ).rejects.toBeInstanceOf(ConflictError);
+
+    // Steps 1 to 3 are frozen once the session is calculated.
+    await expect(
+      sessionsService.saveEnvironment(session.id, environment, engineer),
+    ).rejects.toBeInstanceOf(ConflictError);
+
+    const cancelled = await sessionsService.cancel(
+      session.id,
+      'Pump failure during the test',
+      engineer,
+    );
+    expect(cancelled.status).toBe('CANCELLED');
+    await expect(
+      sessionsService.cancel(session.id, 'Second attempt', engineer),
+    ).rejects.toBeInstanceOf(ConflictError);
+    const next = await sessionsService.create(deviceId, engineer);
+    expect(next.calibrationId.endsWith('-0002')).toBe(true);
   });
 });

@@ -29,15 +29,19 @@ for approval from the project owner before the next stage starts.
 | Session cancellation with reason; one open session per instrument                                                                                                     | Done   |
 | English and Arabic dictionaries, unit tests for the three services, smoke tests for the new pages                                                                     | Done   |
 
-## Stage 3 — Data entry and calculation engine (phases 9–12)
+## Stage 3 — Data entry and calculation engine (phases 9–12) · delivered in 0.3.0
 
-- Raw data entry for HPLC-01 … HPLC-09 with the required number of readings (30 flow-rate
-  readings: 10 per setpoint 1.0 / 1.5 / 2.0 mL/min).
-- Calculation and statistics engine with decimal arithmetic: mean, sample standard deviation,
-  %RSD, regression (Pearson r and R² kept separate), residuals, deviations.
-- Graphs from real data only (no sample or illustrative data).
-- Result evaluation: PASS / FAIL / PENDING REVIEW with the reason and an immutable criterion
-  snapshot for every evaluated limit.
+| Item                                                                                                                                                                                                                                                                                            | Result |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| One data-entry form per test (HPLC-01 … HPLC-09) reproducing the measurement structure of the reference: 30 flow readings (10 per setpoint), lamp record, four oven setpoints, five injections, eleven wavelengths, five and six levels, two injections, nine gradient setpoints with endpoints | Done   |
+| Purpose, procedure, materials, equations, technical notes and open laboratory decisions shown with every test                                                                                                                                                                                   | Done   |
+| Validation: missing or invalid values, wrong reading counts, impossible measurements and division by zero block the test; a missing value is never treated as zero and raw values are never rounded                                                                                             | Done   |
+| Calculation and statistics engine in decimal arithmetic (precision 34): mean, sample standard deviation, %RSD, Pearson r and R² kept separate, residuals, deviations                                                                                                                            | Done   |
+| Graphs built from entered measurements only; the serializable graph specification is stored with the results                                                                                                                                                                                    | Done   |
+| Result evaluation PASS / FAIL / PENDING REVIEW / NOT EXECUTED with reasons; every result stores the criterion snapshot, formula version, engine version and method revision                                                                                                                     | Done   |
+| Overall PASS only when no test failed or is unexecuted, every mandatory criterion is approved and the compatibility is verified; otherwise PENDING REVIEW or FAIL with the reasons                                                                                                              | Done   |
+| Steps 4–8 completed by one calculation run; changing raw data removes the results of the test and reopens the steps                                                                                                                                                                             | Done   |
+| English and Arabic dictionaries, unit tests of the engine and services, interface tests of the workspace                                                                                                                                                                                        | Done   |
 
 ## Stage 4 — Approval workflow (phases 13–15)
 

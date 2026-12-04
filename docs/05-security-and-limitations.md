@@ -55,11 +55,21 @@ the laboratory's own validation and qualification.
 
 - No laboratory data is seeded; the system starts empty.
 - Modules delivered in later stages show a planned-module screen.
-- Steps 4–11 of the calibration workflow (data entry, calculation, review, approval,
-  certificate) are shown as scheduled until their stage is delivered. An open session cannot be
-  approved or certified in this release.
+- Steps 9–11 of the calibration workflow (technical review, manager approval, certificate) are
+  shown as scheduled until their stage is delivered. A calculated session stays provisional: it
+  cannot be approved or certified in this release.
+- A calculated session reports PASS only as an overall status of the calculation, and only when
+  every mandatory criterion is approved and the instrument compatibility is verified. With the
+  seeded criteria (all pending technical approval) the overall status is PENDING REVIEW.
+- `npm audit` reports five advisories in existing dependencies: `vitest` / `@vitest/mocker` /
+  `tinypool` (test tooling only), `i18next` (deep merge of translation resources) and `zod`
+  (memory exhaustion on oversized constrained collections). The fixes require major upgrades
+  (`vitest` 4, `i18next` 26, `zod` 4). In this application the affected inputs are the bundled
+  dictionaries and the forms typed by the local operator, so the practical risk is low; the
+  upgrades are scheduled with the security review of stage 6 and need the owner's approval.
 - An instrument cannot receive an official approval until its method compatibility has been
   verified by the technical reviewer; the automatic assessment never marks compatibility as
   verified.
-- The production build loads the Ant Design library as a separate cached chunk of about 1.2 MB
-  (390 kB gzipped); the application code itself is about 210 kB (60 kB gzipped).
+- The production build loads the Ant Design library as a separate cached chunk of about 1.3 MB
+  (408 kB gzipped) and the charting library as another chunk of about 567 kB (193 kB gzipped);
+  the application code itself is about 454 kB (133 kB gzipped).

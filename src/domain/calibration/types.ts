@@ -32,8 +32,38 @@ export const SESSION_STATUSES = [
 ] as const;
 export type SessionStatus = (typeof SESSION_STATUSES)[number];
 
-/** Session states in which the calibration is still being worked on. */
+/** Session states in which the first three workflow steps can still be edited. */
 export const OPEN_SESSION_STATUSES: readonly SessionStatus[] = ['DRAFT', 'IN_PROGRESS'];
+
+/**
+ * Session states in which the calibration is not closed.
+ *
+ * A calculated session is still active: it blocks a second session for the same
+ * instrument, it can be cancelled, and its raw data can be corrected. Only a
+ * cancelled, approved, rejected or superseded session is closed.
+ */
+export const ACTIVE_SESSION_STATUSES: readonly SessionStatus[] = [
+  'DRAFT',
+  'IN_PROGRESS',
+  'CALCULATED',
+  'SUBMITTED',
+  'UNDER_REVIEW',
+  'CORRECTION_REQUESTED',
+];
+
+/**
+ * Session states in which raw data may be entered and the engine may be run.
+ * A calculated session can be corrected until it is submitted; every correction
+ * invalidates the previous calculation and is recorded in the audit trail.
+ */
+export const EDITABLE_SESSION_STATUSES: readonly SessionStatus[] = [
+  'DRAFT',
+  'IN_PROGRESS',
+  'CALCULATED',
+];
+
+/** Workflow steps implemented by the data-entry and calculation stage. */
+export const CALCULATION_STEPS: readonly number[] = [4, 5, 6, 7, 8];
 
 export const STEP_STATUSES = ['PENDING', 'COMPLETE'] as const;
 export type StepStatus = (typeof STEP_STATUSES)[number];
@@ -165,13 +195,25 @@ export interface RawReading extends CreationMetadata, ModificationMetadata {
   revision: number;
 }
 
+/**
+ * Group of a calculated value, so that the results dashboard can separate
+ * measurements, statistics, regression parameters and residuals.
+ */
+export const RESULT_CATEGORIES = ['MEASUREMENT', 'STATISTIC', 'REGRESSION', 'RESIDUAL'] as const;
+export type ResultCategory = (typeof RESULT_CATEGORIES)[number];
+
 export interface CalculatedResult {
+  /** Deterministic identifier: `<testRecordId>::<parameterKey>::<scopeKey>`. */
   id: EntityId;
   sessionId: EntityId;
   testRecordId: EntityId;
   testCode: TestCode;
   parameterKey: string;
   label: LocalizedText;
+  category: ResultCategory;
+  /** Reading or setpoint the value belongs to; `null` for test-level values. */
+  scopeKey: string | null;
+  scopeLabel: LocalizedText | null;
   /** Numeric result, or `null` when the value is textual only. */
   value: number | null;
   textValue: string | null;
@@ -179,11 +221,17 @@ export interface CalculatedResult {
   /** Human-readable formula, e.g. `Qactual = V / t`. */
   formula: string;
   formulaVersion: string;
+  /** Method revision in force when the value was calculated. */
+  methodId: EntityId;
+  methodCode: string;
+  methodVersion: string;
   criterionId: EntityId | null;
   /** Immutable copy of the criterion that produced the decision. */
   criterionSnapshot: CriterionSnapshot | null;
   evaluatedValue: number | null;
   outcome: ResultOutcome;
+  /** Explanation shown when a value could not be evaluated against a limit. */
+  note: LocalizedText | null;
   calculatedAt: ISODateTime;
   engineVersion: string;
 }

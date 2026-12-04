@@ -63,7 +63,8 @@
     "unknown": "غير معروف",
     "version": "الإصدار",
     "view": "عرض",
-    "yes": "نعم"
+    "yes": "نعم",
+    "session": "الجلسة"
   },
   "app": {
     "activeProfile": "الملف الشخصي النشط",
@@ -678,7 +679,10 @@
       "referenceEquipment": "الأجهزة المرجعية",
       "steps": "سير العمل",
       "temperature": "درجة الحرارة",
-      "tests": "الاختبارات"
+      "tests": "الاختبارات",
+      "hideSummary": "إخفاء ملخص الاختبارات",
+      "showSummary": "إظهار ملخص الاختبارات",
+      "summaryHidden": "ملخص الاختبارات مخفي. تعرض مساحة العمل أعلاه بيانات كل اختبار."
     },
     "messages": {
       "cancelled": "تم إلغاء جلسة المعايرة",
@@ -739,6 +743,85 @@
       "CALCULATED": "محسوب",
       "REVIEWED": "تمت مراجعته"
     }
+  },
+  "dataEntry": {
+    "title": "إدخال البيانات",
+    "purpose": "الغرض",
+    "structure": "بنية القياس",
+    "procedure": "الإجراء",
+    "materials": "المواد والأدوات",
+    "equations": "المعادلات",
+    "technicalNotes": "ملاحظات فنية",
+    "ambiguities": "قرارات المختبر المعلّقة",
+    "inputs": "مدخلات الاختبار",
+    "highlightMissing": "إبراز القيم الناقصة",
+    "hideMissing": "إخفاء القيم الناقصة",
+    "ready": "البيانات مكتملة وجاهزة للحساب",
+    "issuesCount_zero": "لا توجد مشكلات",
+    "issuesCount_one": "مشكلة واحدة يجب حلها",
+    "issuesCount_two": "مشكلتان يجب حلهما",
+    "issuesCount_few": "{{count}} مشكلات يجب حلها",
+    "issuesCount_many": "{{count}} مشكلة يجب حلها",
+    "issuesCount_other": "{{count}} مشكلة يجب حلها",
+    "calculatedNotice": "تم حساب هذا الاختبار. أي تعديل على البيانات الأولية يلغي النتيجة ويتطلب إعادة الحساب.",
+    "defaultsNote": "القيم الافتراضية مأخوذة من نموذج الوثيقة المرجعية. تحقّق منها قبل الحفظ.",
+    "summary": "الملخص الإحصائي",
+    "issueDetails": "تفاصيل المشكلات ({{errors}} خطأ، {{warnings}} تحذير)",
+    "remarks": "الملاحظات",
+    "save": "حفظ البيانات",
+    "discard": "تجاهل التعديلات",
+    "unsaved": "توجد تعديلات غير محفوظة",
+    "readOnly": "البيانات للعرض فقط",
+    "saved": "تم حفظ البيانات الأولية"
+  },
+  "results": {
+    "title": "النتائج",
+    "chartUnavailable": "تعذّر رسم المنحنى في هذه البيئة",
+    "graphInvalid": "مواصفة الرسم المحفوظة غير صالحة ولا يمكن عرضها.",
+    "columns": {
+      "parameter": "المعلمة",
+      "scope": "النطاق",
+      "value": "القيمة",
+      "limit": "حد القبول",
+      "outcome": "التقييم"
+    },
+    "outcome": {
+      "NOT_EVALUATED": "غير مقيّم",
+      "MEETS": "مطابق",
+      "DOES_NOT_MEET": "غير مطابق"
+    },
+    "calculatedAt": "تاريخ الحساب: {{date}}",
+    "engineVersion": "إصدار محرك الحساب",
+    "formulaVersion": "إصدار المعادلة",
+    "inputSchemaVersion": "إصدار بنية المدخلات",
+    "notCalculated": "لم يُحسب هذا الاختبار بعد",
+    "notCalculatedDescription": "أدخل البيانات الأولية ثم شغّل الحساب للجلسة كاملة.",
+    "run": "تشغيل الحساب",
+    "runCompleted": "اكتمل تشغيل الحساب",
+    "runRule": "يكمل التشغيل الواحد الخطوات من 4 إلى 8 للجلسة كاملة. لا يمكن أن تكون النتيجة الإجمالية PASS إذا فشل اختبار إلزامي أو كانت بياناته ناقصة أو كانت معاييره غير معتمدة أو لم يتم التحقق من التوافق.",
+    "editData": "تعديل البيانات",
+    "criteriaPendingTitle": "معايير إلزامية غير معتمدة بعد",
+    "tabs": {
+      "values": "القيم المحسوبة",
+      "graphs": "الرسوم",
+      "criteria": "معايير القبول",
+      "provenance": "المصدر والإصدارات"
+    },
+    "noGraphs": "لا يوجد رسم محدد لهذا الاختبار",
+    "mandatory": "إلزامي",
+    "informational": "معلوماتي",
+    "provenanceNote": "تحتفظ كل نتيجة بنسخة معيار القبول والإصدارات المستخدمة وقت الحساب.",
+    "progress": "تقدّم الحساب",
+    "progressDetail": "{{calculated}} من {{total}} اختبارات محسوبة",
+    "overall": "النتيجة الإجمالية",
+    "lastRun": "نتيجة آخر تشغيل",
+    "selectTest": "اختر اختباراً لفتح نموذج إدخال البيانات والنتائج",
+    "readingsCount_zero": "لا توجد قراءات محفوظة",
+    "readingsCount_one": "قراءة واحدة محفوظة",
+    "readingsCount_two": "قراءتان محفوظتان",
+    "readingsCount_few": "{{count}} قراءات محفوظة",
+    "readingsCount_many": "{{count}} قراءة محفوظة",
+    "readingsCount_other": "{{count}} قراءة محفوظة"
   },
   "workflow": {
     "steps": {

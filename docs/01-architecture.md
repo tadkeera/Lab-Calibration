@@ -47,6 +47,24 @@ calculated result stores a `CriterionSnapshot` (criterion id, code, revision, li
 document, page, method version, approval status), so later changes to a criterion cannot rewrite
 a past decision.
 
+### Calibration engine
+
+`domain/calibration/engine` is plain TypeScript without database, clock, interface or charting
+library. A test module (`modules/hplc01.ts` … `hplc09.ts`) declares its measurement structure
+(rows, fixed and editable columns, input fields, calculated columns), validates the entered
+data, calculates every value in `decimal.js` (precision 34; rounding is applied to display text
+only), evaluates each parameter against the criteria it receives and returns serializable graph
+specifications. Acceptance limits are never defined in a module: they come from the criteria
+registry, and the criteria frozen at step 3 are used for a session.
+
+`calibrationEngine.run` orchestrates validate → calculate → evaluate → persist for the nine
+tests of a session. It stores `calculated_results` and `calibration_graphs` with the criterion
+snapshot, engine version, formula version and method revision, keeps a blocked test
+`NOT_EXECUTED` with its reasons, and completes workflow steps 4–8 only when all nine tests were
+calculated. The interface never calculates or decides: it reads and writes through
+`dataEntryService` and `calibrationEngine`, and draws the stored graph specifications with
+ECharts.
+
 ## State and data access
 
 - **Dexie `useLiveQuery`** for reactive reads in pages.
@@ -60,7 +78,8 @@ a past decision.
 
 Domain services (`criteriaService`, `referenceDocumentsService`, `methodsService`,
 `identityService`, `attachmentsService`, `devicesService`, `referenceEquipmentService`,
-`sessionsService`) validate input with Zod, check permissions through
+`sessionsService`, `dataEntryService`, `calibrationEngine`) validate input with Zod, check
+permissions through
 `requirePermission`, write inside a Dexie transaction and record an audit event in the same
 transaction. File reading and hashing happen before the transaction opens, because an IndexedDB
 transaction commits as soon as the code awaits a non-database operation.
@@ -91,8 +110,10 @@ selection, data entry, run calibration, mathematical calculations, statistical a
 generation, technical review, manager approval and certificate generation. Each step records
 who completed it, when and with which note. Confirming step 3 freezes the acceptance-criteria
 revisions in force on the nine test records, so later criterion changes cannot alter what was
-applied to the session. Steps that belong to a later delivery stage are displayed as scheduled;
-the application never shows a control that does not work.
+applied to the session. Steps 4–8 (data entry, run, calculations, statistics, graphs) are
+produced by the workspace of the session and completed by one calculation run; steps 9–11
+belong to later stages and are displayed as scheduled. The application never shows a control
+that does not work.
 
 ## Routing
 
@@ -112,5 +133,6 @@ screen that states the stage in which they are delivered. A calibration session 
 ## Build and deployment
 
 Vite builds a static site with relative paths (`base: './'`). Vendor libraries are split into
-separate chunks (`react`, `antd`, `data`, `i18n`) so application changes do not invalidate the
+separate chunks (`react`, `antd`, `data`, `i18n`, `charts`) so application changes do not
+invalidate the
 cached UI library. GitHub Actions validates and deploys to GitHub Pages.
