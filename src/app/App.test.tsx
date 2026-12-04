@@ -15,7 +15,9 @@ import { ENGINEER_ID, MANAGER_ID, resetDatabase } from '@/test/database';
  * it while live queries of the previous render are still settling.
  */
 
-// The full application renders slowly in jsdom; allow every wait a generous budget.
+// The full application renders slowly in jsdom, and a continuous-integration runner is
+// several times slower than a workstation: every wait and every test gets a budget that
+// is larger than the default five seconds.
 configure({ asyncUtilTimeout: 15_000 });
 
 async function renderAt(hash: string): Promise<void> {
@@ -75,7 +77,7 @@ describe('application', () => {
       expect(screen.getByText('0 of 14 criteria approved · 10 pending')).toBeInTheDocument();
       expect(screen.getByText('0 of 2 documents have an attached file')).toBeInTheDocument();
     });
-  });
+  }, 30_000);
 
   it('renders the acceptance criteria registry with seeded criteria', async () => {
     await renderAt('#/acceptance-criteria');
@@ -85,7 +87,7 @@ describe('application', () => {
       expect(screen.getByText('HPLC-01-FLOW-ABS-DEV')).toBeInTheDocument();
       expect(screen.getByText('HPLC-02-LAMP-HOURS')).toBeInTheDocument();
     });
-  });
+  }, 30_000);
 
   it('renders the audit history with the seed event', async () => {
     await renderAt('#/audit-history');
@@ -94,14 +96,14 @@ describe('application', () => {
     await waitFor(() => expect(screen.getByText('Configuration seeded')).toBeInTheDocument(), {
       timeout: 10_000,
     });
-  });
+  }, 30_000);
 
   it('renders the settings page and its tabs', async () => {
     await renderAt('#/settings');
     await expectPageTitle('Settings');
     expect(screen.getByRole('tab', { name: 'Users & roles' })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Storage' })).toBeInTheDocument();
-  });
+  }, 30_000);
 
   it('registers the initial instrument and starts a calibration session', async () => {
     window.localStorage.setItem(STORAGE_KEYS.activeUserId, ENGINEER_ID);
@@ -235,20 +237,20 @@ describe('application', () => {
     expect(screen.getByText('Decided (0)')).toBeInTheDocument();
     // Only the active tab is mounted; its queue is empty.
     expect(screen.getByText('No calibration in this state.')).toBeInTheDocument();
-  });
+  }, 30_000);
 
   it('shows a planned-module screen for modules of later stages', async () => {
     await renderAt('#/calibration-reports');
     await expectPageTitle('Calibration Reports');
     expect(screen.getByText(/scheduled for a later delivery stage/)).toBeInTheDocument();
-  });
+  }, 30_000);
 
   it('shows the not-found screen for an unknown route', async () => {
     await renderAt('#/does-not-exist');
     await waitFor(() => expect(screen.getByText('Page not found')).toBeInTheDocument(), {
       timeout: 10_000,
     });
-  });
+  }, 30_000);
 
   it('switches to Arabic and applies right-to-left layout', async () => {
     const user = userEvent.setup();
@@ -267,5 +269,5 @@ describe('application', () => {
 
     const arabic = screen.getByTestId('official-header-ar');
     expect(within(arabic).getByText('الجمهورية اليمنية')).toBeInTheDocument();
-  });
+  }, 30_000);
 });
