@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/app/layout/AppShell';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { AcceptanceCriteriaPage } from '@/features/acceptance-criteria/AcceptanceCriteriaPage';
+import { ApprovalCenterPage } from '@/features/approval/ApprovalCenterPage';
 import { AuditHistoryPage } from '@/features/audit-history/AuditHistoryPage';
 import { CalibrationRecordsPage } from '@/features/calibration-records/CalibrationRecordsPage';
 import { SessionDetailPage } from '@/features/calibration-records/SessionDetailPage';
@@ -40,10 +41,7 @@ export function AppRouter() {
             element={page(<PlannedModulePage moduleKey="calibration-reports" />)}
           />
           <Route path="reference-equipment" element={page(<ReferenceEquipmentPage />)} />
-          <Route
-            path="approval-center"
-            element={page(<PlannedModulePage moduleKey="approval-center" />)}
-          />
+          <Route path="approval-center" element={page(<ApprovalCenterPage />)} />
           <Route path="acceptance-criteria" element={page(<AcceptanceCriteriaPage />)} />
           <Route path="audit-history" element={page(<AuditHistoryPage />)} />
           <Route

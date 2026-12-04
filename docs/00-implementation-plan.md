@@ -43,13 +43,18 @@ for approval from the project owner before the next stage starts.
 | Steps 4–8 completed by one calculation run; changing raw data removes the results of the test and reopens the steps                                                                                                                                                                             | Done   |
 | English and Arabic dictionaries, unit tests of the engine and services, interface tests of the workspace                                                                                                                                                                                        | Done   |
 
-## Stage 4 — Approval workflow (phases 13–15)
+## Stage 4 — Approval workflow (phases 13–15) · delivered in 0.4.0
 
-- Review and approval by engineer, department manager and administrator: approve, reject,
-  request correction.
-- Blocking rules: incomplete sessions cannot be approved; pending criteria cannot produce an
-  official PASS; instrument-specific method compatibility must be verified.
-- Approval centre and full audit of every decision.
+| Item                                                                                                                                                                                                                 | Result |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Calibration results dashboard: overall status with its reasons, nine test cards with decision, key values, acceptance limits, graph preview, remarks and the complete calculation record of each test                | Done   |
+| Submission by the engineer: technical remarks, deviations, raw-data archive location, attachment references and the confirmation that the calculations and graphs were reviewed                                      | Done   |
+| Technical review (step 9) by the department manager: checklist (raw data, calculations, graphs, acceptance criteria, attachments), deviation or reference per test, overall assessment, open deviations              | Done   |
+| Manager decision (step 10): approve, reject, request correction; a reason is required for a rejection and for a correction request                                                                                   | Done   |
+| Blocking rules: an incomplete calibration is never submitted or approved; an overall PENDING REVIEW can never become an official PASS; an approval requires a completed technical review                             | Done   |
+| Approved records are locked; a correction reopens steps 9 and 10 and the resubmission creates a new session revision; the approval history is append-only                                                            | Done   |
+| Approval Center with the queues awaiting review, under review, correction requested and decided                                                                                                                      | Done   |
+| Audit events for submit, review, approve, reject, correction request and resubmission; the calibration status of the instrument follows the decision; the previous approved calibration is superseded, never altered | Done   |
 
 ## Stage 5 — Reports, certificates, backup, PWA (phases 16–18)
 

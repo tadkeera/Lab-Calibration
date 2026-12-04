@@ -53,17 +53,31 @@ export const ACTIVE_SESSION_STATUSES: readonly SessionStatus[] = [
 
 /**
  * Session states in which raw data may be entered and the engine may be run.
- * A calculated session can be corrected until it is submitted; every correction
- * invalidates the previous calculation and is recorded in the audit trail.
+ * A calculated session can be corrected until it is submitted; a session for which
+ * a correction was requested can be corrected as well. Every correction invalidates
+ * the previous calculation and is recorded in the audit trail.
  */
 export const EDITABLE_SESSION_STATUSES: readonly SessionStatus[] = [
   'DRAFT',
   'IN_PROGRESS',
   'CALCULATED',
+  'CORRECTION_REQUESTED',
 ];
 
 /** Workflow steps implemented by the data-entry and calculation stage. */
 export const CALCULATION_STEPS: readonly number[] = [4, 5, 6, 7, 8];
+
+/** Workflow steps implemented by the review and approval stage. */
+export const REVIEW_STEPS: readonly number[] = [9, 10];
+
+/** Sessions that are, or have been, part of the approval workflow. */
+export const APPROVAL_PIPELINE_STATUSES: readonly SessionStatus[] = [
+  'SUBMITTED',
+  'UNDER_REVIEW',
+  'CORRECTION_REQUESTED',
+  'APPROVED',
+  'REJECTED',
+];
 
 export const STEP_STATUSES = ['PENDING', 'COMPLETE'] as const;
 export type StepStatus = (typeof STEP_STATUSES)[number];
@@ -138,9 +152,15 @@ export interface CalibrationSession extends CreationMetadata, ModificationMetada
   status: SessionStatus;
   approvalStatus: ApprovalStatus;
   overallStatus: OverallStatus;
+  /** Reasons of the overall status, produced by the last calculation run. */
+  overallReasons: LocalizedText[];
   officialDecision: OfficialDecision;
   technicalRemarks: string;
   deviations: string;
+  /** Where the raw data archive of the session is kept (review form of the reference). */
+  rawDataArchiveLocation: string;
+  /** References of the graph and chromatogram attachments (review form of the reference). */
+  attachmentReferences: string;
   /** Revision of the session record; corrections create a new traceable revision. */
   revision: number;
   supersedesId: EntityId | null;
@@ -148,6 +168,9 @@ export interface CalibrationSession extends CreationMetadata, ModificationMetada
   lockedBy: EntityId | null;
   submittedAt: ISODateTime | null;
   submittedBy: EntityId | null;
+  reviewedAt: ISODateTime | null;
+  reviewedBy: EntityId | null;
+  reviewedByName: string | null;
   approvedAt: ISODateTime | null;
   approvedBy: EntityId | null;
   approvedByName: string | null;
@@ -161,6 +184,8 @@ export interface CalibrationTestRecord extends CreationMetadata, ModificationMet
   status: TestStatus;
   outcome: TestOutcome;
   decision: TestDecision;
+  /** Explanation of a FAIL or PENDING_REVIEW decision, produced by the engine. */
+  reasons: LocalizedText[];
   /** Version of the input form definition used to capture the readings. */
   inputSchemaVersion: string;
   /** Non-measurement inputs of the test (identifiers, dates, remarks). */
@@ -251,6 +276,7 @@ export interface CalibrationGraph {
 
 export const APPROVAL_ACTIONS = [
   'SUBMIT',
+  'REVIEW',
   'APPROVE',
   'REJECT',
   'REQUEST_CORRECTION',
@@ -258,6 +284,41 @@ export const APPROVAL_ACTIONS = [
 ] as const;
 export type ApprovalAction = (typeof APPROVAL_ACTIONS)[number];
 
+/** Items the reviewer confirms to have examined (master prompt, section 22). */
+export const REVIEW_CHECKLIST_ITEMS = [
+  'rawData',
+  'calculations',
+  'graphs',
+  'criteria',
+  'attachments',
+] as const;
+export type ReviewChecklistItem = (typeof REVIEW_CHECKLIST_ITEMS)[number];
+export type ReviewChecklist = Record<ReviewChecklistItem, boolean>;
+
+/**
+ * Technical review of step 9, following the consolidated review form of the
+ * reference (page 32): per-test deviation or reference, overall assessment entry and
+ * open deviations or investigations.
+ */
+export interface TechnicalReview {
+  checklist: ReviewChecklist;
+  overallAssessment: string;
+  openDeviations: string;
+  testNotes: Partial<Record<TestCode, string>>;
+}
+
+/** Information recorded by the engineer when the calibration is submitted. */
+export interface SubmissionDetails {
+  technicalRemarks: string;
+  deviations: string;
+  rawDataArchiveLocation: string;
+  attachmentReferences: string;
+}
+
+/**
+ * One immutable entry of the approval history of a session. Records are only ever
+ * added; a correction creates a new session revision and new records.
+ */
 export interface ApprovalRecord {
   id: EntityId;
   sessionId: EntityId;
@@ -270,4 +331,6 @@ export interface ApprovalRecord {
   previousStatus: SessionStatus;
   newStatus: SessionStatus;
   timestamp: ISODateTime;
+  /** Structured content of a submission or of a technical review. */
+  details: SubmissionDetails | TechnicalReview | null;
 }

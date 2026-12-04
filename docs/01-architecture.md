@@ -26,7 +26,9 @@ never imports from `features` or `app`.
 
 ## Data model
 
-Dexie database `SBDMA-LabCalibration`, schema version 1, 19 stores:
+Dexie database `SBDMA-LabCalibration`, schema version 2, 19 stores. Version 2 adds no index:
+the review fields (overall reasons, raw-data archive location, attachment references, reviewer,
+decision reasons of a test) travel with the records and existing rows receive their defaults.
 
 | Group           | Stores                                                                                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -78,8 +80,8 @@ ECharts.
 
 Domain services (`criteriaService`, `referenceDocumentsService`, `methodsService`,
 `identityService`, `attachmentsService`, `devicesService`, `referenceEquipmentService`,
-`sessionsService`, `dataEntryService`, `calibrationEngine`) validate input with Zod, check
-permissions through
+`sessionsService`, `dataEntryService`, `calibrationEngine`, `approvalService`) validate input
+with Zod, check permissions through
 `requirePermission`, write inside a Dexie transaction and record an audit event in the same
 transaction. File reading and hashing happen before the transaction opens, because an IndexedDB
 transaction commits as soon as the code awaits a non-database operation.
@@ -111,9 +113,36 @@ generation, technical review, manager approval and certificate generation. Each 
 who completed it, when and with which note. Confirming step 3 freezes the acceptance-criteria
 revisions in force on the nine test records, so later criterion changes cannot alter what was
 applied to the session. Steps 4–8 (data entry, run, calculations, statistics, graphs) are
-produced by the workspace of the session and completed by one calculation run; steps 9–11
-belong to later stages and are displayed as scheduled. The application never shows a control
+produced by the workspace of the session and completed by one calculation run. Steps 9 and 10
+(technical review, manager approval) are implemented by `approvalService`; step 11 (certificate)
+belongs to a later stage and is displayed as scheduled. The application never shows a control
 that does not work.
+
+### Review and approval
+
+`approvalService` owns the transitions of the approval workflow. The engineer submits a
+calculated calibration (`session:submit`); the department manager performs the technical
+review (`session:review`) and then approves (`session:approve`), rejects (`session:reject`) or
+requests a correction (`session:request-correction`). Every transition runs in one Dexie
+transaction that writes the session, the test records, the approval record, the instrument
+status and the audit event together.
+
+The rules are enforced in the service, not in the interface:
+
+- an incomplete calibration is never submitted and never approved;
+- an approval requires a completed technical review and an overall result of PASS or FAIL; an
+  overall PENDING_REVIEW can only be rejected or returned for a correction, so a pending
+  criterion or an unverified compatibility can never produce an official PASS;
+- a rejection and a correction request require a reason;
+- an approved session is locked: it is no longer editable, calculable or cancellable, and the
+  previous approved calibration of the instrument becomes `SUPERSEDED`;
+- a correction reopens steps 9 and 10; the resubmission increments the session revision and
+  adds new approval records. `approval_records` is append-only.
+
+The results dashboard (`features/approval/SessionResultsDashboard`) reads the stored
+calculation only: overall status and reasons, the nine test cards with their decision, key
+values with their acceptance limits, graph previews, remarks and the complete record of each
+test. The Approval Center lists the sessions of the workflow by state.
 
 ## Routing
 

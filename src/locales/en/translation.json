@@ -670,7 +670,8 @@
       "tests": "Tests",
       "hideSummary": "Hide test summary",
       "showSummary": "Show test summary",
-      "summaryHidden": "The test summary is hidden. The workspace above shows the data of each test."
+      "summaryHidden": "The test summary is hidden. The workspace above shows the data of each test.",
+      "submit": "Submit for review"
     },
     "messages": {
       "cancelled": "Calibration session cancelled",
@@ -802,6 +803,142 @@
     "selectTest": "Select a test to open its data-entry form and results",
     "readingsCount_one": "{{count}} reading stored",
     "readingsCount_other": "{{count}} readings stored"
+  },
+  "approval": {
+    "subtitle": "Technical review and official decision for submitted calibrations.",
+    "queue": {
+      "awaiting": "Awaiting review",
+      "underReview": "Under review",
+      "correction": "Correction requested",
+      "decided": "Decided",
+      "empty": "No calibration in this state.",
+      "submitted": "Submitted",
+      "reviewedBy": "Reviewed by",
+      "preview": "Preview",
+      "open": "Open"
+    },
+    "actions": {
+      "SUBMIT": "Submitted",
+      "REVIEW": "Technical review",
+      "APPROVE": "Approved",
+      "REJECT": "Rejected",
+      "REQUEST_CORRECTION": "Correction requested",
+      "RESUBMIT": "Resubmitted"
+    },
+    "officialDecision": {
+      "label": "Official decision",
+      "NONE": "None",
+      "PROVISIONAL": "Provisional",
+      "OFFICIAL_PASS": "Official PASS",
+      "OFFICIAL_FAIL": "Official FAIL"
+    },
+    "dashboard": {
+      "title": "Calibration results dashboard",
+      "rule": "An overall PASS is only issued when no mandatory test fails, every test is executed, every mandatory criterion is approved and the instrument compatibility is verified.",
+      "reasons": "Reasons",
+      "limit": "Limit",
+      "notCalculated": "This test has not been calculated.",
+      "noKeyValues": "No calculated value with an acceptance limit.",
+      "graphPreview": "Graph preview",
+      "details": "Detailed calculations"
+    },
+    "submit": {
+      "title": "Submit for review",
+      "resubmitTitle": "Resubmit after correction",
+      "description": "The raw data and the calculation are frozen while the calibration is submitted. The department manager reviews the data, the calculations, the graphs and the acceptance criteria.",
+      "resubmitDescription": "The resubmission creates revision {{revision}} of the session record. The approval history of the earlier revisions is kept.",
+      "technicalRemarks": "Technical remarks",
+      "deviations": "Deviations",
+      "rawDataArchiveLocation": "Raw data archive location",
+      "attachmentReferences": "Graph / chromatogram attachments",
+      "confirmation": "I have reviewed the calculations and the graphs of the nine tests.",
+      "submit": "Submit for review",
+      "resubmit": "Resubmit for review",
+      "success": "Calibration submitted for review",
+      "resubmitSuccess": "Corrected calibration resubmitted",
+      "notCalculated": "The calibration must be calculated before it can be submitted.",
+      "waiting": "Waiting for the engineer to submit the calibration."
+    },
+    "review": {
+      "title": "Technical review",
+      "rule": "The reviewer examines the raw data, the calculations, the graphs, the acceptance criteria and the attachments. Completing the review does not approve the calibration.",
+      "sourceRule": "Reference: do not issue an overall PASS until the source discrepancies are resolved, the acceptance criteria are confirmed in the approved SOP, and the raw data and attachments have been reviewed.",
+      "checklist": {
+        "title": "Reviewed items",
+        "rawData": "Raw data",
+        "calculations": "Calculations",
+        "graphs": "Graphs",
+        "criteria": "Acceptance criteria",
+        "attachments": "Attachments"
+      },
+      "overallAssessment": "Overall assessment",
+      "openDeviations": "Open deviations / investigations",
+      "testNotes": "Deviation / reference",
+      "testNotesPlaceholder": "Deviation or reference for this test",
+      "assessmentHelp": "Record an assessment of at least 5 characters.",
+      "complete": "Complete technical review",
+      "success": "Technical review completed",
+      "waiting": "The calibration was submitted and is waiting for the technical review.",
+      "completed": "The technical review is complete. The decision is recorded in step 10.",
+      "summary": "Technical review record",
+      "reviewedBy": "Reviewed by",
+      "reviewedAt": "Reviewed on"
+    },
+    "correction": {
+      "title": "Correction requested",
+      "reason": "Reason",
+      "requestedBy": "Requested by",
+      "hint": "Correct the raw data or run the calculation again, then resubmit the calibration for review.",
+      "openDataEntry": "Open data entry"
+    },
+    "decision": {
+      "title": "Manager decision",
+      "approve": "Approve",
+      "reject": "Reject",
+      "requestCorrection": "Request correction",
+      "reviewRequired": "The technical review (step 9) must be complete before the calibration can be approved.",
+      "noPermission": "Only the Calibration Department Manager or the System Administrator can approve, reject or request a correction.",
+      "none": "No decision has been requested for this calibration yet.",
+      "pendingBlocked": "An official PASS cannot be issued: the overall result is pending review.",
+      "result": "Result of the calculation",
+      "willBecome": "The approval records the official decision: {{decision}}.",
+      "approveTitle": "Approve calibration",
+      "approveDescription": "The approved record is locked: its data can no longer be edited, recalculated or cancelled. A later correction requires a new calibration.",
+      "approveNote": "Approval note",
+      "approveConfirm": "I confirm this approval with the active local profile.",
+      "signatureNotice": "The approval is recorded with the active local profile in this browser. It is not a legally binding electronic signature and it is not enforced by a server.",
+      "rejectTitle": "Reject calibration",
+      "rejectDescription": "The record is closed and kept. The instrument has no valid calibration from this session.",
+      "correctionTitle": "Request a correction",
+      "correctionDescription": "The calibration returns to the engineer. Steps 9 and 10 are reopened and the resubmission creates a new revision.",
+      "reason": "Reason",
+      "reasonHelp": "A reason of at least 5 characters is required.",
+      "success": {
+        "APPROVE": "Calibration approved",
+        "REJECT": "Calibration rejected",
+        "REQUEST_CORRECTION": "Correction requested"
+      },
+      "approvedTitle": "Approved calibration",
+      "approvedBy": "Approved by",
+      "approvedAt": "Approved on",
+      "lockedNotice": "This record is approved and locked. It can only be read.",
+      "rejectedTitle": "Rejected calibration",
+      "rejectedBy": "Rejected by",
+      "rejectedAt": "Rejected on",
+      "correctionPending": "The correction was requested. The calibration is waiting for the engineer to resubmit it."
+    },
+    "history": {
+      "title": "Approval history",
+      "empty": "No submission or decision has been recorded yet.",
+      "revision": "Revision {{revision}}",
+      "by": "{{name}} · {{role}}",
+      "archive": "Raw data archive",
+      "attachments": "Attachments",
+      "remarks": "Technical remarks",
+      "deviations": "Deviations",
+      "assessment": "Overall assessment",
+      "openDeviations": "Open deviations"
+    }
   },
   "workflow": {
     "steps": {

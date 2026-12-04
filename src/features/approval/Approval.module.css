@@ -1,0 +1,28 @@
+.keyRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.keyValue {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.reasonList {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.testCard {
+  height: 100%;
+}
+
+.graphPreview {
+  margin-block-start: 8px;
+}
+
+.historyItem {
+  white-space: pre-wrap;
+}

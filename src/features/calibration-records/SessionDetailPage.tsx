@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Alert,
   App,
@@ -18,9 +18,9 @@ import {
   Typography,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { FileTextOutlined, StopOutlined } from '@ant-design/icons';
+import { FileTextOutlined, SendOutlined, StopOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLocalUser } from '@/app/providers/LocalUserProvider';
 import { PageHeader } from '@/components/layout/PageHeader';
 import {
@@ -44,6 +44,10 @@ import {
 import { toErrorMessage } from '@/domain/shared/errors';
 import { pickText } from '@/domain/shared/localized';
 import { hasPermission } from '@/domain/shared/requirePermission';
+import { ApprovalHistoryCard } from '@/features/approval/ApprovalHistoryCard';
+import { ManagerApprovalPanel } from '@/features/approval/ManagerApprovalPanel';
+import { TechnicalReviewPanel } from '@/features/approval/TechnicalReviewPanel';
+import { useApprovalRecords } from '@/features/approval/useApprovalData';
 import { CalibrationDataWorkspace } from '@/features/calibration-data/CalibrationDataWorkspace';
 import {
   EnvironmentPanel,
@@ -66,9 +70,10 @@ import styles from './SessionDetailPage.module.css';
 const { Text } = Typography;
 
 /**
- * Calibration session: the eleven-step workflow with the steps implemented in this
- * stage (instrument verification, environmental verification, test selection) and
- * the nine test records of the session.
+ * Calibration session: the eleven-step workflow. Steps 1 to 3 verify the instrument,
+ * the environment and the test selection; steps 4 to 8 are produced by the data-entry
+ * and calculation workspace; steps 9 and 10 are the technical review and the manager
+ * decision; step 11 (certificate) belongs to a later stage.
  */
 export function SessionDetailPage() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -87,10 +92,24 @@ export function SessionDetailPage() {
   const criteriaByTest = useCurrentCriteriaByTest();
 
   const [selectedStep, setSelectedStep] = useState<number | null>(null);
+  const [searchParams] = useSearchParams();
+  const requestedStep = Number(searchParams.get('step'));
+  const records = useApprovalRecords(session?.id);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelForm] = Form.useForm<{ reason: string }>();
   const [cancelling, setCancelling] = useState(false);
   const [showTable, setShowTable] = useState(false);
+
+  // The Approval Center opens a session at a given step, e.g. `?step=9`.
+  useEffect(() => {
+    if (
+      Number.isInteger(requestedStep) &&
+      requestedStep >= 1 &&
+      requestedStep <= WORKFLOW_STEP_COUNT
+    ) {
+      setSelectedStep(requestedStep);
+    }
+  }, [requestedStep]);
 
   if (session === undefined) {
     return <Skeleton active paragraph={{ rows: 8 }} />;
@@ -201,19 +220,26 @@ export function SessionDetailPage() {
           </Space>
         }
         extra={
-          isActive ? (
-            <Button
-              danger
-              icon={<StopOutlined />}
-              disabled={!canCancel}
-              onClick={() => {
-                cancelForm.resetFields();
-                setCancelOpen(true);
-              }}
-            >
-              {t('sessions.detail.cancel')}
-            </Button>
-          ) : null
+          <Space wrap>
+            {session.status === 'CALCULATED' && hasPermission(actor, 'session:submit') ? (
+              <Button type="primary" icon={<SendOutlined />} onClick={() => setSelectedStep(9)}>
+                {t('sessions.detail.submit')}
+              </Button>
+            ) : null}
+            {isActive ? (
+              <Button
+                danger
+                icon={<StopOutlined />}
+                disabled={!canCancel}
+                onClick={() => {
+                  cancelForm.resetFields();
+                  setCancelOpen(true);
+                }}
+              >
+                {t('sessions.detail.cancel')}
+              </Button>
+            ) : null}
+          </Space>
         }
       />
 
@@ -273,7 +299,15 @@ export function SessionDetailPage() {
                 {activeStep === 1 ? <InstrumentVerificationPanel {...panelProps} /> : null}
                 {activeStep === 2 ? <EnvironmentPanel {...panelProps} /> : null}
                 {activeStep === 3 ? <TestSelectionPanel {...panelProps} /> : null}
-                {activeStep >= 9 ? <ScheduledStepPanel step={activeStep} /> : null}
+                {activeStep === 9 ? (
+                  <TechnicalReviewPanel
+                    session={session}
+                    tests={tests ?? []}
+                    onOpenWorkspace={() => setSelectedStep(4)}
+                  />
+                ) : null}
+                {activeStep === 10 ? <ManagerApprovalPanel session={session} /> : null}
+                {activeStep >= 11 ? <ScheduledStepPanel step={activeStep} /> : null}
               </Card>
             )}
 
@@ -305,6 +339,8 @@ export function SessionDetailPage() {
                 <Text type="secondary">{t('sessions.detail.summaryHidden')}</Text>
               )}
             </Card>
+
+            <ApprovalHistoryCard records={records} />
 
             <Card className={styles.card} size="small" title={t('sessions.detail.information')}>
               <Descriptions column={{ xs: 1, sm: 2 }} size="small" bordered>

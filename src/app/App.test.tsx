@@ -153,10 +153,25 @@ describe('application', () => {
       expect(screen.getAllByText(code).length).toBeGreaterThan(0);
     }
 
-    // Step 9 belongs to stage 4 and is shown as scheduled.
+    // Step 9 is the technical review: before the calculation it only explains what
+    // is missing, and the results dashboard lists the nine tests.
     await user.click(screen.getByText('9. Technical review'));
     await waitFor(() =>
-      expect(screen.getByText('This step is delivered in stage 4.')).toBeInTheDocument(),
+      expect(
+        screen.getByText('The calibration must be calculated before it can be submitted.'),
+      ).toBeInTheDocument(),
+    );
+    await waitFor(() =>
+      expect(screen.getByText('Calibration results dashboard')).toBeInTheDocument(),
+    );
+    await waitFor(() =>
+      expect(screen.getAllByText('This test has not been calculated.')).toHaveLength(9),
+    );
+
+    // Step 11 belongs to stage 5 and is shown as scheduled.
+    await user.click(screen.getByText('11. Certificate generation'));
+    await waitFor(() =>
+      expect(screen.getByText('This step is delivered in stage 5.')).toBeInTheDocument(),
     );
   }, 60_000);
 
@@ -210,9 +225,21 @@ describe('application', () => {
     expect(screen.getByText('Valid')).toBeInTheDocument();
   }, 60_000);
 
-  it('shows a planned-module screen for modules of later stages', async () => {
+  it('renders the approval center with its queues', async () => {
     await renderAt('#/approval-center');
     await expectPageTitle('Approval Center');
+
+    await waitFor(() => expect(screen.getByText('Awaiting review (0)')).toBeInTheDocument());
+    expect(screen.getByText('Under review (0)')).toBeInTheDocument();
+    expect(screen.getByText('Correction requested (0)')).toBeInTheDocument();
+    expect(screen.getByText('Decided (0)')).toBeInTheDocument();
+    // Only the active tab is mounted; its queue is empty.
+    expect(screen.getByText('No calibration in this state.')).toBeInTheDocument();
+  });
+
+  it('shows a planned-module screen for modules of later stages', async () => {
+    await renderAt('#/calibration-reports');
+    await expectPageTitle('Calibration Reports');
     expect(screen.getByText(/scheduled for a later delivery stage/)).toBeInTheDocument();
   });
 

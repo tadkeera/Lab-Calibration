@@ -13,6 +13,13 @@ export const MIGRATION_CATALOG: Record<number, { name: string; description: stri
       'roles, permissions, approvals, audit events, reference equipment, attachments, settings, ' +
       'migrations and backups.',
   },
+  2: {
+    name: 'Review and approval fields',
+    description:
+      'Adds the overall reasons, the raw-data archive location, the attachment references ' +
+      'and the reviewer of a session, and the decision reasons of a test. No index changed; ' +
+      'existing records received the defaults of the new fields.',
+  },
 };
 
 /**

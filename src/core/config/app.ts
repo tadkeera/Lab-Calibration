@@ -11,8 +11,13 @@ export const APP_VERSION: string = __APP_VERSION__;
 /** IndexedDB database name. */
 export const DB_NAME = 'SBDMA-LabCalibration';
 
-/** Current Dexie schema version. Increment together with a migration. */
-export const DB_SCHEMA_VERSION = 1;
+/**
+ * Current Dexie schema version. Increment together with a migration.
+ *
+ * - Version 2: review and approval fields on sessions and tests (stage 4). No index
+ *   was added; existing records receive the defaults of the new fields.
+ */
+export const DB_SCHEMA_VERSION = 2;
 
 /**
  * Version of the configuration seed (roles, reference documents, methods, criteria).

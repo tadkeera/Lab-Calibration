@@ -334,6 +334,7 @@ export const dataEntryService = {
           status: hasAnyData(data, module.input) ? 'IN_PROGRESS' : 'NOT_STARTED',
           outcome: 'NOT_EVALUATED',
           decision: 'NOT_EXECUTED',
+          reasons: [],
           inputs,
           remarks,
           executedAt: null,

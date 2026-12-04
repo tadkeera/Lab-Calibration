@@ -1,5 +1,6 @@
 import Dexie from 'dexie';
 import { DB_NAME } from '@/core/config/app';
+import type { CalibrationSession, CalibrationTestRecord } from '@/domain/calibration/types';
 import { SCHEMA_V1, type DatabaseTables } from './schema';
 
 /**
@@ -35,8 +36,30 @@ export class LabCalibrationDatabase extends Dexie implements DatabaseTables {
 
     this.version(1).stores(SCHEMA_V1);
 
-    // Future schema versions are added here, for example:
-    // this.version(2).stores({ ... }).upgrade(async (tx) => { ... });
+    // Version 2 — review and approval. No index changes: the new fields travel with
+    // the records. Sessions and tests created before this version receive the
+    // defaults of the new fields; no laboratory value is touched.
+    this.version(2)
+      .stores({})
+      .upgrade(async (tx) => {
+        await tx
+          .table<CalibrationSession, string>('calibration_sessions')
+          .toCollection()
+          .modify((session) => {
+            session.overallReasons ??= [];
+            session.rawDataArchiveLocation ??= '';
+            session.attachmentReferences ??= '';
+            session.reviewedAt ??= null;
+            session.reviewedBy ??= null;
+            session.reviewedByName ??= null;
+          });
+        await tx
+          .table<CalibrationTestRecord, string>('calibration_tests')
+          .toCollection()
+          .modify((test) => {
+            test.reasons ??= [];
+          });
+      });
   }
 }
 

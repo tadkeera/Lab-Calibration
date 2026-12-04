@@ -7,6 +7,60 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
+### Added
+
+- **Calibration results dashboard.** Overall status with its reasons and the official decision,
+  and nine test cards with the decision, the key calculated values with their acceptance
+  limits, a graph preview, the remarks and the complete calculation record of the test
+  (values, graphs, criteria, provenance).
+- **Submission.** The engineer submits a calculated calibration with technical remarks,
+  deviations, the raw-data archive location, the graph and chromatogram attachment references
+  and the confirmation that the calculations and graphs were reviewed. Requires
+  `session:submit`. An incomplete calibration cannot be submitted.
+- **Technical review (step 9).** The department manager confirms the raw data, the
+  calculations, the graphs, the acceptance criteria and the attachments, records a deviation or
+  reference for each test, the overall assessment and the open deviations, following the
+  consolidated review form of the reference (page 32). Requires `session:review`.
+- **Manager decision (step 10).** Approve, reject or request a correction. A rejection and a
+  correction request require a reason. An approval requires a completed technical review and an
+  overall result of PASS or FAIL: an overall PASS becomes an official PASS and an overall FAIL
+  an official FAIL. An overall PENDING_REVIEW can never become an official PASS.
+- **Corrections with traceable revisions.** A correction request reopens steps 9 and 10 and
+  returns the tests to their calculated state. The engineer corrects the raw data or runs the
+  calculation again and resubmits; the resubmission increments the session revision. The
+  approval history (`approval_records`) is append-only.
+- **Record locking and superseding.** An approved session is locked: it can no longer be
+  edited, recalculated or cancelled. Approving a new calibration of an instrument marks the
+  previous approved session as `SUPERSEDED` and keeps it.
+- **Approval Center.** Queues for awaiting review, under review, correction requested and
+  decided, with a preview of the results dashboard and direct access to the review or the
+  decision.
+- **Approval history.** Every session shows the chronological list of submissions, reviews and
+  decisions with the acting profile, role, revision, reason and recorded details.
+- **Quality.** 11 service tests and 3 interface tests of the workflow were added.
+
+### Changed
+
+- Workflow steps 9 and 10 are delivered; step 11 (certificate) is scheduled for stage 5.
+- The calibration status of the instrument follows the workflow: pending approval after a
+  submission, in progress during a correction, calibrated (pass or fail) after an approval and
+  not calibrated after a rejection.
+- The calculation stores the reasons of the overall status and of each test decision, so the
+  dashboard and the decision panel show the stored explanation instead of recomputing it.
+- Database schema version 2: review fields on sessions and tests (no new index). Existing
+  records receive the defaults of the new fields; no laboratory value is changed.
+- Navigation reports stage 4 as the delivered stage.
+- The ambiguity register records AMB-21: the reference defines no calibration interval, so an
+  approved calibration sets the calibration date and leaves the next due date empty.
+
+### Security
+
+- The approval dialog states before confirmation that an approval recorded with a local
+  profile is not a legally binding electronic signature and is not enforced by a server
+  (`docs/05-security-and-limitations.md`).
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

@@ -20,7 +20,7 @@ application never invents a limit or a reading.
 
 ## Open decisions
 
-19 of 20 entries are open. Each entry states the current
+20 of 21 entries are open. Each entry states the current
 behaviour of the application and the laboratory decision that is required. None of
 them may be closed by the software: a decision is closed only by an approved
 criterion revision created by the laboratory.
@@ -244,3 +244,14 @@ criterion revision created by the laboratory.
 - **السلوك الحالي:** يستخدم الحساب استجابة 0٪ و100٪ لكل حالة. تطلب الوثيقة تسجيل استجابات نقطتي النهاية لكل زوج مضخات، بينما يوفر نموذج الإدخال عموداً لنقطتي النهاية في كل صف نقطة ضبط.
 - **Decision required:** Define whether the endpoints are measured once per pump pair or for every setpoint row, and in which sequence.
 - **القرار المطلوب:** تحديد ما إذا كانت نقطتا النهاية تُقاس مرة واحدة لكل زوج مضخات أم لكل صف نقطة ضبط، وبأي تسلسل.
+
+### AMB-21 — Calibration interval and next due date
+
+**العنوان:** فاصل المعايرة وتاريخ الاستحقاق التالي
+
+- **Tests:**
+- **Status:** OPEN
+- **Current behaviour:** The reference does not define a calibration interval. An approved calibration records the calibration date on the instrument; the next due date stays empty until the laboratory defines the interval.
+- **السلوك الحالي:** لا تحدد الوثيقة فاصلاً للمعايرة. تسجّل المعايرة المعتمدة تاريخ المعايرة على الجهاز؛ ويبقى تاريخ الاستحقاق التالي فارغاً حتى يحدد المختبر الفاصل.
+- **Decision required:** Define the calibration interval in the approved SOP or the quality system, so that the next due date can be calculated.
+- **القرار المطلوب:** تحديد فاصل المعايرة في طريقة التشغيل المعتمدة أو نظام الجودة، حتى يمكن حساب تاريخ الاستحقاق التالي.

@@ -9,7 +9,7 @@ stored in the browser's IndexedDB and in localStorage (UI preferences only).
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Authentication       | **None.** Selecting a local profile identifies the operator for the audit trail; it is not a login and provides no access control against a person with access to the workstation. |
 | Authorisation        | Role-based permission checks inside domain services (`requirePermission`). They record which profile performed each action; they do not protect against a local attacker.          |
-| Electronic signature | Recording an approval in the browser is an attributed action, not a server-enforced electronic signature.                                                                          |
+| Electronic signature | Recording an approval in the browser is an attributed action, not a server-enforced electronic signature. The approval dialog states this before the decision is confirmed.        |
 | Transport            | No laboratory data is transmitted. When hosted, the static site should be served over HTTPS.                                                                                       |
 | File integrity       | Attached source documents are stored with a SHA-256 hash that is shown in the interface and written to the audit trail.                                                            |
 | Audit trail          | Append-only event log; the application exposes no update or delete path for audit events.                                                                                          |
@@ -39,6 +39,12 @@ The system is a laboratory tool that supports good documentation practice. It **
 compliance with 21 CFR Part 11, EU GMP Annex 11 or ISO/IEC 17025. Any regulatory use requires
 the laboratory's own validation and qualification.
 
+An approval, a rejection or a correction request is recorded with the active local profile,
+the role, the timestamp, the session revision and the reason. Because the profile is selected
+in the browser and is not authenticated, this record is an attributed entry in a local,
+append-only log: it is not a legally binding electronic signature, and anyone with access to
+the workstation or to the browser profile can alter the underlying storage.
+
 ## Scientific limitations
 
 - The authoritative reference (32-page PDF) was supplied on 2026-12-04 and every seeded
@@ -46,8 +52,11 @@ the laboratory's own validation and qualification.
   an approved SOP, so all criteria remain `PENDING_TECHNICAL_APPROVAL` until the laboratory
   approves them. The PDF is not distributed with the application; attach it to the document
   record so reviewers can open the cited pages.
-- Nineteen scientific decisions are open (see the ambiguity register). The software does not
-  resolve them; it records the current behaviour and the decision required.
+- Twenty of the twenty-one registered scientific decisions are open (see the ambiguity
+  register). The software does not resolve them; it records the current behaviour and the
+  decision required. AMB-21 records that the reference defines no calibration interval, so an
+  approved calibration sets the calibration date of the instrument and leaves the next due
+  date empty.
 - The calibration method is a draft and references a Shimadzu LC-2030 PLUS while the registered
   instrument is a PerkinElmer. Methods are not assumed to transfer between instruments.
 
@@ -55,12 +64,15 @@ the laboratory's own validation and qualification.
 
 - No laboratory data is seeded; the system starts empty.
 - Modules delivered in later stages show a planned-module screen.
-- Steps 9–11 of the calibration workflow (technical review, manager approval, certificate) are
-  shown as scheduled until their stage is delivered. A calculated session stays provisional: it
-  cannot be approved or certified in this release.
+- Step 11 of the calibration workflow (certificate generation) is shown as scheduled until
+  stage 5 is delivered. A session can be reviewed, approved, rejected or returned for a
+  correction, but no certificate can be issued in this release.
 - A calculated session reports PASS only as an overall status of the calculation, and only when
   every mandatory criterion is approved and the instrument compatibility is verified. With the
-  seeded criteria (all pending technical approval) the overall status is PENDING REVIEW.
+  seeded criteria (all pending technical approval) the overall status is PENDING REVIEW and the
+  approval is blocked: the calibration can only be rejected or returned for a correction.
+- An approved session is locked. A correction of an approved calibration requires a new
+  calibration session; the approved record is superseded and kept.
 - `npm audit` reports five advisories in existing dependencies: `vitest` / `@vitest/mocker` /
   `tinypool` (test tooling only), `i18next` (deep merge of translation resources) and `zod`
   (memory exhaustion on oversized constrained collections). The fixes require major upgrades

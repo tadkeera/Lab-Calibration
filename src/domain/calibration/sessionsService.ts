@@ -107,10 +107,11 @@ function isStepComplete(session: CalibrationSession, step: number): boolean {
  * Calibration sessions.
  *
  * A session is created for one instrument and always contains the nine HPLC tests.
- * This stage implements the session shell: creation, instrument verification,
+ * This service implements the session shell: creation, instrument verification,
  * environmental verification, test selection with frozen acceptance criteria, and
- * cancellation. Data entry, calculation, review, approval and the certificate follow
- * in later stages.
+ * cancellation. Data entry and calculation are implemented in `dataEntryService` and
+ * `calibrationEngine`; review and approval in `approvalService`; the certificate
+ * follows in a later stage.
  */
 export const sessionsService = {
   /** Starts a calibration session for an instrument. Requires `session:create`. */
@@ -176,15 +177,21 @@ export const sessionsService = {
           status: 'DRAFT',
           approvalStatus: 'NOT_SUBMITTED',
           overallStatus: 'NOT_EVALUATED',
+          overallReasons: [],
           officialDecision: 'NONE',
           technicalRemarks: '',
           deviations: '',
+          rawDataArchiveLocation: '',
+          attachmentReferences: '',
           revision: 1,
           supersedesId: null,
           lockedAt: null,
           lockedBy: null,
           submittedAt: null,
           submittedBy: null,
+          reviewedAt: null,
+          reviewedBy: null,
+          reviewedByName: null,
           approvedAt: null,
           approvedBy: null,
           approvedByName: null,
@@ -205,6 +212,7 @@ export const sessionsService = {
           status: 'NOT_STARTED',
           outcome: 'NOT_EVALUATED',
           decision: 'NOT_EXECUTED',
+          reasons: [],
           inputSchemaVersion: INPUT_SCHEMA_VERSION,
           inputs: {},
           criteriaIds: [],

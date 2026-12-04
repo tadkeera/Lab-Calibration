@@ -101,6 +101,7 @@ async function blockTest(
     status: hasAnyData(data, module.input) ? 'IN_PROGRESS' : 'NOT_STARTED',
     outcome: 'NOT_EVALUATED',
     decision: 'NOT_EXECUTED',
+    reasons: [],
     executedAt: null,
     executedBy: null,
     executedByName: null,
@@ -262,6 +263,7 @@ async function runTest(
     status: 'CALCULATED',
     outcome: decision.outcome,
     decision: decision.decision,
+    reasons: decision.reasons,
     executedAt: now,
     executedBy: actor.userId,
     executedByName: actor.userName,
@@ -379,7 +381,8 @@ export const calibrationEngine = {
           workflow,
           status: allCalculated ? 'CALCULATED' : 'IN_PROGRESS',
           overallStatus: overall.overallStatus,
-          // Results are provisional until the approval workflow of a later stage.
+          overallReasons: overall.reasons,
+          // Results are provisional until the approval workflow records a decision.
           officialDecision: allCalculated ? 'PROVISIONAL' : 'NONE',
           updatedAt: now,
           updatedBy: actor.userId,

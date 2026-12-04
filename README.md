@@ -7,9 +7,9 @@ The system manages HPLC calibration sessions, keeps every acceptance limit trace
 source document, page, method revision and approval status, and produces calibration reports
 and certificates with the official laboratory letterhead.
 
-> **Release status: 0.3.0 — Stage 3 of 6 (data entry, calculation engine, statistics and
-> graphs for the nine HPLC tests).** Approvals, reports, certificates and backup are delivered
-> in the following stages. See
+> **Release status: 0.4.0 — Stage 4 of 6 (results dashboard, technical review and manager
+> approval).** Reports, certificates, backup and offline install are delivered in the following
+> stages. See
 > [docs/00-implementation-plan.md](docs/00-implementation-plan.md).
 
 ## What is delivered in this release
@@ -24,9 +24,9 @@ and certificates with the official laboratory letterhead.
 | Settings: organization, local profiles, roles and permissions, storage, about                                    | Delivered |
 | LAB DEVICE registry: instrument cards (View, Edit, History, Start Calibration, Archive), compatibility review    | Delivered |
 | Reference equipment registry with certificates, validity and out-of-service state                                | Delivered |
-| Calibration sessions: unique ID, 11-step workflow (steps 1–8 active), nine test records, cancellation            | Delivered |
+| Calibration sessions: unique ID, 11-step workflow (steps 1–10 active), nine test records, cancellation           | Delivered |
 | Raw data entry for the nine HPLC tests, calculation and statistics engine, graphs                                | Delivered |
-| Approval workflow                                                                                                | Stage 4   |
+| Calibration results dashboard, technical review, approve / reject / request correction, Approval Center          | Delivered |
 | Reports, PDF certificates, backup and restore, PWA offline install                                               | Stage 5   |
 | End-to-end tests, final delivery report                                                                          | Stage 6   |
 
@@ -67,7 +67,8 @@ src/
   core/           configuration, database schema and seed, services, hooks, i18n, utilities
   domain/         business rules: criteria, audit, identity, documents, methods, attachments…
   features/       pages: dashboard, lab device, reference equipment, calibration records,
-                  calibration data entry and results, acceptance criteria, audit history, settings
+                  calibration data entry and results, approval center, acceptance criteria,
+                  audit history, settings
   locales/        English and Arabic dictionaries
   styles/ theme/  design tokens and global styles
   test/           test environment

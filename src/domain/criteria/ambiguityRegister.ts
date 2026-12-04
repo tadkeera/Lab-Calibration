@@ -342,6 +342,23 @@ export const AMBIGUITY_REGISTER: readonly AmbiguityEntry[] = [
     tests: ['HPLC-09'],
     status: 'OPEN',
   },
+  {
+    id: 'AMB-21',
+    title: localized(
+      'Calibration interval and next due date',
+      'فاصل المعايرة وتاريخ الاستحقاق التالي',
+    ),
+    summary: localized(
+      'The reference does not define a calibration interval. An approved calibration records the calibration date on the instrument; the next due date stays empty until the laboratory defines the interval.',
+      'لا تحدد الوثيقة فاصلاً للمعايرة. تسجّل المعايرة المعتمدة تاريخ المعايرة على الجهاز؛ ويبقى تاريخ الاستحقاق التالي فارغاً حتى يحدد المختبر الفاصل.',
+    ),
+    decisionRequired: localized(
+      'Define the calibration interval in the approved SOP or the quality system, so that the next due date can be calculated.',
+      'تحديد فاصل المعايرة في طريقة التشغيل المعتمدة أو نظام الجودة، حتى يمكن حساب تاريخ الاستحقاق التالي.',
+    ),
+    tests: [],
+    status: 'OPEN',
+  },
 ] as const;
 
 const BY_ID = new Map(AMBIGUITY_REGISTER.map((entry) => [entry.id, entry]));
