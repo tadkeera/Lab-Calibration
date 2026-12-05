@@ -78,9 +78,24 @@ describe('paginate', () => {
 
     // Four rows fit on the first page (60 + 4 × 200 = 860); the same on the second.
     expect(pages).toHaveLength(3);
-    expect(pages[0]?.blocks[0]).toMatchObject({ rowFrom: 0, rowTo: 4, continued: false, continues: true });
-    expect(pages[1]?.blocks[0]).toMatchObject({ rowFrom: 4, rowTo: 8, continued: true, continues: true });
-    expect(pages[2]?.blocks[0]).toMatchObject({ rowFrom: 8, rowTo: 10, continued: true, continues: false });
+    expect(pages[0]?.blocks[0]).toMatchObject({
+      rowFrom: 0,
+      rowTo: 4,
+      continued: false,
+      continues: true,
+    });
+    expect(pages[1]?.blocks[0]).toMatchObject({
+      rowFrom: 4,
+      rowTo: 8,
+      continued: true,
+      continues: true,
+    });
+    expect(pages[2]?.blocks[0]).toMatchObject({
+      rowFrom: 8,
+      rowTo: 10,
+      continued: true,
+      continues: false,
+    });
   });
 
   it('continues a table on the page where the previous block ended', () => {

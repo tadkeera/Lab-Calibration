@@ -370,7 +370,12 @@ function ReportWorkspace({ sessionId, kind, onBack }: WorkspaceProps) {
       />
 
       {!allowed ? (
-        <Alert type="warning" showIcon message={t('reports.permission')} style={{ marginBottom: 16 }} />
+        <Alert
+          type="warning"
+          showIcon
+          message={t('reports.permission')}
+          style={{ marginBottom: 16 }}
+        />
       ) : null}
 
       {loading ? (
@@ -439,7 +444,9 @@ function ReportWorkspace({ sessionId, kind, onBack }: WorkspaceProps) {
 
               {progress ? (
                 <Progress
-                  percent={progress.total > 0 ? Math.round((progress.page / progress.total) * 100) : 0}
+                  percent={
+                    progress.total > 0 ? Math.round((progress.page / progress.total) * 100) : 0
+                  }
                   format={() =>
                     t('reports.workspace.progress', { page: progress.page, total: progress.total })
                   }

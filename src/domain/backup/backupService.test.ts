@@ -61,9 +61,9 @@ describe('backupService', () => {
     await expect(backupService.inspect(json, engineer)).rejects.toBeInstanceOf(
       PermissionDeniedError,
     );
-    await expect(
-      backupService.restore(json, { mode: 'MERGE' }, manager),
-    ).rejects.toBeInstanceOf(PermissionDeniedError);
+    await expect(backupService.restore(json, { mode: 'MERGE' }, manager)).rejects.toBeInstanceOf(
+      PermissionDeniedError,
+    );
   });
 
   it('exports every store with an integrity hash and records the backup', async () => {
@@ -178,7 +178,9 @@ describe('backupService', () => {
     const parsed = JSON.parse(json) as Record<string, unknown>;
     const tables = parsed.tables as { attachments: { dataBase64: string; sizeBytes: number }[] };
     expect(tables.attachments).toHaveLength(1);
-    expect(base64ToBytes(tables.attachments[0]?.dataBase64 ?? '').byteLength).toBe(content.byteLength);
+    expect(base64ToBytes(tables.attachments[0]?.dataBase64 ?? '').byteLength).toBe(
+      content.byteLength,
+    );
 
     // Change the content but keep the stored hash and the payload hash.
     tables.attachments[0]!.dataBase64 = bytesToBase64(new TextEncoder().encode('%PDF-1.7 other'));
@@ -321,9 +323,9 @@ describe('backupService', () => {
     // The inspection announces the session that cannot be added and its records.
     const inspection = await backupService.inspect(json, admin);
     expect(inspection.restorable).toBe(true);
-    expect(
-      inspection.warnings.some((warning) => warning.startsWith('calibration_sessions:')),
-    ).toBe(true);
+    expect(inspection.warnings.some((warning) => warning.startsWith('calibration_sessions:'))).toBe(
+      true,
+    );
     const comparison = (name: string) =>
       inspection.comparisons.find((entry) => entry.table === name);
     expect(comparison('calibration_sessions')).toMatchObject({
@@ -420,7 +422,10 @@ describe('backupService', () => {
     // Older schema: the fields added since are missing from the records.
     const older = structuredClone(parsed) as {
       schemaVersion: number;
-      tables: { calibration_sessions: Record<string, unknown>[]; calibration_tests: Record<string, unknown>[] };
+      tables: {
+        calibration_sessions: Record<string, unknown>[];
+        calibration_tests: Record<string, unknown>[];
+      };
     };
     older.schemaVersion = DB_SCHEMA_VERSION - 1;
     for (const session of older.tables.calibration_sessions) {

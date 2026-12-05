@@ -26,6 +26,7 @@ import { useAppPreferences } from '@/app/providers/AppPreferencesProvider';
 import { useLocalUser } from '@/app/providers/LocalUserProvider';
 import { OfficialHeader } from '@/components/branding/OfficialHeader';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { StatusTag } from '@/components/status/StatusTag';
 import {
   APP_VERSION,
   DB_NAME,
@@ -200,7 +201,11 @@ function UsersTab() {
       key: 'active',
       width: 120,
       render: (active: boolean) =>
-        active ? <Tag color="green">{t('common.active')}</Tag> : <Tag>{t('common.inactive')}</Tag>,
+        active ? (
+          <StatusTag tone="success" label={t('common.active')} />
+        ) : (
+          <StatusTag tone="neutral" label={t('common.inactive')} />
+        ),
     },
     {
       title: t('common.actions'),
@@ -269,12 +274,11 @@ function UsersTab() {
             </Paragraph>
             <Space size={[6, 6]} wrap>
               {role.permissions.map((permission) => (
-                <Tag
+                <StatusTag
                   key={permission}
-                  color={APPROVAL_PERMISSIONS.includes(permission) ? 'gold' : undefined}
-                >
-                  {t(permissionLabelKey(permission))}
-                </Tag>
+                  tone={APPROVAL_PERMISSIONS.includes(permission) ? 'warning' : 'neutral'}
+                  label={t(permissionLabelKey(permission))}
+                />
               ))}
             </Space>
           </Card>

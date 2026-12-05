@@ -58,7 +58,10 @@ async function selectBackupFile(): Promise<void> {
   const input = document.querySelector<HTMLInputElement>('input[type="file"]');
   if (!input) throw new Error('No file input');
   mocks.readFileText.mockResolvedValue(backupJson);
-  await userEvent.upload(input, new File([backupJson], 'backup.json', { type: 'application/json' }));
+  await userEvent.upload(
+    input,
+    new File([backupJson], 'backup.json', { type: 'application/json' }),
+  );
 }
 
 describe('backup and restore page', () => {

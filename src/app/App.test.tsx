@@ -272,7 +272,9 @@ describe('application', () => {
       ).toBeInTheDocument(),
     );
     await waitFor(() => expect(buttonByText('Export backup')).toBeEnabled());
-    expect(screen.getByText('No backup has been exported from this workstation yet.')).toBeInTheDocument();
+    expect(
+      screen.getByText('No backup has been exported from this workstation yet.'),
+    ).toBeInTheDocument();
   }, 30_000);
 
   it('shows the not-found screen for an unknown route', async () => {

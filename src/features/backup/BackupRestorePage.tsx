@@ -9,7 +9,6 @@ import {
   Radio,
   Space,
   Table,
-  Tag,
   Typography,
   Upload,
 } from 'antd';
@@ -24,6 +23,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useLocalUser } from '@/app/providers/LocalUserProvider';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { StatusTag } from '@/components/status/StatusTag';
 import { downloadBlob, downloadText, readFileText } from '@/core/utils/download';
 import { formatBytes, formatDateTime } from '@/core/utils/format';
 import { useLanguage } from '@/core/i18n/useLanguage';
@@ -38,20 +38,21 @@ import {
   type RestoreSummary,
 } from '@/domain/backup/types';
 import { toErrorMessage } from '@/domain/shared/errors';
+import type { Tone } from '@/theme/tokens';
 import { hasPermission } from '@/domain/shared/requirePermission';
 import { useAttachmentList, useBackupRecords } from './useBackupData';
 
 const { Text, Paragraph } = Typography;
 
-function integrityTone(integrity: BackupInspection['integrity']): string {
+function integrityTone(integrity: BackupInspection['integrity']): Tone {
   if (integrity === 'VERIFIED') return 'success';
-  if (integrity === 'MISMATCH') return 'error';
+  if (integrity === 'MISMATCH') return 'danger';
   return 'warning';
 }
 
-function schemaTone(compatibility: BackupInspection['schemaCompatibility']): string {
+function schemaTone(compatibility: BackupInspection['schemaCompatibility']): Tone {
   if (compatibility === 'CURRENT') return 'success';
-  return compatibility === 'OLDER' ? 'warning' : 'error';
+  return compatibility === 'OLDER' ? 'warning' : 'danger';
 }
 
 /**
@@ -250,14 +251,34 @@ export function BackupRestorePage() {
 
   const resultColumns: ColumnsType<RestoreSummary['tables'][number]> = [
     { title: t('backup.restore.columns.table'), dataIndex: 'table', key: 'table' },
-    { title: t('backup.restore.columns.inBackup'), dataIndex: 'inBackup', key: 'inBackup', align: 'end' },
-    { title: t('backup.restore.columns.written'), dataIndex: 'written', key: 'written', align: 'end' },
-    { title: t('backup.restore.columns.skipped'), dataIndex: 'skipped', key: 'skipped', align: 'end' },
+    {
+      title: t('backup.restore.columns.inBackup'),
+      dataIndex: 'inBackup',
+      key: 'inBackup',
+      align: 'end',
+    },
+    {
+      title: t('backup.restore.columns.written'),
+      dataIndex: 'written',
+      key: 'written',
+      align: 'end',
+    },
+    {
+      title: t('backup.restore.columns.skipped'),
+      dataIndex: 'skipped',
+      key: 'skipped',
+      align: 'end',
+    },
   ];
 
   const attachmentColumns: ColumnsType<AttachmentMetadata> = [
     { title: t('common.file'), dataIndex: 'fileName', key: 'fileName' },
-    { title: t('common.createdAt'), dataIndex: 'createdAt', key: 'createdAt', render: (value: string) => formatDateTime(value) },
+    {
+      title: t('common.createdAt'),
+      dataIndex: 'createdAt',
+      key: 'createdAt',
+      render: (value: string) => formatDateTime(value),
+    },
     {
       title: t('backup.export.columns.size'),
       dataIndex: 'sizeBytes',
@@ -372,14 +393,16 @@ export function BackupRestorePage() {
             <Space direction="vertical" size={16} style={{ width: '100%', marginTop: 16 }}>
               <Descriptions size="small" bordered column={{ xs: 1, md: 2 }}>
                 <Descriptions.Item label={t('backup.restore.integrityLabel')}>
-                  <Tag color={integrityTone(inspection.integrity)}>
-                    {t(`backup.restore.integrity.${inspection.integrity}`)}
-                  </Tag>
+                  <StatusTag
+                    tone={integrityTone(inspection.integrity)}
+                    label={t(`backup.restore.integrity.${inspection.integrity}`)}
+                  />
                 </Descriptions.Item>
                 <Descriptions.Item label={t('backup.restore.schemaLabel')}>
-                  <Tag color={schemaTone(inspection.schemaCompatibility)}>
-                    {t(`backup.restore.schema.${inspection.schemaCompatibility}`)}
-                  </Tag>
+                  <StatusTag
+                    tone={schemaTone(inspection.schemaCompatibility)}
+                    label={t(`backup.restore.schema.${inspection.schemaCompatibility}`)}
+                  />
                 </Descriptions.Item>
                 <Descriptions.Item label={t('backup.restore.exportedAt')}>
                   {formatDateTime(inspection.file.exportedAt)}

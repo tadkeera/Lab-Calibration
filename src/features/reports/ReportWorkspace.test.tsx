@@ -77,7 +77,8 @@ describe('calibration reports workspace', () => {
     approvedCalibrationId = (await db.calibration_sessions.get(approvedId))?.calibrationId ?? '';
     const calculated = await createCalculatedSession();
     calculatedId = calculated.sessionId;
-    calculatedCalibrationId = (await db.calibration_sessions.get(calculatedId))?.calibrationId ?? '';
+    calculatedCalibrationId =
+      (await db.calibration_sessions.get(calculatedId))?.calibrationId ?? '';
   });
 
   afterAll(() => {
@@ -90,9 +91,7 @@ describe('calibration reports workspace', () => {
     mocks.downloadBlob.mockClear();
     mocks.downloadText.mockClear();
     mocks.renderSheetsToPdf.mockReset();
-    mocks.renderSheetsToPdf.mockResolvedValue(
-      new Blob(['%PDF-1.4'], { type: 'application/pdf' }),
-    );
+    mocks.renderSheetsToPdf.mockResolvedValue(new Blob(['%PDF-1.4'], { type: 'application/pdf' }));
   });
 
   it('renders the certificate of the approved calibration with the three actions', async () => {

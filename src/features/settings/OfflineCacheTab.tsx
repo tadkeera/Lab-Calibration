@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, App, Button, Card, Descriptions, Modal, Space, Table, Tag, Typography } from 'antd';
+import { Alert, App, Button, Card, Descriptions, Modal, Space, Table, Typography } from 'antd';
 import { ClearOutlined, ReloadOutlined, SyncOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { formatBytes } from '@/core/utils/format';
+import { StatusTag } from '@/components/status/StatusTag';
 import { useLanguage } from '@/core/i18n/useLanguage';
 import { usePwa } from '@/pwa/pwaContext';
 import { serviceWorker, type CacheSummary } from '@/pwa/serviceWorker';
@@ -101,18 +102,23 @@ export function OfflineCacheTab() {
 
       <Descriptions column={1} bordered size="small">
         <Descriptions.Item label={t('settings.offline.worker.label')}>
-          <Tag color={sw.registered ? 'green' : 'default'}>{workerLabel}</Tag>
+          <StatusTag tone={sw.registered ? 'success' : 'neutral'} label={workerLabel} />
         </Descriptions.Item>
         <Descriptions.Item label={t('settings.offline.copy.label')}>
-          <Tag color={sw.offlineReady ? 'green' : 'default'}>
-            {sw.offlineReady ? t('settings.offline.copy.ready') : t('settings.offline.copy.notReady')}
-          </Tag>
+          <StatusTag
+            tone={sw.offlineReady ? 'success' : 'neutral'}
+            label={
+              sw.offlineReady
+                ? t('settings.offline.copy.ready')
+                : t('settings.offline.copy.notReady')
+            }
+          />
         </Descriptions.Item>
         <Descriptions.Item label={t('settings.offline.update.label')}>
           {sw.needRefresh ? (
-            <Tag color="blue">{t('settings.offline.update.waiting')}</Tag>
+            <StatusTag tone="info" label={t('settings.offline.update.waiting')} />
           ) : (
-            <Tag>{t('settings.offline.update.none')}</Tag>
+            <StatusTag tone="neutral" label={t('settings.offline.update.none')} />
           )}
         </Descriptions.Item>
         <Descriptions.Item label={t('settings.storage.quota')}>
@@ -128,11 +134,7 @@ export function OfflineCacheTab() {
         >
           {t('settings.offline.actions.check')}
         </Button>
-        <Button
-          icon={<ReloadOutlined />}
-          disabled={!sw.supported}
-          onClick={handleRebuild}
-        >
+        <Button icon={<ReloadOutlined />} disabled={!sw.supported} onClick={handleRebuild}>
           {t('settings.offline.actions.rebuild')}
         </Button>
         <Button

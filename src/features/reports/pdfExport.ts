@@ -34,7 +34,10 @@ export async function renderSheetsToPdf(
 
   // The PDF library and the rasterizer are loaded on demand: they are only needed
   // when a document is exported, and they are large.
-  const [{ jsPDF }, { domToPng }] = await Promise.all([import('jspdf'), import('modern-screenshot')]);
+  const [{ jsPDF }, { domToPng }] = await Promise.all([
+    import('jspdf'),
+    import('modern-screenshot'),
+  ]);
 
   const scale = options.scale ?? 2;
   const width = PAGE_GEOMETRY.widthMm * MM_TO_PX;

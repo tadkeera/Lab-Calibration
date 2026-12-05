@@ -175,12 +175,17 @@ export function AuditHistoryPage() {
               <Input.Search
                 allowClear
                 placeholder={t('audit.filters.searchPlaceholder')}
+                aria-label={t('audit.filters.searchPlaceholder')}
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
             </Col>
             <Col xs={12} md={5}>
+              <label className="visually-hidden" htmlFor="audit-filter-entity">
+                {t('audit.columns.entity')}
+              </label>
               <Select
+                id="audit-filter-entity"
                 allowClear
                 style={{ width: '100%' }}
                 placeholder={t('audit.columns.entity')}
@@ -193,7 +198,11 @@ export function AuditHistoryPage() {
               />
             </Col>
             <Col xs={12} md={5}>
+              <label className="visually-hidden" htmlFor="audit-filter-action">
+                {t('audit.columns.action')}
+              </label>
               <Select
+                id="audit-filter-action"
                 allowClear
                 style={{ width: '100%' }}
                 placeholder={t('audit.columns.action')}

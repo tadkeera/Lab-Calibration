@@ -1,8 +1,9 @@
-import { Card, Descriptions, Space, Table, Tag, Typography } from 'antd';
+import { Card, Descriptions, Space, Table, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/core/i18n/useLanguage';
 import { formatDateTime } from '@/core/utils/format';
+import { StatusTag } from '@/components/status/StatusTag';
 import { getTestDefinition } from '@/domain/calibration/testDefinitions';
 import {
   REVIEW_CHECKLIST_ITEMS,
@@ -56,9 +57,11 @@ export function ReviewSummary({ record, tests }: ReviewSummaryProps) {
           <Descriptions.Item label={t('approval.review.checklist.title')} span={2}>
             <Space wrap>
               {REVIEW_CHECKLIST_ITEMS.map((item) => (
-                <Tag key={item} color={review?.checklist[item] ? 'green' : 'default'}>
-                  {t(`approval.review.checklist.${item}`)}
-                </Tag>
+                <StatusTag
+                  key={item}
+                  tone={review?.checklist[item] ? 'success' : 'neutral'}
+                  label={t(`approval.review.checklist.${item}`)}
+                />
               ))}
             </Space>
           </Descriptions.Item>

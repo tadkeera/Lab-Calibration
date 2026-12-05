@@ -54,7 +54,12 @@ function Block({ block, rowFrom = 0, rowTo, continued = false, continuedLabel }:
       return <h2 className={`rpt-heading rpt-heading-${block.level}`}>{block.text}</h2>;
     case 'paragraph':
       return (
-        <p className={cx('rpt-paragraph', block.tone && block.tone !== 'normal' && `is-${block.tone}`)}>
+        <p
+          className={cx(
+            'rpt-paragraph',
+            block.tone && block.tone !== 'normal' && `is-${block.tone}`,
+          )}
+        >
           {block.text}
         </p>
       );
@@ -157,7 +162,12 @@ function Block({ block, rowFrom = 0, rowTo, continued = false, continuedLabel }:
   }
 }
 
-export function ReportPageView({ blocks, meta, onPagesChange, onSheetsReady }: ReportPageViewProps) {
+export function ReportPageView({
+  blocks,
+  meta,
+  onPagesChange,
+  onSheetsReady,
+}: ReportPageViewProps) {
   const { t } = useTranslation();
   const lang = useLanguage();
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -255,8 +265,7 @@ export function ReportPageView({ blocks, meta, onPagesChange, onSheetsReady }: R
                 (page.index === 0
                   ? PAGE_GEOMETRY.marginTopMm
                   : PAGE_GEOMETRY.marginTopMm + PAGE_GEOMETRY.runningHeaderMm) * MM_TO_PX,
-              paddingBottom:
-                (PAGE_GEOMETRY.marginBottomMm + PAGE_GEOMETRY.footerMm) * MM_TO_PX,
+              paddingBottom: (PAGE_GEOMETRY.marginBottomMm + PAGE_GEOMETRY.footerMm) * MM_TO_PX,
               paddingInline: PAGE_GEOMETRY.marginInlineMm * MM_TO_PX,
             }}
           >
@@ -285,9 +294,7 @@ export function ReportPageView({ blocks, meta, onPagesChange, onSheetsReady }: R
               <span>
                 {t('reports.document.page', { page: page.index + 1, total: pages.length })}
               </span>
-              <span dir="ltr">
-                {t('reports.document.revision', { revision: meta.revision })}
-              </span>
+              <span dir="ltr">{t('reports.document.revision', { revision: meta.revision })}</span>
             </footer>
           </section>
         ))}
@@ -308,7 +315,12 @@ export function ReportPageView({ blocks, meta, onPagesChange, onSheetsReady }: R
           {sheets}
         </div>
         {/* Hidden layer used to measure every block at the exact content width. */}
-        <div className="rpt-measure" ref={measureRef} aria-hidden style={{ width: CONTENT_WIDTH_PX }}>
+        <div
+          className="rpt-measure"
+          ref={measureRef}
+          aria-hidden
+          style={{ width: CONTENT_WIDTH_PX }}
+        >
           {blocks.map((block) => (
             <div className="rpt-block" key={block.id} data-block-id={block.id}>
               <Block block={block} />

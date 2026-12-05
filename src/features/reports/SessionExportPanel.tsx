@@ -5,10 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalUser } from '@/app/providers/LocalUserProvider';
 import { downloadText } from '@/core/utils/download';
 import type { ActorContext } from '@/domain/identity/types';
-import {
-  sessionExportService,
-  type SessionExport,
-} from '@/domain/reports/sessionExportService';
+import { sessionExportService, type SessionExport } from '@/domain/reports/sessionExportService';
 import { toErrorMessage } from '@/domain/shared/errors';
 import { hasPermission } from '@/domain/shared/requirePermission';
 
@@ -38,7 +35,10 @@ export function SessionExportPanel({ sessionId }: SessionExportPanelProps) {
   const [busy, setBusy] = useState<string | null>(null);
   const allowed = hasPermission(actor, 'report:generate');
 
-  const run = async (key: string, action: (id: string, actor: ActorContext) => Promise<SessionExport>) => {
+  const run = async (
+    key: string,
+    action: (id: string, actor: ActorContext) => Promise<SessionExport>,
+  ) => {
     if (!actor) return;
     setBusy(key);
     try {

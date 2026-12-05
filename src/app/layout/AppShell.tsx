@@ -51,7 +51,12 @@ export function AppShell() {
     <Layout className={styles.root}>
       <OfficialHeader
         variant="compact"
-        toolbar={<AppToolbar onToggleNavigation={toggleNavigation} />}
+        toolbar={
+          <AppToolbar
+            onToggleNavigation={toggleNavigation}
+            navigationExpanded={isDesktop ? !collapsed : drawerOpen}
+          />
+        }
       />
 
       <Layout className={styles.main}>

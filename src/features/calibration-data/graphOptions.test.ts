@@ -52,11 +52,7 @@ describe('toEChartsOption', () => {
   });
 
   it('keeps a range around a constant value that is not zero', () => {
-    const option = toEChartsOption(
-      { ...residualSpec([5, 5, 5]), referenceLines: [] },
-      'en',
-      false,
-    );
+    const option = toEChartsOption({ ...residualSpec([5, 5, 5]), referenceLines: [] }, 'en', false);
     expect(axisRange(option, 'yAxis')).toEqual({ min: 4, max: 6 });
   });
 

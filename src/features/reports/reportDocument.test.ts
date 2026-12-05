@@ -182,13 +182,18 @@ describe('calibration document', () => {
         criteriaTables.every((table) => table.type === 'table' && table.rows.length > 0),
       '20 statistical analysis':
         statistics.length > 0 &&
-        statistics.some((result) => certificateValues.includes(valueLabel(result.value, result.unit, 'en'))),
-      '21 calibration graphs': images.filter((image) => image.type === 'image' && image.heightMm > 40).length === data.graphs.length,
+        statistics.some((result) =>
+          certificateValues.includes(valueLabel(result.value, result.unit, 'en')),
+        ),
+      '21 calibration graphs':
+        images.filter((image) => image.type === 'image' && image.heightMm > 40).length ===
+        data.graphs.length,
       '22 individual decisions': TEST_CODES.every((code) => has(code)),
       '23 overall decision': has('Official PASS'),
       '24 technical remarks': has(TEST_SUBMISSION.technicalRemarks),
       '25 deviations': all.includes('Deviations'),
-      '26 reviewer information': has(data.session.reviewedByName) && has(TEST_REVIEW.overallAssessment),
+      '26 reviewer information':
+        has(data.session.reviewedByName) && has(TEST_REVIEW.overallAssessment),
       '27 manager approval': has(data.session.approvedByName) && has(t('common.approvalDate')),
       '28 document revision': has('Rev. 1'),
       '29 QR code': has('QR code: document number'),
@@ -201,7 +206,11 @@ describe('calibration document', () => {
         signatures.fields[2]?.name === data.session.approvedByName,
     };
 
-    expect(Object.entries(checks).filter(([, ok]) => !ok).map(([name]) => name)).toEqual([]);
+    expect(
+      Object.entries(checks)
+        .filter(([, ok]) => !ok)
+        .map(([name]) => name),
+    ).toEqual([]);
   });
 
   it('copies identification values from the record and never fills a missing one', () => {

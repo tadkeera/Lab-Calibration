@@ -1,4 +1,14 @@
-import { Avatar, Button, Dropdown, Popover, Segmented, Space, Tag, Typography, type MenuProps } from 'antd';
+import {
+  Avatar,
+  Button,
+  Dropdown,
+  Popover,
+  Segmented,
+  Space,
+  Tag,
+  Typography,
+  type MenuProps,
+} from 'antd';
 import {
   CheckOutlined,
   DesktopOutlined,
@@ -13,6 +23,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAppPreferences } from '@/app/providers/AppPreferencesProvider';
 import { useLocalUser } from '@/app/providers/LocalUserProvider';
 import type { Language, ThemeMode } from '@/core/config/app';
+import { StatusTag } from '@/components/status/StatusTag';
 import { ORGANIZATION } from '@/core/config/organization';
 import { useOnlineStatus } from '@/core/hooks/useOnlineStatus';
 import { useLanguage } from '@/core/i18n/useLanguage';
@@ -71,7 +82,9 @@ function ProfileMenu() {
 
   return (
     <Dropdown menu={{ items, onClick: handleClick }} trigger={['click']} placement="bottomRight">
-      <button type="button" className={styles.profileButton} aria-label={t('app.activeProfile')}>
+      {/* The name comes from the content so that it always contains the visible text. */}
+      <button type="button" className={styles.profileButton}>
+        <span className="visually-hidden">{t('app.activeProfile')}</span>
         <Avatar size={30} className={styles.avatar}>
           {initialsOf(activeUser)}
         </Avatar>
@@ -101,7 +114,10 @@ function StatusDetails() {
     <Space direction="vertical" size={6} style={{ maxWidth: 340 }}>
       <div>
         <Text type="secondary">{t('status.connection')}: </Text>
-        <Tag color={online ? 'green' : 'orange'}>{online ? t('status.online') : t('status.offline')}</Tag>
+        <StatusTag
+          tone={online ? 'success' : 'warning'}
+          label={online ? t('status.online') : t('status.offline')}
+        />
       </div>
       <div>
         <Text type="secondary">{t('status.storage')}: </Text>
@@ -118,10 +134,12 @@ function StatusDetails() {
 
 export interface AppToolbarProps {
   onToggleNavigation: () => void;
+  /** Whether the primary navigation is currently shown. */
+  navigationExpanded: boolean;
 }
 
 /** Application controls rendered inside the navy band of the official header. */
-export function AppToolbar({ onToggleNavigation }: AppToolbarProps) {
+export function AppToolbar({ onToggleNavigation, navigationExpanded }: AppToolbarProps) {
   const { t } = useTranslation();
   const { language, setLanguage, themeMode, setThemeMode } = useAppPreferences();
   const online = useOnlineStatus();
@@ -135,6 +153,7 @@ export function AppToolbar({ onToggleNavigation }: AppToolbarProps) {
           icon={<MenuOutlined />}
           onClick={onToggleNavigation}
           aria-label={t('app.toggleNavigation')}
+          aria-expanded={navigationExpanded}
         />
         <div className={styles.identity}>
           <span className={styles.appName}>{ORGANIZATION.appName}</span>

@@ -174,12 +174,17 @@ export function AcceptanceCriteriaPage() {
                       <Input.Search
                         allowClear
                         placeholder={t('criteria.filters.searchPlaceholder')}
+                        aria-label={t('criteria.filters.searchPlaceholder')}
                         value={filters.search}
                         onChange={(event) => setFilters({ ...filters, search: event.target.value })}
                       />
                     </Col>
                     <Col xs={12} md={5} lg={4}>
+                      <label className="visually-hidden" htmlFor="criteria-filter-test">
+                        {t('common.test')}
+                      </label>
                       <Select
+                        id="criteria-filter-test"
                         allowClear
                         style={{ width: '100%' }}
                         placeholder={t('common.test')}
@@ -192,7 +197,11 @@ export function AcceptanceCriteriaPage() {
                       />
                     </Col>
                     <Col xs={12} md={4} lg={4}>
+                      <label className="visually-hidden" htmlFor="criteria-filter-status">
+                        {t('common.approval')}
+                      </label>
                       <Select
+                        id="criteria-filter-status"
                         allowClear
                         style={{ width: '100%' }}
                         placeholder={t('common.approval')}
@@ -207,7 +216,11 @@ export function AcceptanceCriteriaPage() {
                       />
                     </Col>
                     <Col xs={12} md={4} lg={3}>
+                      <label className="visually-hidden" htmlFor="criteria-filter-origin">
+                        {t('common.origin')}
+                      </label>
                       <Select
+                        id="criteria-filter-origin"
                         allowClear
                         style={{ width: '100%' }}
                         placeholder={t('common.origin')}
@@ -224,12 +237,15 @@ export function AcceptanceCriteriaPage() {
                     <Col xs={12} md={2} lg={4}>
                       <Space size={8}>
                         <Switch
+                          id="criteria-filter-superseded"
                           checked={filters.includeSuperseded}
                           onChange={(checked) =>
                             setFilters({ ...filters, includeSuperseded: checked })
                           }
                         />
-                        <span>{t('criteria.filters.includeSuperseded')}</span>
+                        <label htmlFor="criteria-filter-superseded">
+                          {t('criteria.filters.includeSuperseded')}
+                        </label>
                       </Space>
                     </Col>
                   </Row>

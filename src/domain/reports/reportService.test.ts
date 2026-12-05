@@ -15,7 +15,11 @@ import {
 import type { ActorContext } from '@/domain/identity/types';
 import { ConflictError, NotFoundError, PermissionDeniedError } from '@/domain/shared/errors';
 import { ENGINEER_ID, MANAGER_ID, actorFor, resetDatabase } from '@/test/database';
-import { createApprovedSession, createCalculatedSession, createSessionAtStep4 } from '@/test/session';
+import {
+  createApprovedSession,
+  createCalculatedSession,
+  createSessionAtStep4,
+} from '@/test/session';
 
 /** A profile that holds no permission at all. */
 const noPermission: ActorContext = {

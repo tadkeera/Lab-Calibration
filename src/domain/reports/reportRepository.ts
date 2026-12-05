@@ -46,7 +46,9 @@ export const reportRepository = {
     const criteria = loaded
       .filter((item): item is AcceptanceCriterion => item !== undefined)
       .sort((a, b) =>
-        a.testCode === b.testCode ? a.code.localeCompare(b.code) : a.testCode.localeCompare(b.testCode),
+        a.testCode === b.testCode
+          ? a.code.localeCompare(b.code)
+          : a.testCode.localeCompare(b.testCode),
       );
 
     return {

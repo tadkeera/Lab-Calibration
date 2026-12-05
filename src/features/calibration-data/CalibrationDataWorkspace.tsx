@@ -111,7 +111,11 @@ export function CalibrationDataWorkspace({
           <Space wrap style={{ justifyContent: 'space-between', width: '100%' }}>
             <Space wrap>
               <Text strong>{t('results.progress')}</Text>
-              <Progress percent={progress} style={{ width: 200 }} />
+              <Progress
+                percent={progress}
+                style={{ width: 200 }}
+                aria-label={t('results.progress')}
+              />
               <Text type="secondary">
                 {t('results.progressDetail', {
                   calculated: calculatedCount,
@@ -184,29 +188,29 @@ export function CalibrationDataWorkspace({
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={7}>
           <Card size="small" title={t('sessions.detail.tests')}>
-            <div className={styles.testList} role="list">
+            <ul className={styles.testList}>
               {tests.map((test) => {
                 const definition = getTestDefinition(test.testCode);
                 const active = test.testCode === selected;
                 return (
-                  <button
-                    key={test.id}
-                    type="button"
-                    role="listitem"
-                    className={active ? styles.testItemActive : styles.testItem}
-                    onClick={() => setSelected(test.testCode)}
-                    aria-pressed={active}
-                  >
-                    <span className={styles.testCode}>{test.testCode}</span>
-                    <span className={styles.testName}>{pickText(definition.name, lang)}</span>
-                    <span className={styles.testTags}>
-                      <TestStatusTag status={test.status} />
-                      <DecisionTag decision={test.decision} />
-                    </span>
-                  </button>
+                  <li key={test.id}>
+                    <button
+                      type="button"
+                      className={active ? styles.testItemActive : styles.testItem}
+                      onClick={() => setSelected(test.testCode)}
+                      aria-pressed={active}
+                    >
+                      <span className={styles.testCode}>{test.testCode}</span>
+                      <span className={styles.testName}>{pickText(definition.name, lang)}</span>
+                      <span className={styles.testTags}>
+                        <TestStatusTag status={test.status} />
+                        <DecisionTag decision={test.decision} />
+                      </span>
+                    </button>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </Card>
         </Col>
 

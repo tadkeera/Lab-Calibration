@@ -35,7 +35,14 @@ export type ReportBlock =
   | { id: string; type: 'title'; text: string; subtitle: string }
   | { id: string; type: 'heading'; text: string; level: 1 | 2 | 3 }
   | { id: string; type: 'paragraph'; text: string; tone?: 'normal' | 'muted' | 'notice' }
-  | { id: string; type: 'decision'; label: string; value: string; tone: DecisionTone; note?: string }
+  | {
+      id: string;
+      type: 'decision';
+      label: string;
+      value: string;
+      tone: DecisionTone;
+      note?: string;
+    }
   | { id: string; type: 'keyValues'; rows: KeyValueRow[] }
   | {
       id: string;

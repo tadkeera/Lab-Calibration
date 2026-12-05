@@ -115,11 +115,13 @@ export function useGraphImages(
 
   useEffect(() => {
     let cancelled = false;
-    void renderGraphImages(graphsRef.current, { lang, width, height, pixelRatio }, () => cancelled).then(
-      (result) => {
-        if (!cancelled) setImages(result);
-      },
-    );
+    void renderGraphImages(
+      graphsRef.current,
+      { lang, width, height, pixelRatio },
+      () => cancelled,
+    ).then((result) => {
+      if (!cancelled) setImages(result);
+    });
     return () => {
       cancelled = true;
     };

@@ -221,12 +221,17 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
   const renderField = (field: TestInputField) => {
     const value = state.inputs[field.key];
     const status = problemCells.fields.has(field.key) ? 'error' : undefined;
+    // Every control has a real label: the text is associated with the control by id,
+    // so assistive technology and automated tests can address the field by its name.
+    const controlId = `test-field-${field.key}`;
     const label = (
-      <Text strong>
-        {pickText(field.label, lang)}
-        {field.unit ? ` (${field.unit})` : ''}
-        {field.required ? ' *' : ''}
-      </Text>
+      <label htmlFor={controlId}>
+        <Text strong>
+          {pickText(field.label, lang)}
+          {field.unit ? ` (${field.unit})` : ''}
+        </Text>
+        {field.required ? <span aria-hidden="true"> *</span> : null}
+      </label>
     );
 
     let control: ReactNode;
@@ -247,6 +252,7 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
       case 'number':
         control = (
           <InputNumber
+            id={controlId}
             style={{ width: '100%' }}
             value={typeof value === 'number' ? value : null}
             status={status}
@@ -258,6 +264,7 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
       case 'date':
         control = (
           <DatePicker
+            id={controlId}
             style={{ width: '100%' }}
             value={typeof value === 'string' && value ? dayjs(value) : null}
             status={status}
@@ -269,6 +276,7 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
       case 'textarea':
         control = (
           <Input.TextArea
+            id={controlId}
             rows={2}
             maxLength={2000}
             value={typeof value === 'string' ? value : ''}
@@ -281,6 +289,7 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
       default:
         control = field.options ? (
           <Select
+            id={controlId}
             style={{ width: '100%' }}
             value={typeof value === 'string' ? value : undefined}
             status={status}
@@ -293,6 +302,7 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
           />
         ) : (
           <Input
+            id={controlId}
             maxLength={200}
             value={typeof value === 'string' ? value : ''}
             status={status}
@@ -526,6 +536,7 @@ export function TestDataForm({ session, test, readings, criteria, editable }: Te
         <Input.TextArea
           rows={2}
           maxLength={2000}
+          aria-label={t('dataEntry.remarks')}
           value={state.remarks}
           disabled={!canSave}
           onChange={(event) => {

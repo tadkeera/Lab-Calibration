@@ -206,9 +206,7 @@ function readingRows(
       };
       for (const column of definition.columns) {
         const display = row?.display?.[column.key];
-        cells[column.key] = display
-          ? pickText(display, lang)
-          : rawText(reading.values[column.key]);
+        cells[column.key] = display ? pickText(display, lang) : rawText(reading.values[column.key]);
       }
       return cells;
     });
@@ -216,7 +214,8 @@ function readingRows(
 
 export function documentMeta(input: DocumentInput): DocumentMeta {
   const { data, kind, t } = input;
-  const number = kind === 'CERTIFICATE' ? certificateNumber(data.session) : reportNumber(data.session);
+  const number =
+    kind === 'CERTIFICATE' ? certificateNumber(data.session) : reportNumber(data.session);
   return {
     title:
       kind === 'CERTIFICATE'
@@ -266,12 +265,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
 
   const submissionRecord = latest('RESUBMIT') ?? latest('SUBMIT');
   const reviewRecord = latest('REVIEW');
-  const decisionRecord =
-    latest('APPROVE') ?? latest('REJECT') ?? latest('REQUEST_CORRECTION');
-  const submission = submissionRecord && isSubmission(submissionRecord.details)
-    ? submissionRecord.details
-    : null;
-  const review = reviewRecord && isTechnicalReview(reviewRecord.details) ? reviewRecord.details : null;
+  const decisionRecord = latest('APPROVE') ?? latest('REJECT') ?? latest('REQUEST_CORRECTION');
+  const submission =
+    submissionRecord && isSubmission(submissionRecord.details) ? submissionRecord.details : null;
+  const review =
+    reviewRecord && isTechnicalReview(reviewRecord.details) ? reviewRecord.details : null;
 
   // ---- Title ---------------------------------------------------------------
   blocks.push({ id: id('letterhead'), type: 'letterhead' });
@@ -325,12 +323,17 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
     },
     {
       label: t('reports.document.fields.methodVersion'),
-      value: method ? `${method.version} · ${t(`methods.status.${method.status}`)}` : session.methodVersion,
+      value: method
+        ? `${method.version} · ${t(`methods.status.${method.status}`)}`
+        : session.methodVersion,
       ltr: true,
     },
     {
       label: t('sessions.detail.temperature'),
-      value: session.environmental.temperatureC === null ? DASH : `${session.environmental.temperatureC} °C`,
+      value:
+        session.environmental.temperatureC === null
+          ? DASH
+          : `${session.environmental.temperatureC} °C`,
       ltr: true,
     },
     {
@@ -374,7 +377,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
           ltr: true,
         },
         { key: 'calibratedBy', label: t('referenceEquipment.fields.calibratedBy') },
-        { key: 'calibrationDate', label: t('referenceEquipment.fields.calibrationDate'), ltr: true },
+        {
+          key: 'calibrationDate',
+          label: t('referenceEquipment.fields.calibrationDate'),
+          ltr: true,
+        },
         { key: 'expiryDate', label: t('referenceEquipment.fields.expiryDate'), ltr: true },
         { key: 'status', label: t('common.status') },
       ],
@@ -404,7 +411,12 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
       { key: 'decision', label: t('decision.title'), width: '16%' },
       { key: 'status', label: t('common.status'), width: '14%' },
       { key: 'executedBy', label: t('reports.document.fields.executedBy'), width: '18%' },
-      { key: 'executedAt', label: t('reports.document.fields.executedAt'), width: '16%', ltr: true },
+      {
+        key: 'executedAt',
+        label: t('reports.document.fields.executedAt'),
+        width: '16%',
+        ltr: true,
+      },
     ],
     data.tests.map((test) => ({
       code: test.testCode,
@@ -432,7 +444,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
       { label: t('decision.title'), value: t(`decision.${test.decision}`) },
       { label: t('reports.document.fields.outcome'), value: t(`results.outcome.${test.outcome}`) },
       { label: t('reports.document.fields.executedBy'), value: test.executedByName ?? DASH },
-      { label: t('reports.document.fields.executedAt'), value: formatDateTime(test.executedAt), ltr: true },
+      {
+        label: t('reports.document.fields.executedAt'),
+        value: formatDateTime(test.executedAt),
+        ltr: true,
+      },
       { label: t('results.engineVersion'), value: test.engineVersion ?? DASH, ltr: true },
       { label: t('results.formulaVersion'), value: test.formulaVersion ?? DASH, ltr: true },
       { label: t('results.inputSchemaVersion'), value: test.inputSchemaVersion, ltr: true },
@@ -461,7 +477,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
     const readings = data.readings.filter((reading) => reading.testRecordId === test.id);
     if (kind === 'REPORT') {
       if (readings.length > 0) {
-        table(t('reports.document.tables.readings'), readingColumns(test, lang), readingRows(test, readings, lang));
+        table(
+          t('reports.document.tables.readings'),
+          readingColumns(test, lang),
+          readingRows(test, readings, lang),
+        );
       }
     } else {
       keyValues([
@@ -538,8 +558,14 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
   blocks.push({ id: id('pageBreak'), type: 'pageBreak' });
   heading(t('reports.document.sections.submission'), 1);
   keyValues([
-    { label: t('approval.submit.technicalRemarks'), value: submission?.technicalRemarks ?? (session.technicalRemarks || DASH) },
-    { label: t('approval.submit.deviations'), value: submission?.deviations ?? (session.deviations || DASH) },
+    {
+      label: t('approval.submit.technicalRemarks'),
+      value: submission?.technicalRemarks ?? (session.technicalRemarks || DASH),
+    },
+    {
+      label: t('approval.submit.deviations'),
+      value: submission?.deviations ?? (session.deviations || DASH),
+    },
     {
       label: t('approval.submit.rawDataArchiveLocation'),
       value: submission?.rawDataArchiveLocation ?? (session.rawDataArchiveLocation || DASH),
@@ -559,7 +585,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
   } else {
     keyValues([
       { label: t('approval.review.reviewedBy'), value: reviewRecord.actorName },
-      { label: t('approval.review.reviewedAt'), value: formatDateTime(reviewRecord.timestamp), ltr: true },
+      {
+        label: t('approval.review.reviewedAt'),
+        value: formatDateTime(reviewRecord.timestamp),
+        ltr: true,
+      },
       ...(['rawData', 'calculations', 'graphs', 'criteria', 'attachments'] as const).map(
         (item): KeyValueRow => ({
           label: t(`approval.review.checklist.${item}`),
@@ -579,7 +609,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
     keyValues([
       { label: t('decision.title'), value: t(`approval.actions.${decisionRecord.action}`) },
       { label: t('common.approvedBy'), value: decisionRecord.actorName },
-      { label: t('common.approvalDate'), value: formatDateTime(decisionRecord.timestamp), ltr: true },
+      {
+        label: t('common.approvalDate'),
+        value: formatDateTime(decisionRecord.timestamp),
+        ltr: true,
+      },
       { label: t('common.reason'), value: decisionRecord.reason || DASH },
     ]);
   }
@@ -617,7 +651,13 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
       t('reports.document.tables.attachments'),
       [
         { key: 'fileName', label: t('common.file'), width: '40%', ltr: true },
-        { key: 'size', label: t('reports.document.columns.size'), width: '20%', ltr: true, align: 'end' },
+        {
+          key: 'size',
+          label: t('reports.document.columns.size'),
+          width: '20%',
+          ltr: true,
+          align: 'end',
+        },
         { key: 'hash', label: t('reports.document.columns.hash'), width: '40%', ltr: true },
       ],
       data.attachments.map((attachment) => ({
@@ -633,7 +673,11 @@ export function buildDocument(input: DocumentInput): ReportBlock[] {
   keyValues([
     { label: t('reports.document.fields.number'), value: meta.number, ltr: true },
     { label: t('common.revision'), value: String(session.revision), ltr: true },
-    { label: t('reports.document.fields.generatedAt'), value: formatDateTime(input.generatedAt), ltr: true },
+    {
+      label: t('reports.document.fields.generatedAt'),
+      value: formatDateTime(input.generatedAt),
+      ltr: true,
+    },
     { label: t('reports.document.fields.generatedBy'), value: input.generatedBy },
     { label: t('common.version'), value: APP_VERSION, ltr: true },
     { label: t('settings.storage.schemaVersion'), value: String(DB_SCHEMA_VERSION), ltr: true },
