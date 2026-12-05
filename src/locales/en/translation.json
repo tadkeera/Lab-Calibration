@@ -1227,6 +1227,7 @@
         "duplicates": "Duplicates",
         "changed": "Changed",
         "uniqueConflicts": "Identifier conflicts",
+        "orphans": "Skipped with session",
         "written": "Written",
         "skipped": "Skipped"
       }

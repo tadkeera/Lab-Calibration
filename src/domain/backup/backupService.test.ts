@@ -259,8 +259,10 @@ describe('backupService', () => {
 
     const inspection = await backupService.inspect(json, admin);
     const sessions = inspection.comparisons.find((entry) => entry.table === 'calibration_sessions');
-    expect(sessions?.newRecords).toBe(1);
+    // The session of the file is not new for the merge: its identifier is taken.
+    expect(sessions?.newRecords).toBe(0);
     expect(sessions?.uniqueConflicts).toBe(1);
+    expect(sessions?.orphans).toBe(0);
     expect(sessions?.duplicates).toBe(0);
 
     const summary = await backupService.restore(json, { mode: 'MERGE' }, admin);
@@ -271,6 +273,85 @@ describe('backupService', () => {
     expect((await sessionsRepository.getById(second.session.id))?.calibrationId).toBe(
       first.session.calibrationId,
     );
+  });
+
+  it('never writes the records of a session that cannot be added', async () => {
+    const admin = await actorFor(ADMIN_ID);
+    // The first installation issues CAL-2026-0001 with the data of the nine tests
+    // and one attachment of the session.
+    const first = await createCalculatedSession();
+    const content = new TextEncoder().encode('%PDF-1.7 raw data').buffer;
+    await attachmentsService.store(
+      {
+        entity: 'calibration_session',
+        entityId: first.sessionId,
+        prepared: {
+          fileName: 'raw-data.pdf',
+          mimeType: 'application/pdf',
+          sizeBytes: content.byteLength,
+          sha256: await sha256HexOfText('%PDF-1.7 raw data'),
+          data: content,
+        },
+      },
+      admin,
+    );
+    const { json } = await backupService.exportFull(admin);
+    const childTables = [
+      'calibration_tests',
+      'raw_readings',
+      'calculated_results',
+      'calibration_graphs',
+    ] as const;
+    const countOf = async (name: string, sessionId: string): Promise<number> =>
+      db.table(name).where('sessionId').equals(sessionId).count();
+    const firstCounts = new Map<string, number>();
+    for (const name of childTables) firstCounts.set(name, await countOf(name, first.sessionId));
+    expect(firstCounts.get('calibration_tests')).toBe(9);
+    expect(firstCounts.get('raw_readings')).toBeGreaterThan(0);
+    expect(firstCounts.get('calculated_results')).toBeGreaterThan(0);
+    expect(firstCounts.get('calibration_graphs')).toBeGreaterThan(0);
+
+    // A second installation issues the same identifier with another primary key.
+    await resetDatabase();
+    const second = await createCalculatedSession();
+    expect(second.sessionId).not.toBe(first.sessionId);
+    const secondCounts = new Map<string, number>();
+    for (const name of childTables) secondCounts.set(name, await countOf(name, second.sessionId));
+
+    // The inspection announces the session that cannot be added and its records.
+    const inspection = await backupService.inspect(json, admin);
+    expect(inspection.restorable).toBe(true);
+    expect(
+      inspection.warnings.some((warning) => warning.startsWith('calibration_sessions:')),
+    ).toBe(true);
+    const comparison = (name: string) =>
+      inspection.comparisons.find((entry) => entry.table === name);
+    expect(comparison('calibration_sessions')).toMatchObject({
+      newRecords: 0,
+      uniqueConflicts: 1,
+      orphans: 0,
+    });
+    for (const name of childTables) {
+      expect(comparison(name)).toMatchObject({
+        newRecords: 0,
+        orphans: firstCounts.get(name),
+      });
+    }
+    expect(comparison('attachments')).toMatchObject({ newRecords: 0, orphans: 1 });
+
+    const summary = await backupService.restore(json, { mode: 'MERGE' }, admin);
+    // The inspection announced exactly what the merge wrote.
+    expect(summary.totalWritten).toBe(
+      inspection.comparisons.reduce((total, entry) => total + entry.newRecords, 0),
+    );
+    expect(await db.calibration_sessions.count()).toBe(1);
+    for (const name of childTables) {
+      expect(await countOf(name, second.sessionId)).toBe(secondCounts.get(name));
+      expect(await countOf(name, first.sessionId)).toBe(0);
+    }
+    // The attachment of the skipped session is not restored either.
+    expect(await db.attachments.where('entityId').equals(first.sessionId).count()).toBe(0);
+    expect(await db.attachments.where('entityId').equals(second.sessionId).count()).toBe(0);
   });
 
   it('replaces the database only after the confirmation word', async () => {

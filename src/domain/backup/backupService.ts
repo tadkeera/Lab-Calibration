@@ -73,6 +73,151 @@ function keyOf(name: string, record: PlainRecord): string {
   return String(record[PRIMARY_KEYS[name] as string]);
 }
 
+/** Stores whose records belong to a calibration session and cannot exist without it. */
+const SESSION_CHILD_TABLES: readonly string[] = [
+  'calibration_tests',
+  'raw_readings',
+  'calculated_results',
+  'calibration_graphs',
+  'approval_records',
+];
+
+/**
+ * Identifier of the calibration session a record belongs to, or `null` when the
+ * record does not belong to a session.
+ *
+ * Audit events are not included: they are historical records and may legitimately
+ * refer to a session that no longer exists.
+ */
+function parentSessionId(name: string, record: PlainRecord): string | null {
+  if (SESSION_CHILD_TABLES.includes(name)) {
+    return typeof record.sessionId === 'string' ? record.sessionId : null;
+  }
+  if (name === 'attachments' && record.entity === 'calibration_session') {
+    return typeof record.entityId === 'string' ? record.entityId : null;
+  }
+  return null;
+}
+
+/**
+ * Sessions that exist after a merge: the stored ones and the ones the file adds.
+ *
+ * A session of the file is added when its primary key is free and its calibration
+ * identifier is not used yet. A session whose calibration identifier is already
+ * used is skipped, and so are the records that belong to it: a merge never writes
+ * a record without its session.
+ */
+function mergeableSessionIds(
+  existing: readonly PlainRecord[],
+  records: readonly PlainRecord[],
+): Set<string> {
+  const kept = new Set(existing.map((record) => keyOf('calibration_sessions', record)));
+  const usedIdentifiers = new Set(
+    existing
+      .map((record) => record.calibrationId)
+      .filter((value) => value !== undefined && value !== null)
+      .map((value) => String(value)),
+  );
+  for (const record of records) {
+    const id = keyOf('calibration_sessions', record);
+    if (kept.has(id)) continue;
+    const identifier = record.calibrationId;
+    if (identifier !== undefined && identifier !== null) {
+      const text = String(identifier);
+      if (usedIdentifiers.has(text)) continue;
+      usedIdentifiers.add(text);
+    }
+    kept.add(id);
+  }
+  return kept;
+}
+
+/** What a merge does with the records of one store. */
+interface MergePlan {
+  /** Records the merge adds, in the order of the file. */
+  additions: PlainRecord[];
+  /** Records whose primary key already exists (they are never overwritten). */
+  duplicates: number;
+  /** Duplicates whose content differs from the stored record. */
+  changed: number;
+  /** Records skipped because a unique key is already used by another record. */
+  uniqueConflicts: number;
+  /** Records skipped because the session they belong to is not added. */
+  orphans: number;
+}
+
+/**
+ * Decides what a merge does with the records of one store.
+ *
+ * A merge adds the records that are missing and never overwrites a stored record:
+ * a record whose primary key exists is skipped, and so is a record whose unique key
+ * is already used. A record that belongs to a calibration session is only added
+ * when its session is added.
+ *
+ * The inspection and the restore use the same plan, so that the numbers shown
+ * before a restore are the numbers the restore produces.
+ */
+function planMerge(
+  name: string,
+  records: readonly PlainRecord[],
+  existing: readonly PlainRecord[],
+  sessionIds: ReadonlySet<string>,
+): MergePlan {
+  const existingByKey = new Map(
+    existing.map((record) => [keyOf(name, record), canonicalJson(comparable(name, record))]),
+  );
+  const uniqueKeys = UNIQUE_KEYS[name] ?? [];
+  const usedValues = uniqueKeys.map(
+    (uniqueKey) =>
+      new Set(
+        existing
+          .map((record) => record[uniqueKey])
+          .filter((value) => value !== undefined && value !== null)
+          .map((value) => String(value)),
+      ),
+  );
+  const added = new Set<string>();
+  const plan: MergePlan = {
+    additions: [],
+    duplicates: 0,
+    changed: 0,
+    uniqueConflicts: 0,
+    orphans: 0,
+  };
+  for (const record of records) {
+    const id = keyOf(name, record);
+    const current = existingByKey.get(id);
+    if (current !== undefined || added.has(id)) {
+      plan.duplicates += 1;
+      if (current !== undefined && current !== canonicalJson(comparable(name, record))) {
+        plan.changed += 1;
+      }
+      continue;
+    }
+    const parent = parentSessionId(name, record);
+    if (parent !== null && !sessionIds.has(parent)) {
+      plan.orphans += 1;
+      continue;
+    }
+    const conflicts = uniqueKeys.some((uniqueKey, index) => {
+      const value = record[uniqueKey];
+      if (value === undefined || value === null) return false;
+      const text = String(value);
+      const used = usedValues[index] as Set<string>;
+      const taken = used.has(text);
+      used.add(text);
+      return taken;
+    });
+    if (conflicts) {
+      plan.uniqueConflicts += 1;
+      continue;
+    }
+    added.add(id);
+    plan.additions.push(record);
+  }
+  return plan;
+}
+
 /** The form of a record that is compared with a backup record. */
 function comparable(name: string, record: PlainRecord): unknown {
   return name === 'attachments' ? encodeAttachments([record])[0] : record;
@@ -278,62 +423,36 @@ export const backupService = {
     }
 
     // ---- Comparison with the current database --------------------------------
+    // Every store is classified exactly as a merge would treat it.
     const comparisons: BackupTableComparison[] = [];
     let totalRecords = 0;
+    let orphanRecords = 0;
+    const sessionIds = mergeableSessionIds(
+      await tableOf('calibration_sessions').toArray(),
+      (file.tables.calibration_sessions ?? []) as PlainRecord[],
+    );
     for (const name of TABLE_NAMES) {
       const records = (file.tables[name] ?? []) as PlainRecord[];
       const existing = await tableOf(name).toArray();
-      const existingByKey = new Map(
-        existing.map((record) => [keyOf(name, record), canonicalJson(comparable(name, record))]),
-      );
-      let duplicates = 0;
-      let changed = 0;
-      let newRecords = 0;
-      const seen = new Set<string>();
-      for (const record of records) {
-        const id = keyOf(name, record);
-        const current = existingByKey.get(id);
-        if (current === undefined) {
-          if (seen.has(id)) duplicates += 1;
-          else newRecords += 1;
-        } else {
-          duplicates += 1;
-          if (current !== canonicalJson(comparable(name, record))) changed += 1;
-        }
-        seen.add(id);
-      }
-
-      let uniqueConflicts = 0;
-      for (const uniqueKey of UNIQUE_KEYS[name] ?? []) {
-        const existingValues = new Set(
-          existing
-            .map((record) => record[uniqueKey])
-            .filter((value) => value !== undefined && value !== null)
-            .map((value) => String(value)),
-        );
-        const fileValues = new Set<string>();
-        for (const record of records) {
-          const value = record[uniqueKey];
-          if (value === undefined || value === null) continue;
-          const text = String(value);
-          const isNewRecord = !existingByKey.has(keyOf(name, record));
-          if (isNewRecord && (existingValues.has(text) || fileValues.has(text))) {
-            uniqueConflicts += 1;
-          }
-          fileValues.add(text);
-        }
-      }
-
+      const plan = planMerge(name, records, existing, sessionIds);
       totalRecords += records.length;
+      orphanRecords += plan.orphans;
       comparisons.push({
         table: name,
         inBackup: records.length,
         existing: existing.length,
-        duplicates,
-        changed,
-        newRecords,
-        uniqueConflicts,
+        duplicates: plan.duplicates,
+        changed: plan.changed,
+        newRecords: plan.additions.length,
+        uniqueConflicts: plan.uniqueConflicts,
+        orphans: plan.orphans,
       });
+    }
+
+    if (orphanRecords > 0) {
+      warnings.push(
+        `calibration_sessions: ${orphanRecords} record(s) belong to sessions that cannot be added because their calibration identifier is already used; they are skipped with their session`,
+      );
     }
 
     // ---- Sessions ------------------------------------------------------------
@@ -394,46 +513,27 @@ export const backupService = {
     };
 
     await db.transaction('rw', db.tables, async () => {
+      /** Sessions that exist after a merge; `null` in replace mode. */
+      let sessionIds: Set<string> | null = null;
+      if (options.mode === 'MERGE') {
+        sessionIds = mergeableSessionIds(
+          await tableOf('calibration_sessions').toArray(),
+          prepared.calibration_sessions ?? [],
+        );
+      }
       for (const name of TABLE_NAMES) {
         const table = tableOf(name);
         const records = prepared[name] as PlainRecord[];
         let written = 0;
 
-        if (options.mode === 'REPLACE') {
+        if (options.mode === 'REPLACE' || sessionIds === null) {
           await table.clear();
           if (records.length > 0) await table.bulkPut(records);
           written = records.length;
         } else {
-          const existing = await table.toArray();
-          const existingKeys = new Set(existing.map((record) => keyOf(name, record)));
-          const uniqueValues = (UNIQUE_KEYS[name] ?? []).map(
-            (uniqueKey) =>
-              new Set(
-                existing
-                  .map((record) => record[uniqueKey])
-                  .filter((value) => value !== undefined && value !== null)
-                  .map((value) => String(value)),
-              ),
-          );
-          const seen = new Set<string>();
-          const additions: PlainRecord[] = [];
-          for (const record of records) {
-            const id = keyOf(name, record);
-            if (existingKeys.has(id) || seen.has(id)) continue;
-            const conflicts = (UNIQUE_KEYS[name] ?? []).some((uniqueKey, index) => {
-              const value = record[uniqueKey];
-              if (value === undefined || value === null) return false;
-              const text = String(value);
-              const taken = (uniqueValues[index] as Set<string>).has(text);
-              (uniqueValues[index] as Set<string>).add(text);
-              return taken;
-            });
-            if (conflicts) continue;
-            seen.add(id);
-            additions.push(record);
-          }
-          if (additions.length > 0) await table.bulkAdd(additions);
-          written = additions.length;
+          const plan = planMerge(name, records, await table.toArray(), sessionIds);
+          if (plan.additions.length > 0) await table.bulkAdd(plan.additions);
+          written = plan.additions.length;
         }
 
         if (name === 'attachments') summary.attachmentsRestored = written;

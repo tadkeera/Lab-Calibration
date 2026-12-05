@@ -192,6 +192,8 @@ export function BackupRestorePage() {
     [t, lang],
   );
 
+  const hasOrphans = inspection?.comparisons.some((entry) => entry.orphans > 0) ?? false;
+
   const comparisonColumns: ColumnsType<BackupTableComparison> = useMemo(
     () => [
       { title: t('backup.restore.columns.table'), dataIndex: 'table', key: 'table' },
@@ -231,8 +233,19 @@ export function BackupRestorePage() {
         key: 'uniqueConflicts',
         align: 'end',
       },
+      // Only shown when a session of the file cannot be added.
+      ...(hasOrphans
+        ? [
+            {
+              title: t('backup.restore.columns.orphans'),
+              dataIndex: 'orphans',
+              key: 'orphans',
+              align: 'end' as const,
+            },
+          ]
+        : []),
     ],
-    [t],
+    [t, hasOrphans],
   );
 
   const resultColumns: ColumnsType<RestoreSummary['tables'][number]> = [

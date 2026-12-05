@@ -79,6 +79,8 @@ export interface BackupTableComparison {
   newRecords: number;
   /** Records skipped because a unique index is already used by another record. */
   uniqueConflicts: number;
+  /** Records skipped because the calibration session they belong to is not added. */
+  orphans: number;
 }
 
 /** Everything the interface shows before a restore is confirmed. */

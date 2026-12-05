@@ -1251,6 +1251,7 @@
         "duplicates": "مكرر",
         "changed": "مختلف",
         "uniqueConflicts": "تعارض معرّف",
+        "orphans": "متخطى مع الجلسة",
         "written": "مكتوب",
         "skipped": "متخطى"
       }
