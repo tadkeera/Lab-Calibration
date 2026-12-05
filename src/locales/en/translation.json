@@ -1185,6 +1185,7 @@
       "description": "Select a backup file. The file is checked before anything is written: format, integrity hash, schema version and the records that already exist.",
       "select": "Select a backup file (.json)",
       "invalid": "The file cannot be used",
+      "tooLarge": "The file is larger than {{size}} and was not read.",
       "integrityLabel": "Integrity",
       "integrity": {
         "VERIFIED": "Verified",

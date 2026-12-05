@@ -118,3 +118,20 @@ pre,
     background: #ffffff !important;
   }
 }
+
+/*
+ * Reduced motion. An operator who asks the operating system for less motion gets
+ * no animated transition: dialogs, drawers, menus and messages appear at once.
+ * Durations are shortened rather than removed so that the events the components
+ * wait for still fire.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,5 +1,9 @@
-import { attachmentsService } from '@/domain/attachments/attachmentsService';
-import { NotFoundError } from '@/domain/shared/errors';
+import {
+  ATTACHMENT_MIME_TYPE,
+  attachmentsService,
+  hasPdfSignature,
+} from '@/domain/attachments/attachmentsService';
+import { NotFoundError, ValidationError } from '@/domain/shared/errors';
 
 /**
  * Opens or downloads a file stored in IndexedDB.
@@ -15,7 +19,14 @@ export async function openAttachment(
   if (!attachment) {
     throw new NotFoundError(`Attachment not found: ${attachmentId}`);
   }
-  const blob = new Blob([attachment.data], { type: attachment.mimeType });
+  // The type is fixed and the content is checked again, so a record that was altered
+  // in the browser profile cannot be opened as an HTML document of this origin.
+  if (!hasPdfSignature(attachment.data)) {
+    throw new ValidationError('Invalid attachment', [
+      'file: the stored content is not a PDF document (the PDF signature is missing)',
+    ]);
+  }
+  const blob = new Blob([attachment.data], { type: ATTACHMENT_MIME_TYPE });
   const url = URL.createObjectURL(blob);
 
   if (mode === 'open') {

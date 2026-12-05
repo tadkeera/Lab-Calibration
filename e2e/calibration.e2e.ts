@@ -18,7 +18,8 @@
  * application refuses to issue an official decision.
  */
 import fs from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './helpers/app';
 import {
   EXPECTED_GRAPHS,
   EXPECTED_READINGS,

@@ -2,10 +2,43 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import pkg from './package.json';
+import { CONTENT_SECURITY_POLICY } from './src/core/config/contentSecurityPolicy';
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+
+/**
+ * Writes the Content Security Policy of `src/core/config/contentSecurityPolicy.ts`
+ * into the built `index.html`.
+ *
+ * The element is placed at the start of the head so that it applies to every script
+ * and style of the document. The development server is left without the policy: it
+ * injects an inline module script for hot reloading, which `script-src 'self'` blocks.
+ */
+function contentSecurityPolicy(): Plugin {
+  return {
+    name: 'sbdma-content-security-policy',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml(html) {
+      return {
+        html,
+        tags: [
+          {
+            tag: 'meta',
+            attrs: {
+              'http-equiv': 'Content-Security-Policy',
+              content: CONTENT_SECURITY_POLICY,
+            },
+            injectTo: 'head-prepend',
+          },
+        ],
+      };
+    },
+  };
+}
 
 /**
  * `base: './'` keeps every asset reference relative so the production build can be
@@ -19,6 +52,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    contentSecurityPolicy(),
     /**
      * Progressive web app (master prompt, section 24).
      *

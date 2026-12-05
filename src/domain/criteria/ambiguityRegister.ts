@@ -8,7 +8,7 @@ import type { LocalizedText } from '@/domain/shared/types';
  * Every scientific decision that the authoritative reference leaves open is listed
  * here. Each entry states what is ambiguous, how the application currently behaves
  * and which laboratory decision is required. The full register with impact analysis
- * is maintained in `docs/03-requirements-and-ambiguity-register.md`.
+ * is maintained in `docs/requirements-and-ambiguity-register.md`.
  */
 export interface AmbiguityEntry {
   id: string;

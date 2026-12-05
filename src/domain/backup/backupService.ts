@@ -7,6 +7,7 @@ import { nowIso } from '@/core/services/clock';
 import { sha256Hex, sha256HexOfText } from '@/core/services/hash';
 import { newId } from '@/core/services/id';
 import { recordAuditEvent } from '@/domain/audit/auditService';
+import { ATTACHMENT_MIME_TYPE } from '@/domain/attachments/attachmentsService';
 import type { CalibrationSession, CalibrationTestRecord } from '@/domain/calibration/types';
 import type { ActorContext } from '@/domain/identity/types';
 import { ensureMigrationsRecorded } from '@/domain/migrations/migrationsService';
@@ -579,6 +580,6 @@ export const backupService = {
     requirePermission(actor, 'backup:manage');
     const attachment = await db.attachments.get(id);
     if (!attachment) throw new ConflictError(`Attachment not found: ${id}`);
-    return { fileName: attachment.fileName, mimeType: attachment.mimeType, data: attachment.data };
+    return { fileName: attachment.fileName, mimeType: ATTACHMENT_MIME_TYPE, data: attachment.data };
   },
 };

@@ -28,6 +28,7 @@ import { downloadBlob, downloadText, readFileText } from '@/core/utils/download'
 import { formatBytes, formatDateTime } from '@/core/utils/format';
 import { useLanguage } from '@/core/i18n/useLanguage';
 import type { AttachmentMetadata } from '@/domain/attachments/types';
+import { MAX_BACKUP_FILE_BYTES } from '@/domain/backup/backupFile';
 import { backupService } from '@/domain/backup/backupService';
 import {
   REPLACE_CONFIRMATION,
@@ -106,6 +107,13 @@ export function BackupRestorePage() {
     setInspection(null);
     setInspectError(null);
     setConfirmation('');
+    if (file.size > MAX_BACKUP_FILE_BYTES) {
+      // Reading a file of this size as one string would exhaust the memory of the tab.
+      setInspectError(
+        t('backup.restore.tooLarge', { size: formatBytes(MAX_BACKUP_FILE_BYTES, lang) }),
+      );
+      return;
+    }
     setInspecting(true);
     try {
       const text = await readFileText(file);

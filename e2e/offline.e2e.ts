@@ -6,7 +6,7 @@
  * and every record is stored in IndexedDB. The test verifies that a refresh of the
  * browser and a complete loss of the network neither lose data nor block the work.
  */
-import { expect, test } from '@playwright/test';
+import { expect, test } from './helpers/app';
 import { HPLC_DATA } from './data/hplc';
 import {
   countWhere,

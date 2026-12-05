@@ -9,7 +9,8 @@
  *   - a denominator is zero: the test is blocked with the reason instead of storing an
  *     infinite or undefined value, and it is calculated once the reading is corrected.
  */
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './helpers/app';
 import { HPLC_DATA, type TestDataset } from './data/hplc';
 import {
   countWhere,

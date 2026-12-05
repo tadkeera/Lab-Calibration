@@ -4,6 +4,15 @@ import { canonicalJson, isArrayBuffer } from '@/core/utils/canonicalJson';
 import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION, type BackupFile } from './types';
 
 /**
+ * Largest backup file the application reads (256 MB).
+ *
+ * A backup is read as one string and parsed as one object. Beyond this size the
+ * browser tab would run out of memory before the file could be checked, so the file
+ * is refused instead of being read.
+ */
+export const MAX_BACKUP_FILE_BYTES = 256 * 1024 * 1024;
+
+/**
  * Reading and writing the content of a backup file.
  *
  * Nothing in this module touches the database: it converts between stored records
@@ -27,6 +36,17 @@ export const UNIQUE_KEYS: Record<string, string[]> = {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * True when an object carries its own `__proto__` property.
+ *
+ * Only `JSON.parse` produces such an object. A property with that name is refused
+ * because code that copies it with `Object.assign` would replace the prototype of
+ * the target object.
+ */
+function hasUnsafeProperty(value: object): boolean {
+  return Object.prototype.hasOwnProperty.call(value, '__proto__');
 }
 
 /** Replaces the binary content of every attachment with its base64 text. */
@@ -83,6 +103,9 @@ export function validateBackupFile(value: unknown): BackupValidation {
   if (!isRecord(value)) {
     return { file: null, issues: ['file: the content is not a backup object'], warnings };
   }
+  if (hasUnsafeProperty(value)) {
+    issues.push('file: unsafe property "__proto__"');
+  }
   if (value.format !== BACKUP_FORMAT) {
     issues.push(`format: expected "${BACKUP_FORMAT}"`);
   }
@@ -101,6 +124,9 @@ export function validateBackupFile(value: unknown): BackupValidation {
   if (!isRecord(value.tables)) {
     issues.push('tables: missing');
   } else {
+    if (hasUnsafeProperty(value.tables)) {
+      issues.push('tables: unsafe property "__proto__"');
+    }
     for (const name of Object.keys(value.tables)) {
       if (!TABLE_NAMES.includes(name as (typeof TABLE_NAMES)[number])) {
         warnings.push(`tables.${name}: unknown store, ignored`);
@@ -120,6 +146,10 @@ export function validateBackupFile(value: unknown): BackupValidation {
       records.forEach((record, index) => {
         if (!isRecord(record)) {
           issues.push(`tables.${name}[${index}]: not a record`);
+          return;
+        }
+        if (hasUnsafeProperty(record)) {
+          issues.push(`tables.${name}[${index}]: unsafe property "__proto__"`);
           return;
         }
         const id = record[key];

@@ -212,33 +212,36 @@ describe('backup failures', () => {
     expect(await tableCounts()).toEqual(before);
   });
 
-  it('treats a "__proto__" key in a record as data and never as a prototype', async () => {
+  it('refuses a record that carries a "__proto__" key and never changes a prototype', async () => {
     const admin = await actorFor(ADMIN_ID);
     await createSessionAtStep4();
     const { json } = await backupService.exportFull(admin);
+    const before = await tableCounts();
     const file = JSON.parse(json) as Record<string, unknown>;
     const tables = file.tables as Record<string, Record<string, unknown>[]>;
     const record = tables.devices[0];
     expect(record).toBeDefined();
     if (!record) return;
     // A record that carries the key in its own properties (as JSON.parse produces).
+    // The application never writes such a record, so the file is not a backup of this
+    // application and is refused instead of being stored.
     Object.defineProperty(record, '__proto__', {
       value: { polluted: true },
       enumerable: true,
       writable: true,
       configurable: true,
     });
-    // Without a payload hash the content cannot be verified; the file stays usable.
     file.integrity = { algorithm: 'SHA-256' };
 
-    const inspection = await backupService.inspect(JSON.stringify(file), admin);
-    expect(inspection.restorable).toBe(true);
-    await backupService.restore(JSON.stringify(file), { mode: 'MERGE' }, admin);
+    await expect(backupService.inspect(JSON.stringify(file), admin)).rejects.toBeInstanceOf(
+      ValidationError,
+    );
+    await expect(
+      backupService.restore(JSON.stringify(file), { mode: 'MERGE' }, admin),
+    ).rejects.toBeInstanceOf(ValidationError);
 
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
     expect(Object.prototype).not.toHaveProperty('polluted');
-    const stored = await db.devices.get(record.id as string);
-    expect(stored).toBeDefined();
-    expect(Object.getPrototypeOf(stored)).toBe(Object.prototype);
+    expect(await tableCounts()).toEqual(before);
   });
 });

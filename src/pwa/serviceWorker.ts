@@ -32,6 +32,9 @@ type Listener = (state: ServiceWorkerState) => void;
 /** URL of the worker, relative to the page, so the application works from any sub-path. */
 export const SERVICE_WORKER_URL = './sw.js';
 
+/** Prefix of every cache name Workbox creates. */
+const CACHE_PREFIX = 'workbox-';
+
 export type UpdateCheckResult = 'UNSUPPORTED' | 'NOT_REGISTERED' | 'CHECKED' | 'FAILED';
 
 class ServiceWorkerController {
@@ -142,10 +145,27 @@ class ServiceWorkerController {
     this.setState({ registered: false, offlineReady: false, needRefresh: false });
   }
 
+  /**
+   * Scope of this application: the folder the worker is registered for.
+   *
+   * Workbox ends every cache name with the scope of the registration that created
+   * it. The scope is what tells the caches of this application apart from the caches
+   * of another application served by the same origin: every site of one account on
+   * `github.io` shares one origin, and Cache Storage is kept per origin.
+   */
+  private get scope(): string {
+    return this.registration?.scope ?? new URL('./', window.location.href).href;
+  }
+
+  /** True when a cache was created by the worker of this application. */
+  private isOwnCache(name: string): boolean {
+    return name.startsWith(CACHE_PREFIX) && name.endsWith(this.scope);
+  }
+
   /** Caches of the application shell, with the number of stored responses. */
   async listCaches(): Promise<CacheSummary[]> {
     if (typeof caches === 'undefined') return [];
-    const names = await caches.keys();
+    const names = (await caches.keys()).filter((name) => this.isOwnCache(name));
     return Promise.all(
       names.map(async (name) => {
         const cache = await caches.open(name);
@@ -154,10 +174,14 @@ class ServiceWorkerController {
     );
   }
 
-  /** Deletes every cache of the application shell. Returns the number of caches deleted. */
+  /**
+   * Deletes the caches of the application shell of this application. Caches of other
+   * applications on the same origin are left untouched. Returns the number of caches
+   * deleted.
+   */
   async clearCaches(): Promise<number> {
     if (typeof caches === 'undefined') return 0;
-    const names = await caches.keys();
+    const names = (await caches.keys()).filter((name) => this.isOwnCache(name));
     await Promise.all(names.map((name) => caches.delete(name)));
     return names.length;
   }

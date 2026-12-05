@@ -5,7 +5,8 @@
  * tables scroll inside their own container. The page itself must never scroll
  * sideways, and every step of the calibration must remain reachable by touch.
  */
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './helpers/app';
 import { HPLC_DATA } from './data/hplc';
 import {
   expectMessage,

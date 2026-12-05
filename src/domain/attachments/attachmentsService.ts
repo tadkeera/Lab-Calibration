@@ -15,6 +15,30 @@ export const MAX_ATTACHMENT_BYTES = 50 * 1024 * 1024;
 /** File types accepted as controlled source documents. */
 export const ALLOWED_ATTACHMENT_MIME_TYPES = ['application/pdf'] as const;
 
+/**
+ * The only type the application ever gives to a stored file.
+ *
+ * Every blob that is opened or downloaded is created with this type, never with a
+ * type read back from storage, so a record that was altered in the browser profile
+ * cannot turn a stored file into an HTML document of this origin.
+ */
+export const ATTACHMENT_MIME_TYPE = 'application/pdf';
+
+/** The first bytes of every PDF document: the characters `%PDF-`. */
+const PDF_SIGNATURE = [0x25, 0x50, 0x44, 0x46, 0x2d] as const;
+
+/**
+ * True when the content starts with the PDF signature.
+ *
+ * The MIME type reported by the browser comes from the file name and the operating
+ * system, so it is a first filter only; the content itself decides what is stored.
+ */
+export function hasPdfSignature(data: ArrayBuffer): boolean {
+  if (data.byteLength < PDF_SIGNATURE.length) return false;
+  const bytes = new Uint8Array(data, 0, PDF_SIGNATURE.length);
+  return PDF_SIGNATURE.every((byte, index) => bytes[index] === byte);
+}
+
 export function validateAttachmentFile(file: File): void {
   const issues: string[] = [];
   if (!(ALLOWED_ATTACHMENT_MIME_TYPES as readonly string[]).includes(file.type)) {
@@ -49,10 +73,15 @@ export interface PreparedAttachment {
 export async function prepareAttachment(file: File): Promise<PreparedAttachment> {
   validateAttachmentFile(file);
   const data = await file.arrayBuffer();
+  if (!hasPdfSignature(data)) {
+    throw new ValidationError('Invalid attachment', [
+      'file: the content is not a PDF document (the PDF signature is missing)',
+    ]);
+  }
   const sha256 = await sha256Hex(data);
   return {
     fileName: file.name,
-    mimeType: file.type,
+    mimeType: ATTACHMENT_MIME_TYPE,
     sizeBytes: file.size,
     sha256,
     data,

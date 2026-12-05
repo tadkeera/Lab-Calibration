@@ -20,7 +20,7 @@
     "test:e2e": "playwright test",
     "test:watch": "vitest",
     "validate": "npm run typecheck && npm run lint && npm run test && npm run build",
-    "docs:generate": "vite-node scripts/generate-docs.ts && prettier --write docs/03-requirements-and-ambiguity-register.md docs/04-hplc-test-catalogue.md"
+    "docs:generate": "vite-node scripts/generate-docs.ts && prettier --write docs/calibration-methods.md docs/database-schema.md docs/requirements-and-ambiguity-register.md"
   },
   "dependencies": {
     "@ant-design/icons": "^5.6.1",

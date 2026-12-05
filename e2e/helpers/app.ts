@@ -5,8 +5,102 @@
  * The only direct access to the browser storage is `readStore`, which is used to
  * verify what was actually persisted in IndexedDB.
  */
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, test as base, type Locator, type Page } from '@playwright/test';
 import type { FieldValue, TestCode, TestDataset } from '../data/hplc';
+
+export { expect };
+
+/** What a test knows about the Content Security Policy of the pages it opened. */
+export interface PolicyState {
+  /** Every violation the browser reported, in every page of the test. */
+  violations: string[];
+  /** Set to `true` by a test that provokes violations on purpose. */
+  expected: boolean;
+}
+
+/**
+ * The `test` every end-to-end file uses.
+ *
+ * Two properties are checked after each test, whatever the test itself asserts:
+ *
+ * - **Content Security Policy.** The production build carries a policy. Every
+ *   violation the browser reports — in the console or through the
+ *   `securitypolicyviolation` event, in any page of the test — fails the test,
+ *   unless the test announced them with `policy.expected = true`.
+ * - **No request leaves the workstation.** The application is offline-first and has
+ *   no backend: every request must go to the origin of the application or to a
+ *   `data:` or `blob:` URL created in the page.
+ */
+/** Every request the pages of a test made. */
+export interface RequestLog {
+  urls: string[];
+  /** Set to `true` by a test that provokes a request to another origin on purpose. */
+  allowExternal: boolean;
+}
+
+export const test = base.extend<{ policy: PolicyState; requests: RequestLog }>({
+  policy: [
+    async ({ context }, use) => {
+      const state: PolicyState = { violations: [], expected: false };
+      await context.addInitScript(() => {
+        const reported: string[] = [];
+        (window as unknown as { __policyViolations?: string[] }).__policyViolations = reported;
+        document.addEventListener('securitypolicyviolation', (event) => {
+          reported.push(`${event.violatedDirective}: ${event.blockedURI || 'inline'}`);
+        });
+      });
+      const watch = (page: Page): void => {
+        page.on('console', (message) => {
+          if (/Content Security Policy/i.test(message.text())) {
+            state.violations.push(message.text());
+          }
+        });
+      };
+      for (const page of context.pages()) watch(page);
+      context.on('page', watch);
+
+      await use(state);
+
+      for (const page of context.pages()) {
+        if (page.isClosed()) continue;
+        const reported = await page
+          .evaluate(
+            () => (window as unknown as { __policyViolations?: string[] }).__policyViolations ?? [],
+          )
+          .catch(() => [] as string[]);
+        state.violations.push(...reported);
+      }
+      if (!state.expected) {
+        expect(state.violations, 'Content Security Policy violations').toEqual([]);
+      }
+    },
+    { auto: true },
+  ],
+
+  requests: [
+    async ({ context, baseURL }, use) => {
+      const log: RequestLog = { urls: [], allowExternal: false };
+      const watch = (page: Page): void => {
+        page.on('request', (request) => log.urls.push(request.url()));
+      };
+      for (const page of context.pages()) watch(page);
+      context.on('page', watch);
+
+      await use(log);
+
+      if (log.allowExternal) return;
+      const origin = new URL(baseURL ?? 'http://localhost').origin;
+      const external = log.urls.filter((url) => {
+        if (url.startsWith('data:') || url.startsWith('blob:') || url === 'about:blank') {
+          return false;
+        }
+        return !url.startsWith(origin);
+      });
+      expect(external, 'requests to another origin').toEqual([]);
+    },
+    { auto: true },
+  ],
+});
 
 export const DB_NAME = 'SBDMA-LabCalibration';
 
@@ -16,6 +110,38 @@ export const ADMIN = 'System Administrator (local profile)';
 
 function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Waits for the opening animations of dialogs and drawers to finish, so that the
+ * colours are final and the component has moved the keyboard focus into the dialog
+ * before a key is pressed. A running spinner ends the wait after two seconds.
+ *
+ * An animation can start one frame after its element appears, so one empty sample is
+ * not enough: the wait ends after two consecutive frames without a running animation.
+ */
+export async function settle(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const deadline = performance.now() + 2000;
+    const running = (): Animation[] =>
+      document.getAnimations().filter((animation) => animation.playState === 'running');
+    const frame = (): Promise<void> =>
+      new Promise((resolve) => requestAnimationFrame(() => resolve()));
+    let quietFrames = 0;
+    while (performance.now() < deadline && quietFrames < 2) {
+      const animations = running();
+      if (animations.length === 0) {
+        quietFrames += 1;
+        await frame();
+        continue;
+      }
+      quietFrames = 0;
+      await Promise.race([
+        Promise.all(animations.map((animation) => animation.finished.catch(() => undefined))),
+        new Promise((resolve) => setTimeout(resolve, 400)),
+      ]);
+    }
+  });
 }
 
 /** Opens the application at a route (hash routing) and waits until it is ready. */

@@ -6,13 +6,15 @@
  * the data-entry form open, with the results, and with the main dialogs open.
  */
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './helpers/app';
 import { HPLC_DATA } from './data/hplc';
 import {
   fillTest,
   navigate,
   openApp,
   selectTest,
+  settle,
   startSession,
   switchProfile,
   ADMIN,
@@ -20,21 +22,6 @@ import {
 } from './helpers/app';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-
-/**
- * Waits for the opening animations of dialogs and drawers to finish, so that the
- * colours axe-core reads are the final ones. A running spinner ends the wait.
- */
-async function settle(page: Page): Promise<void> {
-  await page.evaluate(() =>
-    Promise.race([
-      Promise.all(
-        document.getAnimations().map((animation) => animation.finished.catch(() => undefined)),
-      ),
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ]),
-  );
-}
 
 async function expectAccessible(page: Page): Promise<void> {
   await settle(page);

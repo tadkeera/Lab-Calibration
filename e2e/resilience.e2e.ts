@@ -7,7 +7,8 @@
  *     or that comes from a newer database schema must never be restored.
  */
 import fs from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
+import { expect, test } from './helpers/app';
 import { HPLC_DATA } from './data/hplc';
 import {
   ADMIN,
