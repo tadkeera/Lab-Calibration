@@ -1279,7 +1279,8 @@
       "printUnavailable": "Printing is not available in this browser"
     },
     "notices": {
-      "pdfImage": "The PDF is an exact image of the document pages; its text is not selectable."
+      "pdfImage": "The PDF is an exact image of the document pages; its text is not selectable.",
+      "previewHint": "If the preview stays empty, this browser does not display PDF files inside a page. Use Download PDF."
     },
     "exports": {
       "title": "Data exports of this calibration",

@@ -517,11 +517,16 @@ function ReportWorkspace({ sessionId, kind, onBack }: WorkspaceProps) {
         destroyOnHidden
       >
         {previewUrl ? (
-          <iframe
-            src={previewUrl}
-            title={meta ? `${meta.title} ${meta.number}` : 'PDF'}
-            style={{ width: '100%', height: '100%', border: 0 }}
-          />
+          <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+            <iframe
+              src={previewUrl}
+              title={meta ? `${meta.title} ${meta.number}` : 'PDF'}
+              style={{ flex: 1, minHeight: 0, width: '100%', border: 0 }}
+            />
+            <Text type="secondary" style={{ padding: '6px 16px', fontSize: 12 }}>
+              {t('reports.notices.previewHint')}
+            </Text>
+          </div>
         ) : null}
       </Modal>
     </>

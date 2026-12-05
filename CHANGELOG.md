@@ -29,7 +29,8 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **PDF export, preview and printing.** The pages are paginated from measured blocks, so a table
   that does not fit continues on the next page with its header repeated. The PDF export
   rasterises each page with `modern-screenshot` into `jsPDF`, with progress and cancellation; a
-  preview opens the file in the page and printing uses the print stylesheet.
+  preview opens the file in the page (with a note for the browsers that do not display a PDF
+  inside a page) and printing uses the print stylesheet.
 - **Workflow step 11.** The first certificate of a calibration completes step 11 (certificate
   generation) with the profile that generated it. Every report and certificate generation is
   recorded in the audit trail (`GENERATE_REPORT`) with kind, format, document number, session
