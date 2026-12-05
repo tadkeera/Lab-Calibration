@@ -44,6 +44,7 @@ import { identityService } from '@/domain/identity/identityService';
 import type { Role, RoleCode, User, UserInput } from '@/domain/identity/types';
 import { listMigrations } from '@/domain/migrations/migrationsService';
 import { APPROVAL_PERMISSIONS } from '@/domain/shared/permissions';
+import { OfflineCacheTab } from './OfflineCacheTab';
 import { hasPermission } from '@/domain/shared/requirePermission';
 import { pickText } from '@/domain/shared/localized';
 import { toErrorMessage } from '@/domain/shared/errors';
@@ -467,6 +468,11 @@ export function SettingsPage() {
             },
             { key: 'users', label: t('settings.tabs.users'), children: <UsersTab /> },
             { key: 'storage', label: t('settings.tabs.storage'), children: <StorageTab /> },
+            {
+              key: 'offline',
+              label: t('settings.tabs.offline'),
+              children: <OfflineCacheTab />,
+            },
             { key: 'about', label: t('settings.tabs.about'), children: <AboutTab /> },
           ]}
         />

@@ -26,6 +26,50 @@ function axisName(label: string, unit: string): string {
   return unit ? `${label} (${unit})` : label;
 }
 
+/**
+ * Explicit range for an axis whose values are all (numerically) equal, for example a
+ * residual plot whose residuals are all zero. Such an axis has no usable extent and
+ * the charting library refuses to draw it; a symmetric range around the value is
+ * used instead. This is a display range only: the plotted values are not changed.
+ * `null` is returned for an axis with a normal spread, which keeps the automatic
+ * scaling of the charting library.
+ */
+function flatAxisRange(spec: GraphSpec, axis: 'x' | 'y'): { min: number; max: number } | null {
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  let categorical = false;
+  const add = (value: number | string): void => {
+    if (typeof value !== 'number') {
+      // A categorical axis is scaled by the charting library itself.
+      categorical = true;
+      return;
+    }
+    if (!Number.isFinite(value)) return;
+    if (value < min) min = value;
+    if (value > max) max = value;
+  };
+  for (const series of spec.series) {
+    for (const point of series.points) add(point[axis]);
+  }
+  for (const line of spec.referenceLines) {
+    if (line.axis === axis) add(line.value);
+  }
+  for (const band of spec.bands) {
+    if (band.axis === axis) {
+      add(band.from);
+      add(band.to);
+    }
+  }
+  for (const annotation of spec.annotations) add(annotation[axis]);
+
+  if (categorical || !Number.isFinite(min) || !Number.isFinite(max)) return null;
+  const magnitude = Math.max(Math.abs(min), Math.abs(max));
+  if (max - min > 1e-12 * Math.max(1, magnitude)) return null;
+  const centre = (min + max) / 2;
+  const padding = Math.max(Math.abs(centre) * 0.1, 1);
+  return { min: centre - padding, max: centre + padding };
+}
+
 function seriesColor(series: GraphSeries, dataIndex: number, dark: boolean): string {
   if (series.tone && series.tone !== 'data') {
     return TONE_COLORS[series.tone][dark ? 'dark' : 'light'];
@@ -124,6 +168,9 @@ export function toEChartsOption(
     });
   }
 
+  const xRange = flatAxisRange(spec, 'x');
+  const yRange = flatAxisRange(spec, 'y');
+
   return {
     animation: false,
     grid: { left: 12, right: 24, top: compact ? 12 : 36, bottom: 12, containLabel: true },
@@ -139,6 +186,7 @@ export function toEChartsOption(
     },
     xAxis: {
       type: 'value',
+      ...xRange,
       name: compact ? '' : axisName(pickText(spec.xAxis.label, lang), spec.xAxis.unit),
       nameLocation: 'middle',
       nameGap: 30,
@@ -149,6 +197,7 @@ export function toEChartsOption(
     },
     yAxis: {
       type: 'value',
+      ...yRange,
       name: compact ? '' : axisName(pickText(spec.yAxis.label, lang), spec.yAxis.unit),
       nameLocation: 'middle',
       nameGap: 48,

@@ -731,6 +731,13 @@
       "IN_PROGRESS": "In progress",
       "CALCULATED": "Calculated",
       "REVIEWED": "Reviewed"
+    },
+    "step11": {
+      "rule": "A certificate is issued from the approved, locked calibration record. Issuing the first certificate completes this step.",
+      "complete": "The certificate was issued on {{date}} by {{name}}.",
+      "notEligible": "The calibration is not approved or carries no official decision, so no certificate can be issued. A report can be produced once the calculation has been run.",
+      "openCertificate": "Open the certificate",
+      "openReport": "Open the report"
     }
   },
   "dataEntry": {
@@ -1058,7 +1065,8 @@
       "organization": "Organization",
       "users": "Users & roles",
       "storage": "Storage",
-      "about": "About"
+      "about": "About",
+      "offline": "Offline & cache"
     },
     "general": {
       "note": "Language and theme are device preferences stored in this browser. Laboratory data is never affected by them."
@@ -1101,6 +1109,282 @@
       "disclaimer": "This application does not claim compliance with 21 CFR Part 11 or ISO/IEC 17025. Browser-based approval is not a legally binding electronic signature, and browser-only audit logs are not server-protected records.",
       "deliveryTitle": "Progressive delivery",
       "delivery": "The system is delivered in six stages. Modules that belong to a later stage are labelled with their stage number in the navigation."
+    },
+    "offline": {
+      "dataNotice": "These actions only affect the application files cached for offline use. Laboratory data stored in the database are not affected.",
+      "worker": {
+        "label": "Service worker",
+        "registered": "Registered",
+        "unregistered": "Not registered",
+        "unsupported": "Not supported by this browser",
+        "development": "Not registered in development mode"
+      },
+      "copy": {
+        "label": "Offline copy",
+        "ready": "Ready",
+        "notReady": "Not cached yet"
+      },
+      "update": {
+        "label": "Update",
+        "waiting": "A new version is waiting",
+        "none": "Up to date"
+      },
+      "actions": {
+        "check": "Check for updates",
+        "rebuild": "Rebuild the offline copy",
+        "clear": "Delete the offline cache"
+      },
+      "upToDate": "The application is up to date.",
+      "updateFound": "A new version was downloaded and is waiting for confirmation.",
+      "checkUnavailable": "The update check could not be performed.",
+      "rebuild": {
+        "title": "Rebuild the offline copy?",
+        "description": "The cached application files are deleted and downloaded again. Laboratory data are not affected.",
+        "ok": "Rebuild",
+        "done": "The offline copy was rebuilt."
+      },
+      "clear": {
+        "title": "Delete the offline cache?",
+        "description": "The cached application files are deleted. The application downloads them again the next time it is opened with a network connection. Laboratory data are not affected.",
+        "ok": "Delete",
+        "done": "Offline cache deleted ({{total}})."
+      },
+      "caches": {
+        "title": "Cached application files",
+        "description": "Caches created by the service worker for offline use.",
+        "name": "Cache",
+        "entries": "Files",
+        "empty": "No offline cache is stored."
+      }
+    }
+  },
+  "backup": {
+    "subtitle": "Export the complete local database as one file, and restore it on this workstation.",
+    "permission": "Backup and restore require the System Administrator profile.",
+    "export": {
+      "title": "Backup",
+      "description": "The backup contains every record stored in this browser: instruments, calibration sessions, raw readings, calculated results, graphs, approval history, acceptance criteria, attachments and the audit trail. A SHA-256 hash of the content is written in the file.",
+      "notes": "Notes",
+      "notesPlaceholder": "Optional note, e.g. the reason of the backup",
+      "action": "Export backup",
+      "success": "Backup exported",
+      "failed": "The backup could not be exported",
+      "empty": "No backup has been exported from this workstation yet.",
+      "columns": {
+        "fileName": "File",
+        "createdAt": "Exported",
+        "createdBy": "By",
+        "size": "Size",
+        "schemaVersion": "Schema",
+        "hash": "SHA-256",
+        "notes": "Notes"
+      }
+    },
+    "restore": {
+      "title": "Restore",
+      "description": "Select a backup file. The file is checked before anything is written: format, integrity hash, schema version and the records that already exist.",
+      "select": "Select a backup file (.json)",
+      "invalid": "The file cannot be used",
+      "integrityLabel": "Integrity",
+      "integrity": {
+        "VERIFIED": "Verified",
+        "MISMATCH": "Hash mismatch",
+        "NOT_AVAILABLE": "Not available"
+      },
+      "schemaLabel": "Schema compatibility",
+      "schema": {
+        "CURRENT": "Current",
+        "OLDER": "Older than the application",
+        "NEWER": "Newer than the application"
+      },
+      "exportedAt": "Exported",
+      "exportedBy": "Exported by",
+      "appVersion": "Application version",
+      "records": "Records",
+      "attachments": "Attachments",
+      "sessions": "Calibration sessions",
+      "issues": "Problems that prevent the restore",
+      "warnings": "Points to read before restoring",
+      "modeLabel": "Restore mode",
+      "mode": {
+        "MERGE": "Merge",
+        "REPLACE": "Replace"
+      },
+      "mergeHelp": "Merge adds the records that are missing. A record that already exists is never overwritten, and a record whose unique identifier is already used is skipped.",
+      "replaceHelp": "Replace deletes every record of this workstation and writes the content of the backup file.",
+      "replaceWarning": "Replace is destructive: the data currently stored in this browser are deleted first. Export a backup of the current data before continuing.",
+      "confirmation": "Type {{word}} to confirm",
+      "action": "Restore (merge)",
+      "actionReplace": "Restore (replace)",
+      "success": "Backup restored",
+      "failed": "The backup could not be restored",
+      "result": "{{written}} records written, {{skipped}} skipped",
+      "columns": {
+        "table": "Store",
+        "inBackup": "In backup",
+        "existing": "Existing",
+        "newRecords": "New",
+        "duplicates": "Duplicates",
+        "changed": "Changed",
+        "uniqueConflicts": "Identifier conflicts",
+        "written": "Written",
+        "skipped": "Skipped"
+      }
+    },
+    "attachments": {
+      "title": "Attachment export",
+      "description": "Files stored inside the database (PDF files of the reference documents). Each file is exported on its own; all of them are part of the full backup.",
+      "action": "Export file",
+      "empty": "No file is attached."
+    },
+    "safety": {
+      "title": "Data safety",
+      "storage": "All data are stored locally in this browser only. Clearing the browser storage (site data) deletes the local database permanently unless a backup exists. Keep an up-to-date backup in a safe place.",
+      "encryption": "The backup file is not encrypted: anyone who has the file can read its content. Store it in a safe place."
+    }
+  },
+  "reports": {
+    "subtitle": "Calibration reports and calibration certificates generated from the stored calibration record.",
+    "permission": "Generating a document requires the Calibration Engineer, Calibration Department Manager or System Administrator profile.",
+    "list": {
+      "reportNumber": "Report number",
+      "certificateNumber": "Certificate number",
+      "noCertificate": "Not available",
+      "openReport": "Report",
+      "openCertificate": "Certificate",
+      "certificateRule": "A certificate is issued only for an approved calibration that carries an official decision. A provisional result never produces a certificate.",
+      "empty": "No calibration has been calculated yet."
+    },
+    "workspace": {
+      "subtitle": "The document is built from the stored record only.",
+      "back": "Back to the list",
+      "loading": "Loading the calibration record…",
+      "loadFailed": "The calibration record could not be loaded",
+      "certificateNotAllowed": "A certificate can only be issued for an approved calibration with an official decision.",
+      "reportNotAllowed": "The calibration has not been calculated yet.",
+      "pages": "Pages: {{total}}",
+      "progress": "Page {{page}} of {{total}}"
+    },
+    "actions": {
+      "preview": "PREVIEW PDF",
+      "download": "DOWNLOAD PDF",
+      "printCertificate": "PRINT CERTIFICATE",
+      "printReport": "PRINT REPORT"
+    },
+    "messages": {
+      "auditFailed": "The generation could not be recorded in the audit trail",
+      "pdfFailed": "The PDF could not be produced",
+      "downloaded": "File saved: {{file}}",
+      "printUnavailable": "Printing is not available in this browser"
+    },
+    "notices": {
+      "pdfImage": "The PDF is an exact image of the document pages; its text is not selectable."
+    },
+    "exports": {
+      "title": "Data exports of this calibration",
+      "description": "Plain CSV and JSON files of the raw readings, the calculated results, the graph data and the approval history. Numbers are written as stored. These files are not backups.",
+      "readings": "Raw readings (CSV)",
+      "results": "Calculated results (CSV)",
+      "graphs": "Graphs (JSON)",
+      "history": "Approval history (CSV)",
+      "success": "File saved: {{file}}",
+      "unavailable": "The browser did not allow the file to be saved",
+      "failed": "The export failed"
+    },
+    "document": {
+      "reportTitle": "CALIBRATION REPORT",
+      "certificateTitle": "CALIBRATION CERTIFICATE",
+      "revision": "Rev. {{revision}}",
+      "page": "Page {{page}} of {{total}}",
+      "continued": "continued",
+      "columns": {
+        "formula": "Formula",
+        "size": "Size",
+        "hash": "SHA-256",
+        "qr": "QR code"
+      },
+      "fields": {
+        "session": "Calibration session",
+        "methodVersion": "Method version and status",
+        "readings": "Raw readings recorded",
+        "executedBy": "Executed by",
+        "executedAt": "Executed at",
+        "outcome": "Evaluation outcome",
+        "number": "Document number",
+        "generatedAt": "Generated at",
+        "generatedBy": "Generated by",
+        "digest": "Record digest (SHA-256)"
+      },
+      "notices": {
+        "superseded": "This calibration has been superseded by a newer approved calibration.",
+        "rejected": "This calibration was rejected; the document records the decision and its reason.",
+        "provisional": "The result is provisional: it has not been approved and is not an official calibration decision.",
+        "dueNotConfigured": "Not configured",
+        "noReferenceEquipment": "No reference equipment is recorded for this calibration.",
+        "notCalculated": "This test has not been calculated; no result is reported for it.",
+        "signature": "The names and dates are copied from the calibration record. An approval recorded with a local profile is not a legally binding electronic signature.",
+        "qr": "QR code: document number, session, revision and the first characters of the record digest. It does not link to an online verification service."
+      },
+      "sections": {
+        "identification": "1. Instrument and calibration identification",
+        "overall": "2. Overall calibration result",
+        "summary": "Summary of the nine tests",
+        "tests": "3. Test results and raw data",
+        "submission": "4. Technical remarks, deviations and submission",
+        "review": "5. Technical review",
+        "decision": "6. Approval decision",
+        "history": "7. Approval history",
+        "attachments": "8. Attachments",
+        "control": "9. Document control",
+        "signatures": "10. Signature fields"
+      },
+      "tables": {
+        "equipment": "Reference equipment used",
+        "inputs": "Test inputs",
+        "readings": "Raw readings",
+        "results": "Calculated results",
+        "criteria": "Acceptance criteria applied",
+        "attachments": "Files attached to the calibration"
+      },
+      "categories": {
+        "MEASUREMENT": "Measurements",
+        "STATISTIC": "Statistics",
+        "REGRESSION": "Regression",
+        "RESIDUAL": "Residuals"
+      },
+      "signatures": {
+        "executedBy": "Executed by",
+        "reviewedBy": "Reviewed by",
+        "approvedBy": "Approved by"
+      }
+    }
+  },
+  "status": {
+    "connection": "Connection",
+    "online": "ONLINE",
+    "offline": "OFFLINE",
+    "storage": "Storage",
+    "dataSavedLocally": "DATA SAVED LOCALLY",
+    "sync": "SYNC STATUS",
+    "syncValue": "Local only — no synchronization",
+    "syncValueShort": "Local only",
+    "syncHint": "This version has no server: nothing is uploaded or synchronized. Export a backup to move data to another workstation."
+  },
+  "pwa": {
+    "update": {
+      "available": "A new version of the application is available.",
+      "hint": "Update now to load the new version. Data already saved in this browser is not affected; entries that are not saved yet on the current page are lost.",
+      "action": "Update now",
+      "later": "Later"
+    },
+    "install": {
+      "message": "Install the application on this device to open it without a network connection.",
+      "action": "Install",
+      "later": "Not now"
+    },
+    "offlineReady": "The application is ready to work offline.",
+    "offline": {
+      "banner": "No network connection. The application keeps working: every entry is saved locally in this browser."
     }
   }
 }

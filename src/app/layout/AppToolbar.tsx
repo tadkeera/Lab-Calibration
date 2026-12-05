@@ -1,4 +1,4 @@
-import { Avatar, Button, Dropdown, Segmented, Tooltip, type MenuProps } from 'antd';
+import { Avatar, Button, Dropdown, Popover, Segmented, Space, Tag, Typography, type MenuProps } from 'antd';
 import {
   CheckOutlined,
   DesktopOutlined,
@@ -86,6 +86,36 @@ function ProfileMenu() {
   );
 }
 
+const { Text } = Typography;
+
+/**
+ * Connection, storage and synchronization state.
+ *
+ * The application has no server in this version: "sync status" therefore always
+ * reports local storage only. It never claims that data are synchronized.
+ */
+function StatusDetails() {
+  const { t } = useTranslation();
+  const online = useOnlineStatus();
+  return (
+    <Space direction="vertical" size={6} style={{ maxWidth: 340 }}>
+      <div>
+        <Text type="secondary">{t('status.connection')}: </Text>
+        <Tag color={online ? 'green' : 'orange'}>{online ? t('status.online') : t('status.offline')}</Tag>
+      </div>
+      <div>
+        <Text type="secondary">{t('status.storage')}: </Text>
+        <Tag>{t('status.dataSavedLocally')}</Tag>
+      </div>
+      <div>
+        <Text type="secondary">{t('status.sync')}: </Text>
+        <Tag>{t('status.syncValue')}</Tag>
+      </div>
+      <Text type="secondary">{t('status.syncHint')}</Text>
+    </Space>
+  );
+}
+
 export interface AppToolbarProps {
   onToggleNavigation: () => void;
 }
@@ -113,16 +143,24 @@ export function AppToolbar({ onToggleNavigation }: AppToolbarProps) {
       </div>
 
       <div className={styles.end}>
-        <Tooltip title={t('app.connectivityHint')}>
-          <span className={styles.connectivity} data-online={online} data-testid="connectivity">
+        <Popover content={<StatusDetails />} trigger={['hover', 'click']} placement="bottomRight">
+          <span
+            className={styles.connectivity}
+            data-online={online}
+            data-testid="connectivity"
+            tabIndex={0}
+            role="status"
+          >
             <span className={styles.dot} aria-hidden="true" />
-            <span>{online ? t('common.online') : t('common.offline')}</span>
+            <span>{online ? t('status.online') : t('status.offline')}</span>
             <span className={styles.connectivityExtra}>
               <span className={styles.divider}>·</span>
-              {t('common.dataSavedLocally')}
+              {t('status.dataSavedLocally')}
+              <span className={styles.divider}>·</span>
+              {t('status.sync')}: {t('status.syncValueShort')}
             </span>
           </span>
-        </Tooltip>
+        </Popover>
 
         <Segmented
           className={styles.switcher}

@@ -1,0 +1,381 @@
+/*
+ * Calibration report and certificate sheets.
+ *
+ * Everything is expressed in points and millimetres so that the screen preview, the
+ * print output and the PDF share one layout. Colours are fixed (paper is white).
+ */
+
+.rpt-viewport {
+  position: relative;
+  width: 100%;
+}
+
+.rpt-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.rpt-sheets {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rpt-page {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #ffffff;
+  color: #0e1424;
+  box-shadow:
+    0 1px 2px rgba(14, 20, 36, 0.18),
+    0 8px 24px rgba(14, 20, 36, 0.14);
+  font-size: 9pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.rpt-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+
+.rpt-block {
+  break-inside: avoid;
+}
+
+/* ---------- Running header and footer ---------- */
+
+.rpt-running-header,
+.rpt-footer {
+  position: absolute;
+  inset-inline: 16mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 7.5pt;
+  color: #5a667d;
+}
+
+.rpt-running-header {
+  top: 14mm;
+  height: 9mm;
+  align-items: flex-end;
+  padding-bottom: 2mm;
+  border-bottom: 1px solid #c9d0db;
+}
+
+.rpt-footer {
+  bottom: 14mm;
+  height: 9mm;
+  border-top: 1px solid #c9d0db;
+}
+
+/* ---------- Title ---------- */
+
+.rpt-title {
+  margin: 2mm 0 1mm;
+  text-align: center;
+}
+
+.rpt-title h1 {
+  margin: 0;
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0e2a47;
+}
+
+.rpt-title p {
+  margin: 1mm 0 0;
+  font-size: 9.5pt;
+  color: #5a667d;
+}
+
+/* ---------- Headings ---------- */
+
+.rpt-heading {
+  margin: 0;
+  font-weight: 700;
+  color: #0e2a47;
+}
+
+.rpt-heading-1 {
+  padding-bottom: 1mm;
+  border-bottom: 1.5px solid #2f6f6b;
+  font-size: 11pt;
+}
+
+.rpt-heading-2 {
+  font-size: 10.5pt;
+}
+
+.rpt-heading-3 {
+  font-size: 9.5pt;
+}
+
+/* ---------- Text ---------- */
+
+.rpt-paragraph {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.rpt-paragraph.is-muted {
+  color: #5a667d;
+}
+
+.rpt-paragraph.is-notice {
+  padding: 1.6mm 2.2mm;
+  border-inline-start: 1mm solid #c9a227;
+  background: #fdf6e3;
+  font-weight: 600;
+}
+
+/* ---------- Decision ---------- */
+
+.rpt-decision {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 4mm;
+  padding: 2.2mm 3mm;
+  border: 1.5px solid #5a667d;
+  border-radius: 1mm;
+}
+
+.rpt-decision-label {
+  font-size: 8.5pt;
+  color: #5a667d;
+}
+
+.rpt-decision-value {
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+.rpt-decision-note {
+  grid-column: 1 / -1;
+  font-size: 8pt;
+  color: #5a667d;
+}
+
+.rpt-decision.is-pass {
+  border-color: #1f6f3d;
+  background: #eef8f1;
+}
+
+.rpt-decision.is-pass .rpt-decision-value {
+  color: #1f6f3d;
+}
+
+.rpt-decision.is-fail {
+  border-color: #b3261e;
+  background: #fdf0ef;
+}
+
+.rpt-decision.is-fail .rpt-decision-value {
+  color: #b3261e;
+}
+
+.rpt-decision.is-pending {
+  border-color: #8a5a00;
+  background: #fdf6e3;
+}
+
+.rpt-decision.is-pending .rpt-decision-value {
+  color: #8a5a00;
+}
+
+/* ---------- Key / value list ---------- */
+
+.rpt-kv {
+  margin: 0;
+  border-top: 1px solid #dfe4ec;
+}
+
+.rpt-kv-row {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  column-gap: 3mm;
+  padding: 1.1mm 0;
+  border-bottom: 1px solid #dfe4ec;
+}
+
+.rpt-kv dt {
+  color: #5a667d;
+}
+
+.rpt-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tables ---------- */
+
+.rpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.8pt;
+}
+
+.rpt-table caption {
+  padding-bottom: 1mm;
+  caption-side: top;
+  text-align: start;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #0e2a47;
+}
+
+.rpt-table th,
+.rpt-table td {
+  padding: 1mm 1.4mm;
+  border: 1px solid #c9d0db;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.rpt-table th {
+  background: #eef1f6;
+  font-weight: 700;
+  text-align: start;
+}
+
+.rpt-table tr {
+  break-inside: avoid;
+}
+
+.rpt-table .is-end {
+  text-align: end;
+}
+
+.rpt-table .is-center {
+  text-align: center;
+}
+
+/* ---------- Figures ---------- */
+
+.rpt-figure {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1.5mm;
+  border: 1px solid #c9d0db;
+}
+
+.rpt-figure img {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+
+.rpt-figure-missing {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #c9d0db;
+  color: #5a667d;
+  font-size: 8pt;
+}
+
+.rpt-figure figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4mm;
+  padding-top: 1mm;
+  font-size: 7.2pt;
+  color: #5a667d;
+}
+
+.rpt-figure figcaption strong {
+  color: #0e2a47;
+}
+
+/* ---------- Signature fields ---------- */
+
+.rpt-signatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8mm;
+  margin-top: 12mm;
+}
+
+.rpt-signature-label {
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #0e2a47;
+}
+
+.rpt-signature-line {
+  height: 16mm;
+  border-bottom: 1px solid #0e1424;
+}
+
+.rpt-signature-name {
+  padding-top: 1mm;
+  font-size: 9pt;
+  overflow-wrap: anywhere;
+}
+
+.rpt-signature-date {
+  font-size: 8pt;
+  color: #5a667d;
+}
+
+/* ---------- Measuring layer ---------- */
+
+.rpt-measure {
+  position: absolute;
+  top: 0;
+  inset-inline-start: -100000px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Print ---------- */
+
+.rpt-print-root {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body.sbdma-report-print > *:not(.rpt-print-root) {
+    display: none !important;
+  }
+
+  body.sbdma-report-print .rpt-print-root {
+    display: block;
+  }
+
+  .rpt-print-root .rpt-sheets {
+    display: block;
+    width: auto;
+    transform: none !important;
+  }
+
+  .rpt-print-root .rpt-page {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .rpt-print-root .rpt-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

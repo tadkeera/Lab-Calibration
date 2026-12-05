@@ -14,3 +14,9 @@ export async function sha256Hex(buffer: ArrayBuffer): Promise<string | null> {
   const digest = await crypto.subtle.digest('SHA-256', new Uint8Array(buffer));
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
+
+/** SHA-256 digest of the UTF-8 bytes of a string, or `null` when unavailable. */
+export async function sha256HexOfText(text: string): Promise<string | null> {
+  const bytes = new TextEncoder().encode(text);
+  return sha256Hex(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+}

@@ -1,33 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert } from 'antd';
-import { BarChart, LineChart, ScatterChart } from 'echarts/charts';
-import {
-  GridComponent,
-  LegendComponent,
-  MarkAreaComponent,
-  MarkLineComponent,
-  TooltipComponent,
-} from 'echarts/components';
-import * as echarts from 'echarts/core';
-import { CanvasRenderer } from 'echarts/renderers';
 import { useTranslation } from 'react-i18next';
 import { useAppPreferences } from '@/app/providers/AppPreferencesProvider';
 import { useLanguage } from '@/core/i18n/useLanguage';
 import type { GraphSpec } from '@/domain/calibration/engine/types';
 import { pickText } from '@/domain/shared/localized';
+import { echarts } from './echartsSetup';
 import { toEChartsOption } from './graphOptions';
-
-echarts.use([
-  LineChart,
-  ScatterChart,
-  BarChart,
-  GridComponent,
-  TooltipComponent,
-  LegendComponent,
-  MarkLineComponent,
-  MarkAreaComponent,
-  CanvasRenderer,
-]);
 
 export interface CalibrationChartProps {
   spec: GraphSpec;

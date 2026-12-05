@@ -1,7 +1,8 @@
 import type { Language } from '@/core/config/app';
 import { formatNumber } from '@/core/utils/format';
 import type { CalculatedResult } from '@/domain/calibration/types';
-import type { ComparisonOperator, CriterionSnapshot } from '@/domain/criteria/types';
+import { limitText } from '@/domain/criteria/limitText';
+import type { CriterionSnapshot } from '@/domain/criteria/types';
 
 /**
  * Presentation helpers for calculated results.
@@ -10,24 +11,8 @@ import type { ComparisonOperator, CriterionSnapshot } from '@/domain/criteria/ty
  * acceptance limit are never affected by these functions.
  */
 
-const SYMBOLS: Record<Exclude<ComparisonOperator, 'BETWEEN'>, string> = {
-  LTE: '≤',
-  GTE: '≥',
-  LT: '<',
-  GT: '>',
-};
-
-/** Text of the acceptance limit stored in a criterion snapshot. */
 export function limitLabel(snapshot: CriterionSnapshot | null, lang: Language): string {
-  if (!snapshot) return '—';
-  if (snapshot.operator === null) {
-    return lang === 'ar' ? 'غير مُهيأ' : 'Not configured';
-  }
-  const unit = snapshot.unit ? ` ${snapshot.unit}` : '';
-  if (snapshot.operator === 'BETWEEN') {
-    return `${snapshot.limitMin} – ${snapshot.limitMax}${unit}`;
-  }
-  return `${SYMBOLS[snapshot.operator]} ${snapshot.limitValue}${unit}`;
+  return limitText(snapshot, lang);
 }
 
 /** Numeric value with its unit; small magnitudes keep more decimals. */

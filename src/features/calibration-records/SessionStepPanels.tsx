@@ -3,7 +3,6 @@ import {
   Alert,
   App,
   Button,
-  Card,
   Descriptions,
   Form,
   Input,
@@ -14,14 +13,14 @@ import {
   Typography,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { CheckOutlined } from '@ant-design/icons';
+import { CheckOutlined, FilePdfOutlined, SafetyCertificateOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useLocalUser } from '@/app/providers/LocalUserProvider';
 import { CompatibilityStatusTag, MethodStatusTag } from '@/components/status/DomainTags';
 import { useLanguage } from '@/core/i18n/useLanguage';
 import { todayIsoDate } from '@/core/services/clock';
-import { formatDate } from '@/core/utils/format';
+import { formatDate, formatDateTime } from '@/core/utils/format';
 import { sessionsService } from '@/domain/calibration/sessionsService';
 import { getTestDefinition } from '@/domain/calibration/testDefinitions';
 import {
@@ -29,7 +28,8 @@ import {
   type CalibrationSession,
   type CalibrationTestRecord,
 } from '@/domain/calibration/types';
-import { getWorkflowStep } from '@/domain/calibration/workflow';
+import { CERTIFICATE_STEP } from '@/domain/reports/reportService';
+import { canGenerateCertificate, canGenerateReport } from '@/domain/reports/types';
 import type { AcceptanceCriterion } from '@/domain/criteria/types';
 import type { Device } from '@/domain/devices/types';
 import type { CalibrationMethod } from '@/domain/methods/types';
@@ -358,25 +358,56 @@ export function TestSelectionPanel({ session, tests, criteriaByTest }: StepPanel
   );
 }
 
-/** Steps that belong to a later delivery stage. */
-export function ScheduledStepPanel({ step }: { step: number }) {
+/**
+ * Step 11 — certificate generation.
+ *
+ * The certificate itself is produced in Calibration Reports from the approved,
+ * locked record. This panel explains the rule, shows whether the step is complete
+ * and opens the document.
+ */
+export function CertificateStepPanel({ session }: { session: CalibrationSession }) {
   const { t } = useTranslation();
-  const definition = getWorkflowStep(step);
-  if (!definition) return null;
+  const navigate = useNavigate();
+  const state = session.workflow.find((item) => item.step === CERTIFICATE_STEP);
+  const complete = state?.status === 'COMPLETE';
+  const canCertify = canGenerateCertificate(session);
+  const canReport = canGenerateReport(session);
+
   return (
-    <Card size="small" style={{ borderRadius: 12 }}>
-      <Space direction="vertical" size={8}>
-        <Text strong>
-          {definition.step}. {t(`workflow.steps.${definition.key}.title`)}
-        </Text>
-        <Text type="secondary">{t(`workflow.steps.${definition.key}.description`)}</Text>
+    <Space direction="vertical" size={12} style={{ width: '100%' }}>
+      <Alert type="info" showIcon message={t('sessions.step11.rule')} />
+      {complete && state ? (
         <Alert
-          type="info"
+          type="success"
           showIcon
-          message={t('sessions.step.scheduled', { stage: definition.stage })}
+          message={t('sessions.step11.complete', {
+            date: formatDateTime(state.completedAt),
+            name: state.completedByName ?? '—',
+          })}
+          description={state.note || undefined}
         />
+      ) : null}
+      {!canCertify ? (
+        <Alert type="warning" showIcon message={t('sessions.step11.notEligible')} />
+      ) : null}
+      <Space wrap>
+        <Button
+          type="primary"
+          icon={<SafetyCertificateOutlined />}
+          disabled={!canCertify}
+          onClick={() => navigate(`/calibration-reports?session=${session.id}&kind=CERTIFICATE`)}
+        >
+          {t('sessions.step11.openCertificate')}
+        </Button>
+        <Button
+          icon={<FilePdfOutlined />}
+          disabled={!canReport}
+          onClick={() => navigate(`/calibration-reports?session=${session.id}&kind=REPORT`)}
+        >
+          {t('sessions.step11.openReport')}
+        </Button>
       </Space>
-    </Card>
+    </Space>
   );
 }
 

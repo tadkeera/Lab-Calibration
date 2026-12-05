@@ -4,6 +4,8 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/app/layout/AppShell';
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary';
 import { AcceptanceCriteriaPage } from '@/features/acceptance-criteria/AcceptanceCriteriaPage';
+import { BackupRestorePage } from '@/features/backup/BackupRestorePage';
+import { CalibrationReportsPage } from '@/features/reports/CalibrationReportsPage';
 import { ApprovalCenterPage } from '@/features/approval/ApprovalCenterPage';
 import { AuditHistoryPage } from '@/features/audit-history/AuditHistoryPage';
 import { CalibrationRecordsPage } from '@/features/calibration-records/CalibrationRecordsPage';
@@ -11,7 +13,6 @@ import { SessionDetailPage } from '@/features/calibration-records/SessionDetailP
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { LabDevicePage } from '@/features/lab-device/LabDevicePage';
 import { NotFoundPage } from '@/features/planned/NotFoundPage';
-import { PlannedModulePage } from '@/features/planned/PlannedModulePage';
 import { ReferenceEquipmentPage } from '@/features/reference-equipment/ReferenceEquipmentPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 
@@ -36,18 +37,12 @@ export function AppRouter() {
           <Route path="lab-device" element={page(<LabDevicePage />)} />
           <Route path="calibration-records" element={page(<CalibrationRecordsPage />)} />
           <Route path="calibration-records/:sessionId" element={page(<SessionDetailPage />)} />
-          <Route
-            path="calibration-reports"
-            element={page(<PlannedModulePage moduleKey="calibration-reports" />)}
-          />
+          <Route path="calibration-reports" element={page(<CalibrationReportsPage />)} />
           <Route path="reference-equipment" element={page(<ReferenceEquipmentPage />)} />
           <Route path="approval-center" element={page(<ApprovalCenterPage />)} />
           <Route path="acceptance-criteria" element={page(<AcceptanceCriteriaPage />)} />
           <Route path="audit-history" element={page(<AuditHistoryPage />)} />
-          <Route
-            path="backup-restore"
-            element={page(<PlannedModulePage moduleKey="backup-restore" />)}
-          />
+          <Route path="backup-restore" element={page(<BackupRestorePage />)} />
           <Route path="settings" element={page(<SettingsPage />)} />
           <Route path="*" element={page(<NotFoundPage />)} />
         </Route>

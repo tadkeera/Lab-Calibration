@@ -50,10 +50,10 @@ import { TechnicalReviewPanel } from '@/features/approval/TechnicalReviewPanel';
 import { useApprovalRecords } from '@/features/approval/useApprovalData';
 import { CalibrationDataWorkspace } from '@/features/calibration-data/CalibrationDataWorkspace';
 import {
+  CertificateStepPanel,
   EnvironmentPanel,
   InstrumentVerificationPanel,
   ReferenceEquipmentSummary,
-  ScheduledStepPanel,
   TestSelectionPanel,
   type StepPanelProps,
 } from './SessionStepPanels';
@@ -73,7 +73,7 @@ const { Text } = Typography;
  * Calibration session: the eleven-step workflow. Steps 1 to 3 verify the instrument,
  * the environment and the test selection; steps 4 to 8 are produced by the data-entry
  * and calculation workspace; steps 9 and 10 are the technical review and the manager
- * decision; step 11 (certificate) belongs to a later stage.
+ * decision; step 11 issues the calibration certificate from the approved record.
  */
 export function SessionDetailPage() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -307,7 +307,7 @@ export function SessionDetailPage() {
                   />
                 ) : null}
                 {activeStep === 10 ? <ManagerApprovalPanel session={session} /> : null}
-                {activeStep >= 11 ? <ScheduledStepPanel step={activeStep} /> : null}
+                {activeStep === 11 ? <CertificateStepPanel session={session} /> : null}
               </Card>
             )}
 

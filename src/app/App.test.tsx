@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { STORAGE_KEYS } from '@/core/config/app';
 import { db } from '@/core/db/database';
-import { ENGINEER_ID, MANAGER_ID, resetDatabase } from '@/test/database';
+import { ADMIN_ID, ENGINEER_ID, MANAGER_ID, resetDatabase } from '@/test/database';
 
 /**
  * Smoke tests: the complete application is mounted against the real database
@@ -170,11 +170,18 @@ describe('application', () => {
       expect(screen.getAllByText('This test has not been calculated.')).toHaveLength(9),
     );
 
-    // Step 11 belongs to stage 5 and is shown as scheduled.
+    // Step 11 issues the certificate from the approved record. This session is not
+    // calculated yet, so neither the certificate nor the report can be opened.
     await user.click(screen.getByText('11. Certificate generation'));
     await waitFor(() =>
-      expect(screen.getByText('This step is delivered in stage 5.')).toBeInTheDocument(),
+      expect(
+        screen.getByText(
+          'A certificate is issued from the approved, locked calibration record. Issuing the first certificate completes this step.',
+        ),
+      ).toBeInTheDocument(),
     );
+    expect(buttonByText('Open the certificate')).toBeDisabled();
+    expect(buttonByText('Open the report')).toBeDisabled();
   }, 60_000);
 
   it('lists the calibration session in the records registry', async () => {
@@ -239,10 +246,33 @@ describe('application', () => {
     expect(screen.getByText('No calibration in this state.')).toBeInTheDocument();
   }, 30_000);
 
-  it('shows a planned-module screen for modules of later stages', async () => {
+  it('renders the calibration reports registry', async () => {
     await renderAt('#/calibration-reports');
     await expectPageTitle('Calibration Reports');
-    expect(screen.getByText(/scheduled for a later delivery stage/)).toBeInTheDocument();
+
+    await waitFor(() =>
+      expect(
+        screen.getByText(
+          'A certificate is issued only for an approved calibration that carries an official decision. A provisional result never produces a certificate.',
+        ),
+      ).toBeInTheDocument(),
+    );
+    // The session created earlier in this file has not been calculated.
+    expect(screen.getByText('No calibration has been calculated yet.')).toBeInTheDocument();
+  }, 30_000);
+
+  it('renders the backup and restore page with its safety notice', async () => {
+    window.localStorage.setItem(STORAGE_KEYS.activeUserId, ADMIN_ID);
+    await renderAt('#/backup-restore');
+    await expectPageTitle('Backup & Restore');
+
+    await waitFor(() =>
+      expect(
+        screen.getByText(/Clearing the browser storage \(site data\) deletes the local database/),
+      ).toBeInTheDocument(),
+    );
+    await waitFor(() => expect(buttonByText('Export backup')).toBeEnabled());
+    expect(screen.getByText('No backup has been exported from this workstation yet.')).toBeInTheDocument();
   }, 30_000);
 
   it('shows the not-found screen for an unknown route', async () => {

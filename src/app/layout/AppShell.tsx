@@ -9,6 +9,7 @@ import { OfficialHeader } from '@/components/branding/OfficialHeader';
 import { APP_VERSION, STORAGE_KEYS } from '@/core/config/app';
 import { ORGANIZATION } from '@/core/config/organization';
 import { useMediaQuery } from '@/core/hooks/useMediaQuery';
+import { PwaNoticeBar } from '@/pwa/PwaProvider';
 import { brand } from '@/theme/tokens';
 import styles from './AppShell.module.css';
 
@@ -82,6 +83,7 @@ export function AppShell() {
         <Layout className={styles.contentLayout}>
           <Content className={styles.content}>
             <div className={styles.contentInner}>
+              <PwaNoticeBar />
               <Outlet />
             </div>
           </Content>

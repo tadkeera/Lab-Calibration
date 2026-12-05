@@ -4,15 +4,18 @@ import '@/core/i18n';
 import { AppPreferencesProvider } from '@/app/providers/AppPreferencesProvider';
 import { DatabaseGate } from '@/app/providers/DatabaseGate';
 import { LocalUserProvider } from '@/app/providers/LocalUserProvider';
+import { PwaProvider } from '@/pwa/PwaProvider';
 import { AppRouter } from '@/app/AppRouter';
 
-/** Application root: preferences → database → active profile → routes. */
+/** Application root: preferences → database → active profile → progressive web app → routes. */
 export function App() {
   return (
     <AppPreferencesProvider>
       <DatabaseGate>
         <LocalUserProvider>
-          <AppRouter />
+          <PwaProvider>
+            <AppRouter />
+          </PwaProvider>
         </LocalUserProvider>
       </DatabaseGate>
     </AppPreferencesProvider>
