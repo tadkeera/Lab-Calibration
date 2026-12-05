@@ -1,9 +1,8 @@
 import { configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { STORAGE_KEYS } from '@/core/config/app';
-import { db } from '@/core/db/database';
 import { dataEntryService } from '@/domain/calibration/dataEntryService';
 import { resultsRepository } from '@/domain/calibration/resultsRepository';
 import { sessionsRepository } from '@/domain/calibration/sessionsRepository';
@@ -56,10 +55,6 @@ async function enterAllData(sessionId: string): Promise<void> {
 describe('calibration data workspace', () => {
   beforeAll(async () => {
     await resetDatabase();
-  });
-
-  afterAll(() => {
-    db.close();
   });
 
   beforeEach(() => {

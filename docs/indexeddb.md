@@ -155,10 +155,10 @@ Storage shows the usage and the quota (`navigator.storage.estimate()`).
   store), the error screen explains it and offers a retry.
 - **Large files.** An attachment is limited to 50 MB and a backup file to 256 MB, so
   that a single file cannot exhaust the memory of the workstation.
-- **Deleting the database** removes every record. This is what the test helper
-  `resetDatabase()` does; there is no such action in the user interface. A
-  replacement is made through a backup restore in REPLACE mode, which is recorded in
-  the audit trail.
+- **Deleting the database** removes every record. The test helper `resetDatabase()`
+  empties every table for the same effect; there is no such action in the user
+  interface. A replacement is made through a backup restore in REPLACE mode, which is
+  recorded in the audit trail.
 
 ## 8. Tests
 

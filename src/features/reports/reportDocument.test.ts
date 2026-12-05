@@ -1,7 +1,6 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import i18n from '@/core/i18n';
 import { formatDate } from '@/core/utils/format';
-import { db } from '@/core/db/database';
 import { TEST_CODES } from '@/domain/calibration/testDefinitions';
 import { reportRepository } from '@/domain/reports/reportRepository';
 import { recordDigest } from '@/domain/reports/reportService';
@@ -105,10 +104,6 @@ describe('calibration document', () => {
     sessionId = created.sessionId;
     data = await reportRepository.load(sessionId);
     digest = await recordDigest(data);
-  });
-
-  afterAll(() => {
-    db.close();
   });
 
   it('derives the document number from the session', () => {

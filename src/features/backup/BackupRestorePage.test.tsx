@@ -1,6 +1,6 @@
 import { configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
 import { STORAGE_KEYS } from '@/core/config/app';
 import { db } from '@/core/db/database';
@@ -71,10 +71,6 @@ describe('backup and restore page', () => {
     sessionId = session.id;
     const admin = await actorFor(ADMIN_ID);
     backupJson = (await backupService.exportFull(admin, 'Backup for the interface test')).json;
-  });
-
-  afterAll(() => {
-    db.close();
   });
 
   beforeEach(() => {

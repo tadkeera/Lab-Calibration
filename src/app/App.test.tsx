@@ -1,10 +1,10 @@
 import { act, configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { STORAGE_KEYS } from '@/core/config/app';
-import { db } from '@/core/db/database';
 import { ADMIN_ID, ENGINEER_ID, MANAGER_ID, resetDatabase } from '@/test/database';
+import { createSessionAtStep4 } from '@/test/session';
 
 /**
  * Smoke tests: the complete application is mounted against the real database
@@ -55,16 +55,9 @@ async function expectPageTitle(title: string): Promise<void> {
 }
 
 describe('application', () => {
-  beforeAll(async () => {
-    await resetDatabase();
-  });
-
-  afterAll(() => {
-    db.close();
-  });
-
-  beforeEach(() => {
+  beforeEach(async () => {
     window.localStorage.clear();
+    await resetDatabase();
   });
 
   it('opens the database and renders the dashboard with live counters', async () => {
@@ -185,10 +178,11 @@ describe('application', () => {
   }, 60_000);
 
   it('lists the calibration session in the records registry', async () => {
+    const { session } = await createSessionAtStep4();
     await renderAt('#/calibration-records');
     await expectPageTitle('Calibration Records');
 
-    await waitFor(() => expect(screen.getByText(/^CAL-\d{4}-0001$/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(session.calibrationId)).toBeInTheDocument());
     expect(screen.getByText('3 / 11')).toBeInTheDocument();
     expect(screen.getByText('Not submitted')).toBeInTheDocument();
   }, 60_000);
@@ -257,7 +251,7 @@ describe('application', () => {
         ),
       ).toBeInTheDocument(),
     );
-    // The session created earlier in this file has not been calculated.
+    // The database holds no calculated calibration.
     expect(screen.getByText('No calibration has been calculated yet.')).toBeInTheDocument();
   }, 30_000);
 

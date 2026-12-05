@@ -47,6 +47,13 @@ blob:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; form-acti
 
 - The documentation no longer claims that a PDF export can be cancelled: the export shows its
   progress, and it is discarded when the operator leaves the page.
+- A unit test of the CSV export split every line on commas, so it failed whenever the result it
+  checked had a formula that contains a comma (the Pearson coefficient). It now reads the quoted
+  cells and looks the row up by test, parameter and scope. The interface tests of the reports,
+  of the approval workflow and of the application no longer depend on the order in which the
+  tests run. The test helper `resetDatabase()` empties the tables instead of closing the
+  database, so a query started by a mounted component can no longer fail while the store is
+  being replaced.
 
 ### Changed
 

@@ -57,12 +57,12 @@ written; `/tmp/sbdma-playwright-results` by default), `E2E_BASE_URL`.
 
 ### 3.1 Test helpers
 
-| File                   | What it provides                                                                                                                          |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/test/setup.ts`    | `fake-indexeddb`, jest-dom matchers, the browser APIs jsdom lacks (`matchMedia`, `ResizeObserver`, …)                                     |
-| `src/test/database.ts` | `resetDatabase()` — deletes and recreates the database with the seed; `actorFor(userId)`; the ids `ENGINEER_ID`, `MANAGER_ID`, `ADMIN_ID` |
-| `src/test/hplcData.ts` | Valid data for the nine tests: `inputsFor`, `validReadings`, `validTestData`, `validSessionData`                                          |
-| `src/test/session.ts`  | `createSessionAtStep4()`, `enterAllData()`, `createCalculatedSession()`, `makeOverallPassPossible()`, `createApprovedSession()`           |
+| File                   | What it provides                                                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/test/setup.ts`    | `fake-indexeddb`, jest-dom matchers, the browser APIs jsdom lacks (`matchMedia`, `ResizeObserver`, …)                                                                                             |
+| `src/test/database.ts` | `resetDatabase()` — empties every table and applies the seed again, without closing the database; `actorFor(userId)`; the ids `ENGINEER_ID`, `MANAGER_ID`, `ADMIN_ID`                             |
+| `src/test/hplcData.ts` | Valid data for the nine tests: `inputsFor`, `validReadings`, `validTestData`, `validSessionData`                                                                                                  |
+| `src/test/session.ts`  | `createSessionAtStep4()`, `enterAllData()`, `createCalculatedSession()`, `createSubmittedSession()`, `createCorrectionRequestedSession()`, `makeOverallPassPossible()`, `createApprovedSession()` |
 
 An approved session built by the helpers contains 9 tests, 73 readings, 183 results,
 18 graphs, 3 approval records and 14 criteria.
@@ -79,6 +79,8 @@ suite.
 ### 3.3 Conventions
 
 - Every test that touches the database starts from `resetDatabase()`.
+- A test never depends on the tests that run before it: the whole suite passes with a
+  shuffled order (`npx vitest run --sequence.shuffle`).
 - A test asserts on behaviour (what is stored, what is returned, what error is
   thrown), not on the calls of a mock.
 - An expected error is asserted by its type and, for a `ValidationError`, by its

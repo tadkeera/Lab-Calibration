@@ -3,11 +3,19 @@ import { ensureSeeded } from '@/core/db/seed';
 import { identityRepository } from '@/domain/identity/identityRepository';
 import type { ActorContext } from '@/domain/identity/types';
 
-/** Deletes the database and recreates it with the configuration seed. */
+/**
+ * Empties every table and applies the configuration seed again.
+ *
+ * The database is not closed: a query that a component started just before the reset
+ * finishes normally, instead of failing with `DatabaseClosedError` while the store is
+ * being replaced.
+ */
 export async function resetDatabase(): Promise<void> {
-  db.close();
-  await db.delete();
-  await db.open();
+  await db.transaction('rw', db.tables, async () => {
+    for (const table of db.tables) {
+      await table.clear();
+    }
+  });
   await ensureSeeded();
 }
 

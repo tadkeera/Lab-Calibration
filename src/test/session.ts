@@ -59,6 +59,9 @@ export const TEST_SUBMISSION = {
   confirmedReview: true,
 };
 
+/** Reason the manager gives when a correction is requested. */
+export const TEST_CORRECTION_REASON = 'Approve the mandatory criteria and verify the compatibility';
+
 /** Technical review of the department manager. */
 export const TEST_REVIEW = {
   checklist: {
@@ -92,6 +95,29 @@ export async function createCalculatedSession(): Promise<{
   await enterAllData(session.id);
   await calibrationEngine.run(session.id, engineer);
   return { sessionId: session.id, deviceId };
+}
+
+/** Session submitted by the engineer and waiting for the technical review. */
+export async function createSubmittedSession(): Promise<{
+  sessionId: string;
+  deviceId: string;
+}> {
+  const engineer = await actorFor(ENGINEER_ID);
+  const { sessionId, deviceId } = await createCalculatedSession();
+  await approvalService.submit(sessionId, TEST_SUBMISSION, engineer);
+  return { sessionId, deviceId };
+}
+
+/** Session reviewed by the manager, who requested a correction. */
+export async function createCorrectionRequestedSession(): Promise<{
+  sessionId: string;
+  deviceId: string;
+}> {
+  const manager = await actorFor(MANAGER_ID);
+  const { sessionId, deviceId } = await createSubmittedSession();
+  await approvalService.review(sessionId, TEST_REVIEW, manager);
+  await approvalService.requestCorrection(sessionId, TEST_CORRECTION_REASON, manager);
+  return { sessionId, deviceId };
 }
 
 /** Approves every pending criterion and verifies the compatibility of the instrument. */

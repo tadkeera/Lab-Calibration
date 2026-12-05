@@ -1,29 +1,26 @@
 import { configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from '@/app/App';
 import { STORAGE_KEYS } from '@/core/config/app';
-import { db } from '@/core/db/database';
-import { calibrationEngine } from '@/domain/calibration/calibrationEngine';
-import { dataEntryService } from '@/domain/calibration/dataEntryService';
 import { sessionsRepository } from '@/domain/calibration/sessionsRepository';
-import { TEST_CODES } from '@/domain/calibration/testDefinitions';
-import { ENGINEER_ID, MANAGER_ID, actorFor, resetDatabase } from '@/test/database';
-import { validSessionData } from '@/test/hplcData';
-import { createSessionAtStep4 } from '@/test/session';
+import { ENGINEER_ID, MANAGER_ID, resetDatabase } from '@/test/database';
+import {
+  createCalculatedSession,
+  createCorrectionRequestedSession,
+  createSubmittedSession,
+} from '@/test/session';
 
 /**
  * Interface tests of the review and approval workflow, mounted inside the complete
  * application against the real database.
  *
- * The session is prepared once with the services (nine tests calculated with the
- * seeded criteria, none of which is approved), so the tests start at the submission.
- * The database is not reset between tests: the state of the session carries over.
+ * Every test prepares its own session with the services (nine tests calculated with
+ * the seeded criteria, none of which is approved) and starts at the step it checks,
+ * so the tests can run in any order.
  */
 
 configure({ asyncUtilTimeout: 15_000 });
-
-let sessionId = '';
 
 async function renderAt(hash: string): Promise<void> {
   window.location.hash = hash;
@@ -59,28 +56,14 @@ function checkboxByText(label: string): HTMLInputElement {
 }
 
 describe('review and approval workflow', () => {
-  beforeAll(async () => {
-    await resetDatabase();
-    const engineer = await actorFor(ENGINEER_ID);
-    const { session } = await createSessionAtStep4();
-    const data = validSessionData();
-    for (const code of TEST_CODES) {
-      await dataEntryService.saveTestData(session.id, code, data[code], engineer);
-    }
-    await calibrationEngine.run(session.id, engineer);
-    sessionId = session.id;
-  });
-
-  afterAll(() => {
-    db.close();
-  });
-
-  beforeEach(() => {
+  beforeEach(async () => {
     window.localStorage.clear();
+    await resetDatabase();
   });
 
   it('lets the engineer submit the calculated calibration for review', async () => {
     window.localStorage.setItem(STORAGE_KEYS.activeUserId, ENGINEER_ID);
+    const { sessionId } = await createCalculatedSession();
     await renderAt(`#/calibration-records/${sessionId}`);
     const user = userEvent.setup();
 
@@ -121,6 +104,7 @@ describe('review and approval workflow', () => {
 
   it('lets the manager review, blocks an official PASS and requests a correction', async () => {
     window.localStorage.setItem(STORAGE_KEYS.activeUserId, MANAGER_ID);
+    const { sessionId } = await createSubmittedSession();
     await renderAt(`#/calibration-records/${sessionId}?step=9`);
     const user = userEvent.setup();
 
@@ -176,6 +160,7 @@ describe('review and approval workflow', () => {
 
   it('lists the calibration in the approval center', async () => {
     window.localStorage.setItem(STORAGE_KEYS.activeUserId, MANAGER_ID);
+    await createCorrectionRequestedSession();
     await renderAt('#/approval-center');
     const user = userEvent.setup();
 

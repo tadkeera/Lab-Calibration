@@ -1,6 +1,6 @@
 import { configure, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
 import { STORAGE_KEYS } from '@/core/config/app';
 import { db } from '@/core/db/database';
@@ -81,10 +81,6 @@ describe('calibration reports workspace', () => {
       (await db.calibration_sessions.get(calculatedId))?.calibrationId ?? '';
   });
 
-  afterAll(() => {
-    db.close();
-  });
-
   beforeEach(() => {
     window.localStorage.clear();
     window.localStorage.setItem(STORAGE_KEYS.activeUserId, MANAGER_ID);
@@ -123,6 +119,7 @@ describe('calibration reports workspace', () => {
   it('prints the certificate, records the generation and completes step 11', async () => {
     const print = vi.fn();
     window.print = print;
+    const before = (await generatedEvents()).length;
     await renderAt(`#/calibration-reports?session=${approvedId}&kind=CERTIFICATE`);
 
     await waitFor(() => expect(buttonByText('PRINT CERTIFICATE')).toBeEnabled());
@@ -130,7 +127,9 @@ describe('calibration reports workspace', () => {
 
     await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
     await waitFor(async () => {
-      expect(await generatedEvents()).toEqual([
+      const events = await generatedEvents();
+      expect(events).toHaveLength(before + 1);
+      expect(events.filter((event) => event.format === 'PRINT')).toEqual([
         expect.objectContaining({
           kind: 'CERTIFICATE',
           format: 'PRINT',
@@ -145,6 +144,7 @@ describe('calibration reports workspace', () => {
   }, 60_000);
 
   it('downloads the PDF and records the generation', async () => {
+    const before = (await generatedEvents()).length;
     await renderAt(`#/calibration-reports?session=${approvedId}&kind=CERTIFICATE`);
 
     await waitFor(() => expect(buttonByText('DOWNLOAD PDF')).toBeEnabled());
@@ -157,11 +157,13 @@ describe('calibration reports workspace', () => {
 
     await waitFor(async () => {
       const events = await generatedEvents();
-      expect(events).toHaveLength(2);
-      expect(events.find((event) => event.format === 'PDF')).toMatchObject({
-        kind: 'CERTIFICATE',
-        documentNumber: `CERT-${approvedCalibrationId}`,
-      });
+      expect(events).toHaveLength(before + 1);
+      expect(events.filter((event) => event.format === 'PDF')).toEqual([
+        expect.objectContaining({
+          kind: 'CERTIFICATE',
+          documentNumber: `CERT-${approvedCalibrationId}`,
+        }),
+      ]);
     });
   }, 60_000);
 
