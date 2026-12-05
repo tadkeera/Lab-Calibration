@@ -68,19 +68,31 @@ for approval from the project owner before the next stage starts.
 | Progressive web app: manifest, icons, service worker with precache, offline operation, update activated only on request, install prompt, offline cache status in the settings                                                                                                                            | Done   |
 | English and Arabic dictionaries; unit tests of the report, export and backup services, of the document builder and the pagination; interface tests of the report workspace and of the backup page                                                                                                        | Done   |
 
-## Stage 6 — Hardening and delivery (phases 19–21)
+## Stage 6 — Hardening and delivery (phases 19–21) · delivered in 0.6.0
 
-- Security review, performance review, accessibility review.
-- End-to-end tests with Playwright.
-- Final technical delivery report.
+| Item                                                                                                                                                                                                                                        | Result |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Security review: Content Security Policy in the production build, PDF signature check on attachments, `__proto__` and size limit on backup files, cache operations limited to the caches of this application, `no-referrer`, reduced motion | Done   |
+| Performance review: bundle sizes, start-up, data entry, calculation, graphs, audit history with 20,000 events, report and PDF export, memory                                                                                                | Done   |
+| Accessibility review: axe-core (WCAG 2.1 A and AA) on every page, dialog and form, both languages, both themes, desktop and phone; 73 violation signatures found and fixed                                                                  | Done   |
+| End-to-end tests with Playwright against the production build: sixteen-step scenario, validation, resilience, offline, mobile, security, accessibility; fixtures that fail a test on a policy violation or an external request              | Done   |
+| Independent verification of the engine: 40 formula vectors computed in Python; IndexedDB and failure-path tests                                                                                                                             | Done   |
+| Documentation with the required file names; calibration methods and database schema generated from the code; README and changelog                                                                                                           | Done   |
+| Final technical delivery report                                                                                                                                                                                                             | Done   |
+
+The reviews are in [security.md](security.md), [performance.md](performance.md) and
+[accessibility.md](accessibility.md); the test suites are described in
+[testing.md](testing.md).
 
 ## Quality gate for every stage
 
-1. `npm run typecheck` — no TypeScript errors.
-2. `npm run lint` — no ESLint errors.
-3. `npm test` — all tests pass.
-4. `npm run build` — production build succeeds.
-5. Documentation and changelog updated; commit pushed to `main`; owner approval requested.
+1. `npx prettier --check .` — the code is formatted.
+2. `npm run typecheck` — no TypeScript errors.
+3. `npm run lint` — no ESLint errors.
+4. `npm test` — all tests pass.
+5. `npm run build` — production build succeeds.
+6. `npm run test:e2e` — all end-to-end tests pass (since stage 6).
+7. Documentation and changelog updated; commit pushed to `main`; owner approval requested.
 
 ## Non-negotiable rules applied in every stage
 

@@ -1,7 +1,7 @@
 {
   "name": "sbdma-lab-calibration",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "SBDMA Laboratory Calibration Management System - offline-first PWA for laboratory device calibration (HPLC).",
   "type": "module",
   "engines": {

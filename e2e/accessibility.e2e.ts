@@ -149,6 +149,33 @@ test('accessibility of the profile form', async ({ page }) => {
   await closeWithEscape(page);
 });
 
+test('the reduced-motion setting removes transitions and animations', async ({ page }) => {
+  await openApp(page, '/lab-device');
+  const durations = () =>
+    page.evaluate(() => {
+      const elements = [
+        document.body,
+        ...Array.from(document.querySelectorAll('button, a, .ant-menu-item, .ant-card')),
+      ];
+      const longest = (value: string): number =>
+        Math.max(...value.split(',').map((part) => Number.parseFloat(part) || 0));
+      return elements.map((element) => {
+        const style = getComputedStyle(element);
+        return Math.max(longest(style.transitionDuration), longest(style.animationDuration));
+      });
+    });
+
+  // Without the setting the interface animates: at least one element takes its time.
+  const animated = await durations();
+  expect(Math.max(...animated)).toBeGreaterThan(0.05);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const reduced = await durations();
+  // 0.01 ms is the value of the stylesheet: long enough for an animation event, short
+  // enough to be imperceptible.
+  expect(Math.max(...reduced)).toBeLessThanOrEqual(0.00002);
+});
+
 /* On a phone the navigation is a drawer and the tab bars show a "more" button. */
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });

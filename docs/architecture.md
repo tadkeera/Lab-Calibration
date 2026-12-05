@@ -194,7 +194,25 @@ screen that states the stage in which they are delivered. A calibration session 
 - Component tests with Testing Library in jsdom.
 - `fake-indexeddb` provides IndexedDB in tests; `src/test/database.ts` resets and reseeds the
   database before each test.
-- End-to-end tests with Playwright are added in stage 6.
+- End-to-end tests with Playwright against the production build: the sixteen-step scenario,
+  validation, resilience, offline, mobile, security and accessibility. Their shared fixtures
+  fail a test on a Content Security Policy violation or on a request to another origin.
+
+See [testing.md](testing.md).
+
+## Security in the architecture
+
+- No network layer: the application has no `fetch`, `XMLHttpRequest` or WebSocket call. The
+  only data that leave the workstation are the files the operator exports.
+- The production build carries a Content Security Policy in its `index.html`
+  (`src/core/config/contentSecurityPolicy.ts`, written by the build).
+- No HTML is built from strings: React renders every value. No `eval`, `new Function`,
+  `innerHTML` or `dangerouslySetInnerHTML`.
+- Files are validated by their content (PDF signature), not by their name or declared type.
+- The backup file is parsed defensively: a record that carries a `__proto__` property is
+  refused.
+
+See [security.md](security.md).
 
 ## Build and deployment
 
@@ -203,4 +221,4 @@ separate chunks (`react`, `antd`, `data`, `i18n`, `charts`) so application chang
 invalidate the cached UI library; the PDF libraries are loaded only when a PDF is exported.
 `vite-plugin-pwa` adds the manifest and the service worker; the worker is registered only in
 production builds, over HTTPS or on localhost. GitHub Actions validates and deploys to GitHub
-Pages.
+Pages. See [deployment.md](deployment.md) and [pwa.md](pwa.md).

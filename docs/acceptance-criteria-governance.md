@@ -75,5 +75,5 @@ The administrator does not hold technical approval permissions (separation of du
 Each criterion also records the section of the master engineering prompt in which the
 requirement was first transcribed, so the path from the source document to the application is
 complete. The complete list of seeded criteria with their sources is in
-[04-hplc-test-catalogue.md](04-hplc-test-catalogue.md); the open decisions are in
-[03-requirements-and-ambiguity-register.md](03-requirements-and-ambiguity-register.md).
+[calibration-methods.md](calibration-methods.md); the open decisions are in
+[requirements-and-ambiguity-register.md](requirements-and-ambiguity-register.md).

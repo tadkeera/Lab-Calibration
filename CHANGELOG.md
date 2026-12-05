@@ -7,6 +7,84 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-04
+
+### Added
+
+- **End-to-end tests (Playwright, Chromium, production build).** 34 tests in seven files:
+  the complete sixteen-step scenario from an empty database to a downloaded certificate and
+  back after a restart (`calibration.e2e.ts`); missing, impossible and zero-denominator values
+  (`validation.e2e.ts`); a full storage and unusable backup files (`resilience.e2e.ts`); a
+  refresh and a network outage (`offline.e2e.ts`); the phone layout (`mobile.e2e.ts`); the
+  Content Security Policy, the bundle and the attachments (`security.e2e.ts`); and the
+  accessibility scans (`accessibility.e2e.ts`). The fixtures shared by every file fail a test
+  on a Content Security Policy violation and on a request to another origin.
+- **Independent verification of the engine.** 40 formula vectors computed in Python with the
+  `decimal` module are compared with the engine to 1 × 10⁻²⁸
+  (`engine/formulaVectors.test.ts`). New tests cover the database schema, the indexes, the
+  unique calibration identifier and the rollback of a failed transaction
+  (`core/db/database.test.ts`), and the failure paths of the storage: quota failure, tampered
+  and invalid backups, `__proto__` rejection (`domain/calibration/storageFailures.test.ts`).
+- **Content Security Policy.** The production build carries the policy
+  `default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'
+'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data:
+blob:; frame-src 'self' blob:; worker-src 'self'; manifest-src 'self'; form-action 'self'` in
+  its `index.html`, written by the build from `core/config/contentSecurityPolicy.ts`. The
+  development server is left without it.
+- **Reduced motion.** A `prefers-reduced-motion` block in the global stylesheet, with a test.
+- **Documentation with the required file names.** `docs/architecture.md`,
+  `docs/database-schema.md`, `docs/calibration-engine.md`, `docs/calibration-methods.md`,
+  `docs/indexeddb.md`, `docs/pwa.md`, `docs/security.md`, `docs/audit-trail.md`,
+  `docs/backup-restore.md`, `docs/pdf-certificates.md`, `docs/testing.md`,
+  `docs/deployment.md`, plus `docs/performance.md`, `docs/accessibility.md`,
+  `docs/implementation-plan.md`, `docs/acceptance-criteria-governance.md` and
+  `docs/requirements-and-ambiguity-register.md`. The calibration methods and the database
+  schema are generated from the engine modules and the TypeScript types.
+- **Quality.** 15 unit tests for the new security rules (service worker caches, attachments,
+  backup file). 395 unit and integration tests and 34 end-to-end tests in total.
+
+### Fixed
+
+- The documentation no longer claims that a PDF export can be cancelled: the export shows its
+  progress, and it is discarded when the operator leaves the page.
+
+### Changed
+
+- **Documentation generator.** `npm run docs:generate` now writes
+  `docs/calibration-methods.md` (inputs, raw-reading table, every calculated value with its
+  formula, graphs and seeded criteria for the nine tests), `docs/database-schema.md` (stores,
+  keys, indexes and the fields of every record, read from the TypeScript types) and
+  `docs/requirements-and-ambiguity-register.md`. The former numbered documents were renamed.
+- **Accessibility.** The contrast of the secondary text, the warning colour and the status
+  tags was raised in both themes; every form control has a label; icon-only buttons have an
+  accessible name; the accessible name of a control contains its visible text; the ARIA
+  problems of the component library (required select, date-picker header buttons, tab list
+  with an overflow button) are repaired by `ThirdPartyAriaFix`. The last audit found no
+  violation in 50 light-theme scans, 26 dark-theme scans and 17 phone scans.
+- The navigation and the roadmap report stage 6 as the delivered stage; the application
+  version is 0.6.0.
+
+### Security
+
+- An attached file is accepted only when its first five bytes are `%PDF-`, at upload and
+  again when it is opened, and it is always opened with the type `application/pdf`; a file
+  that was renamed to `.pdf` can no longer be opened as an HTML document of the application's
+  origin.
+- A backup file whose file object, table object or any record carries a `__proto__` property
+  is refused; a file larger than 256 MB is not read.
+- The offline cache settings list and delete only the caches of this application (names that
+  start with `workbox-` and end with the scope of this registration), never the caches of
+  another site that shares the origin.
+- The document sends `referrer` = `no-referrer`.
+- The security review of stage 6 found no dangerous sink in `src` (no `eval`, `innerHTML`,
+  `Object.assign`, `fetch`, `XMLHttpRequest` or WebSocket), no credential in the bundle, and
+  no runtime dependency added in this stage.
+- `npm audit` reports nine advisories (2 critical, 1 high, 6 moderate): `vitest`, `tinypool`
+  and `@vitest/mocker` (test runner), `zod` and `i18next` (used with bundled dictionaries and
+  local input), and `vite-plugin-pwa` with `workbox-build`, `glob` and `minimatch` (build
+  time). None is reachable in the way this application uses them. Every fix is a major
+  upgrade and needs the owner's approval; the assessment is in `docs/security.md`.
+
 ## [0.5.0] - 2026-12-04
 
 ### Added
