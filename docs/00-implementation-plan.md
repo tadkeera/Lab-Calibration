@@ -56,11 +56,17 @@ for approval from the project owner before the next stage starts.
 | Approval Center with the queues awaiting review, under review, correction requested and decided                                                                                                                      | Done   |
 | Audit events for submit, review, approve, reject, correction request and resubmission; the calibration status of the instrument follows the decision; the previous approved calibration is superseded, never altered | Done   |
 
-## Stage 5 — Reports, certificates, backup, PWA (phases 16–18)
+## Stage 5 — Reports, certificates, backup, PWA (phases 16–18) · delivered in 0.5.0
 
-- Calibration report and PDF calibration certificate with the official letterhead.
-- Backup and restore of the local database with integrity checks.
-- Progressive web app: manifest, service worker, offline operation.
+| Item                                                                                                                                                                                                                                                                                                     | Result |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Calibration report `RPT-<calibrationId>` for every calculated calibration and certificate `CERT-<calibrationId>` for an approved or superseded calibration with an official decision; A4 pages with the official letterhead, paginated from measured blocks                                              | Done   |
+| Document content from the stored record only: identification, summary of the nine tests, inputs, results with formulas, criteria with source and approval status, graphs, raw readings (report), approval history, document control, signature fields, QR code (certificate); a missing value prints `—` | Done   |
+| PDF export (pages rasterised into jsPDF, progress and cancellation), preview and printing; record digest (SHA-256) and audit event for every generation; the first certificate completes workflow step 11                                                                                                | Done   |
+| Session exports: raw readings, calculated results and approval history as CSV, graph specifications as JSON; not backups                                                                                                                                                                                 | Done   |
+| Backup of the 19 stores with attachments as base64, format marker and version, SHA-256 of the canonical payload and of every attachment; inspection before restore; merge (never overwrites) and replace (confirmation word); administrator only; audit events                                           | Done   |
+| Progressive web app: manifest, icons, service worker with precache, offline operation, update activated only on request, install prompt, offline cache status in the settings                                                                                                                            | Done   |
+| English and Arabic dictionaries; unit tests of the report, export and backup services, of the document builder and the pagination; interface tests of the report workspace and of the backup page                                                                                                        | Done   |
 
 ## Stage 6 — Hardening and delivery (phases 19–21)
 

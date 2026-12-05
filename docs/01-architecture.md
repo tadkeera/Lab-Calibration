@@ -80,8 +80,8 @@ ECharts.
 
 Domain services (`criteriaService`, `referenceDocumentsService`, `methodsService`,
 `identityService`, `attachmentsService`, `devicesService`, `referenceEquipmentService`,
-`sessionsService`, `dataEntryService`, `calibrationEngine`, `approvalService`) validate input
-with Zod, check permissions through
+`sessionsService`, `dataEntryService`, `calibrationEngine`, `approvalService`, `reportService`,
+`sessionExportService`, `backupService`) validate input with Zod, check permissions through
 `requirePermission`, write inside a Dexie transaction and record an audit event in the same
 transaction. File reading and hashing happen before the transaction opens, because an IndexedDB
 transaction commits as soon as the code awaits a non-database operation.
@@ -115,8 +115,8 @@ revisions in force on the nine test records, so later criterion changes cannot a
 applied to the session. Steps 4–8 (data entry, run, calculations, statistics, graphs) are
 produced by the workspace of the session and completed by one calculation run. Steps 9 and 10
 (technical review, manager approval) are implemented by `approvalService`; step 11 (certificate)
-belongs to a later stage and is displayed as scheduled. The application never shows a control
-that does not work.
+is completed by `reportService` when the first certificate of a calibration is generated. The
+application never shows a control that does not work.
 
 ### Review and approval
 
@@ -144,6 +144,43 @@ calculation only: overall status and reasons, the nine test cards with their dec
 values with their acceptance limits, graph previews, remarks and the complete record of each
 test. The Approval Center lists the sessions of the workflow by state.
 
+### Reports and certificates
+
+`domain/reports` loads the stored record of a session (`reportRepository`) and decides what may
+be produced: a report for every calibration whose calculation has been run, a certificate only
+for an approved or superseded calibration with an official decision. `reportService` writes the
+audit event of a generation and completes workflow step 11 when the first certificate is issued;
+`sessionExportService` produces the CSV and JSON exports of one session.
+
+`features/reports` builds the document. `reportDocument.buildDocument` turns the record into
+blocks (letterhead, title, headings, paragraphs, decision, key-value lists, tables, images,
+signature fields, page breaks) with the translation function of the active language; no value is
+calculated and a missing value becomes `—`. `pagination.paginate` places the measured blocks on
+A4 pages, so a table that does not fit continues on the next page with its header repeated.
+`ReportPageView` renders the pages, `graphImages` draws the stored graph specifications with
+ECharts into images, `qrImage` produces the QR code of a certificate and `pdfExport` rasterises
+each page with `modern-screenshot` into a `jsPDF` document. The record digest is the SHA-256 of
+the canonical JSON of the session, tests, readings, results, graphs and approval records.
+
+### Backup and restore
+
+`domain/backup` exports the 19 stores as one JSON file (`backupService.exportFull`): attachments
+as base64, the format marker and version, the schema version and a SHA-256 hash of the canonical
+payload. `inspect` validates a file (structure, payload hash, hash and size of every attachment,
+schema compatibility) and classifies every store exactly as a merge would treat it. `restore`
+runs in one transaction: `MERGE` adds the records that are missing, never overwrites a stored
+record and never writes a record without its calibration session; `REPLACE` clears every store
+and requires the confirmation word. Both require `backup:manage` and are audited. A backup file
+is not encrypted.
+
+### Progressive web app
+
+`vite-plugin-pwa` generates the manifest and the service worker (Workbox, precache of the
+application shell). The worker is registered by `pwa/serviceWorker.ts`, not by the plugin, so
+that the interface controls the update: a new version waits until the operator accepts it.
+`PwaProvider` adds the install prompt, the update notice and the offline banner; the offline
+cache tab of the settings shows the state of the worker and of the cached copy.
+
 ## Routing
 
 `HashRouter` keeps every URL valid on static hosting without rewrite rules. Each route is
@@ -163,5 +200,7 @@ screen that states the stage in which they are delivered. A calibration session 
 
 Vite builds a static site with relative paths (`base: './'`). Vendor libraries are split into
 separate chunks (`react`, `antd`, `data`, `i18n`, `charts`) so application changes do not
-invalidate the
-cached UI library. GitHub Actions validates and deploys to GitHub Pages.
+invalidate the cached UI library; the PDF libraries are loaded only when a PDF is exported.
+`vite-plugin-pwa` adds the manifest and the service worker; the worker is registered only in
+production builds, over HTTPS or on localhost. GitHub Actions validates and deploys to GitHub
+Pages.

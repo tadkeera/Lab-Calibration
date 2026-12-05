@@ -7,9 +7,8 @@ The system manages HPLC calibration sessions, keeps every acceptance limit trace
 source document, page, method revision and approval status, and produces calibration reports
 and certificates with the official laboratory letterhead.
 
-> **Release status: 0.4.0 — Stage 4 of 6 (results dashboard, technical review and manager
-> approval).** Reports, certificates, backup and offline install are delivered in the following
-> stages. See
+> **Release status: 0.5.0 — Stage 5 of 6 (reports and certificates, backup and restore, offline
+> install).** Hardening, end-to-end tests and the delivery report follow in stage 6. See
 > [docs/00-implementation-plan.md](docs/00-implementation-plan.md).
 
 ## What is delivered in this release
@@ -24,10 +23,12 @@ and certificates with the official laboratory letterhead.
 | Settings: organization, local profiles, roles and permissions, storage, about                                    | Delivered |
 | LAB DEVICE registry: instrument cards (View, Edit, History, Start Calibration, Archive), compatibility review    | Delivered |
 | Reference equipment registry with certificates, validity and out-of-service state                                | Delivered |
-| Calibration sessions: unique ID, 11-step workflow (steps 1–10 active), nine test records, cancellation           | Delivered |
+| Calibration sessions: unique ID, 11-step workflow (steps 1–11 active), nine test records, cancellation           | Delivered |
 | Raw data entry for the nine HPLC tests, calculation and statistics engine, graphs                                | Delivered |
 | Calibration results dashboard, technical review, approve / reject / request correction, Approval Center          | Delivered |
-| Reports, PDF certificates, backup and restore, PWA offline install                                               | Stage 5   |
+| Calibration reports and PDF certificates with the official letterhead, QR code, session exports                  | Delivered |
+| Backup and restore of the local database with integrity checks (administrator)                                   | Delivered |
+| Progressive web app: manifest, service worker, offline operation, update on request                              | Delivered |
 | End-to-end tests, final delivery report                                                                          | Stage 6   |
 
 ## Quick start
@@ -52,8 +53,9 @@ Other commands:
 ## Technology
 
 React 18 · TypeScript (strict) · Vite 6 · Ant Design 5 · Dexie (IndexedDB) · i18next
-(English / Arabic) · Zod · decimal.js (calculation engine) · ECharts (graphs) · Vitest +
-Testing Library · GitHub Actions (Pages).
+(English / Arabic) · Zod · decimal.js (calculation engine) · ECharts (graphs) · jsPDF and
+modern-screenshot (PDF export) · qrcode · Workbox (service worker) · Vitest + Testing Library ·
+GitHub Actions (Pages).
 
 The application runs entirely in the browser. All laboratory data is stored locally in
 IndexedDB; there is no backend and no cloud synchronisation.
@@ -68,7 +70,8 @@ src/
   domain/         business rules: criteria, audit, identity, documents, methods, attachments…
   features/       pages: dashboard, lab device, reference equipment, calibration records,
                   calibration data entry and results, approval center, acceptance criteria,
-                  audit history, settings
+                  reports and certificates, backup and restore, audit history, settings
+  pwa/            service worker registration, install, update and offline notices
   locales/        English and Arabic dictionaries
   styles/ theme/  design tokens and global styles
   test/           test environment
@@ -97,10 +100,19 @@ scripts/          documentation generator
   Acceptance criteria → Source documents.
 - Selecting a local profile is **not** authentication, and approving in the browser is not a
   server-enforced electronic signature.
+- A backup file contains the complete database in plain text and is **not encrypted**; it must be
+  stored as a controlled record. Restoring a backup is the only way to move data to another
+  workstation: there is no server and no synchronisation.
+- The PDF is a rasterised image of each page: its text is not selectable or searchable. The
+  on-screen document and the print stylesheet are the accessible versions.
+- The QR code of a certificate carries the document number, the session, the revision and the
+  beginning of the record digest; it does not link to an online verification service.
 - The system makes no claim of 21 CFR Part 11 or ISO/IEC 17025 compliance.
 
 ## Deployment
 
 The production build is a static site (`dist/`) with relative asset paths and hash routing, so
-it can be hosted from any folder. The workflow `.github/workflows/deploy-pages.yml` runs
-typecheck, lint, tests and build, then publishes to GitHub Pages on every push to `main`.
+it can be hosted from any folder. It also contains `manifest.webmanifest` and the service
+worker `sw.js`; the worker is registered only over HTTPS or on localhost. The workflow
+`.github/workflows/deploy-pages.yml` runs typecheck, lint, tests and build, then publishes to
+GitHub Pages on every push to `main`.

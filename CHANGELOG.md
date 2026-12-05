@@ -7,6 +7,84 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-04
+
+### Added
+
+- **Calibration report and calibration certificate.** A report (`RPT-<calibrationId>`) can be
+  produced for every calibration whose calculation has been run; a certificate
+  (`CERT-<calibrationId>`) only for an approved or superseded calibration that carries an
+  official decision. Both are A4 documents with the official letterhead, built from the stored
+  record only: instrument and calibration identification, summary of the nine tests and, for
+  each test, its inputs, its calculated results with the formula that produced them, the
+  acceptance criteria applied with source and approval status, and its graphs. A report adds the
+  raw readings; a certificate shows their number, the official decision, the approval history
+  and a QR code. A missing value is printed as `—`; the next calibration due date is printed as
+  not configured (AMB-21).
+- **Document control.** Every document shows its number, the session revision, the record digest
+  (SHA-256 of the canonical JSON of the session, tests, readings, results, graphs and approval
+  records), who generated it and when. The signature fields carry the names and dates copied
+  from the record. The QR code contains
+  `SBDMA|<document number>|<calibrationId>|R<revision>|<first 16 characters of the digest>`.
+- **PDF export, preview and printing.** The pages are paginated from measured blocks, so a table
+  that does not fit continues on the next page with its header repeated. The PDF export
+  rasterises each page with `modern-screenshot` into `jsPDF`, with progress and cancellation; a
+  preview opens the file in the page and printing uses the print stylesheet.
+- **Workflow step 11.** The first certificate of a calibration completes step 11 (certificate
+  generation) with the profile that generated it. Every report and certificate generation is
+  recorded in the audit trail (`GENERATE_REPORT`) with kind, format, document number, session
+  revision, digest and page count.
+- **Session exports.** Raw readings, calculated results and the approval history (CSV) and the
+  stored graph specifications (JSON) can be exported for use outside the application. CSV files
+  carry a UTF-8 byte order mark and CRLF line breaks, numbers are written unrounded and a text
+  that a spreadsheet would treat as a formula is prefixed with an apostrophe. These exports are
+  not backups.
+- **Backup and restore.** A backup is one JSON file that contains the 19 stores, the binary
+  content of attachments as base64, the format marker `SBDMA-LAB-CALIBRATION-BACKUP`, the format
+  version, the schema version and a SHA-256 hash of the canonical payload. Before a restore the
+  file is inspected: payload hash, hash and size of every attachment, schema compatibility and a
+  comparison of every store with the local database (records that would be added, duplicates,
+  changed duplicates, identifier conflicts and records skipped with their session). A merge adds
+  the records that are missing and never overwrites a stored record; a replace erases the local
+  database and requires the confirmation word `REPLACE`. Backups are listed with their date,
+  size and hash. Backup and restore require the System Administrator profile and are recorded in
+  the audit trail.
+- **Progressive web app.** A web app manifest, icons and a service worker precache the
+  application so that it opens and works without a network connection. A new version is never
+  activated while the operator is working: the interface shows that an update is available and
+  activates it on request. The settings show the state of the service worker and of the offline
+  copy and allow checking for an update, rebuilding and clearing the cache.
+- **Quality.** 62 tests were added for the report document, the pagination, the graph axis
+  range, the report services, the session exports, the backup service and the two new pages
+  (311 tests in total).
+
+### Changed
+
+- Workflow step 11 is delivered; the session page shows the actions that open the report or the
+  certificate of a calibration.
+- The navigation reports stage 5 as the delivered stage; only stage 6 (hardening, end-to-end
+  tests, delivery report) remains.
+- The connectivity indicator stays visible on small screens.
+- The production build emits the manifest and the service worker; the application version is
+  0.5.0.
+
+### Fixed
+
+- A merge no longer writes the tests, readings, results, graphs, approval records and
+  attachments of a calibration session that it cannot add because the calibration identifier is
+  already used. The inspection shows these records in a column that appears only in this case.
+- A graph whose axis values are all equal is drawn with a padded range instead of raising an
+  error in the charting library.
+
+### Security
+
+- Backup files are not encrypted: they contain laboratory data in plain text and must be stored
+  by the laboratory as a controlled record.
+- The certificate states that an approval recorded with a local profile is not a legally binding
+  electronic signature, and that its QR code does not link to an online verification service.
+- The status of the workstation never claims synchronisation with a server: there is no server
+  in this version.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added

@@ -5,15 +5,15 @@
 The application runs entirely in the browser of the workstation where it is installed. Data is
 stored in the browser's IndexedDB and in localStorage (UI preferences only).
 
-| Aspect               | Implementation                                                                                                                                                                     |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Authentication       | **None.** Selecting a local profile identifies the operator for the audit trail; it is not a login and provides no access control against a person with access to the workstation. |
-| Authorisation        | Role-based permission checks inside domain services (`requirePermission`). They record which profile performed each action; they do not protect against a local attacker.          |
-| Electronic signature | Recording an approval in the browser is an attributed action, not a server-enforced electronic signature. The approval dialog states this before the decision is confirmed.        |
-| Transport            | No laboratory data is transmitted. When hosted, the static site should be served over HTTPS.                                                                                       |
-| File integrity       | Attached source documents are stored with a SHA-256 hash that is shown in the interface and written to the audit trail.                                                            |
-| Audit trail          | Append-only event log; the application exposes no update or delete path for audit events.                                                                                          |
-| Backups              | Backup files are produced locally and are the laboratory's responsibility to store securely (stage 5).                                                                             |
+| Aspect               | Implementation                                                                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Authentication       | **None.** Selecting a local profile identifies the operator for the audit trail; it is not a login and provides no access control against a person with access to the workstation.                                                                                    |
+| Authorisation        | Role-based permission checks inside domain services (`requirePermission`). They record which profile performed each action; they do not protect against a local attacker.                                                                                             |
+| Electronic signature | Recording an approval in the browser is an attributed action, not a server-enforced electronic signature. The approval dialog states this before the decision is confirmed.                                                                                           |
+| Transport            | No laboratory data is transmitted. When hosted, the static site should be served over HTTPS.                                                                                                                                                                          |
+| File integrity       | Attached source documents are stored with a SHA-256 hash that is shown in the interface and written to the audit trail.                                                                                                                                               |
+| Audit trail          | Append-only event log; the application exposes no update or delete path for audit events.                                                                                                                                                                             |
+| Backups              | Backup files are produced locally, are **not encrypted** and are the laboratory's responsibility to store securely. Their integrity is checked with a SHA-256 hash of the canonical payload and of every attachment; a restore is refused when a hash does not match. |
 
 ### Roles
 
@@ -28,8 +28,10 @@ editable from the interface. Permissions are enforced in the browser only.
 
 ## Data protection
 
-- Clearing the browser's site data deletes the local database. Regular backups are essential and
-  are delivered in stage 5.
+- Clearing the browser's site data deletes the local database. Regular backups are essential;
+  they are exported from Backup and restore by the System Administrator.
+- A backup contains every record of the workstation in plain text, including the audit trail and
+  the attachments. Anyone who can read the file can read the laboratory data.
 - The database is per browser profile and per device; there is no synchronisation between
   devices and no cloud storage.
 
@@ -64,9 +66,13 @@ the workstation or to the browser profile can alter the underlying storage.
 
 - No laboratory data is seeded; the system starts empty.
 - Modules delivered in later stages show a planned-module screen.
-- Step 11 of the calibration workflow (certificate generation) is shown as scheduled until
-  stage 5 is delivered. A session can be reviewed, approved, rejected or returned for a
-  correction, but no certificate can be issued in this release.
+- A certificate can only be issued for an approved or superseded calibration that carries an
+  official decision; every other calibration produces a report. The PDF is a rasterised image of
+  each page: its text is not selectable or searchable. The QR code of a certificate does not
+  link to an online verification service.
+- The application can be installed and works offline after the first load; the service worker
+  requires HTTPS or localhost. A new version is activated only when the operator accepts the
+  update.
 - A calculated session reports PASS only as an overall status of the calculation, and only when
   every mandatory criterion is approved and the instrument compatibility is verified. With the
   seeded criteria (all pending technical approval) the overall status is PENDING REVIEW and the
@@ -82,6 +88,7 @@ the workstation or to the browser profile can alter the underlying storage.
 - An instrument cannot receive an official approval until its method compatibility has been
   verified by the technical reviewer; the automatic assessment never marks compatibility as
   verified.
-- The production build loads the Ant Design library as a separate cached chunk of about 1.3 MB
-  (408 kB gzipped) and the charting library as another chunk of about 567 kB (193 kB gzipped);
-  the application code itself is about 454 kB (133 kB gzipped).
+- The production build loads the Ant Design library as a separate cached chunk of about 1.35 MB
+  (424 kB gzipped) and the charting library as another chunk of about 567 kB (193 kB gzipped);
+  the application code itself is about 619 kB (181 kB gzipped). The PDF libraries are loaded
+  only when a PDF is exported. The service worker precaches 104 files (about 5.3 MB).
