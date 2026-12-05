@@ -51,7 +51,7 @@ preview server.
 Workbox generates the worker at build time. It precaches the complete application
 shell: every `js`, `css`, `html`, `png`, `webp`, `svg`, `ico`, `woff`, `woff2` and
 `webmanifest` file of `dist`, with a maximum of 6 MB per file. The latest build
-precaches 104 entries (5.3 MB).
+precaches 104 entries, which are 100 different files (5.4 MB).
 
 The PDF library itself (`jspdf.es.min`, 389 kB, and its dependency `index.es`, 159 kB)
 is part of the precache, so a report or a certificate can be exported without a network

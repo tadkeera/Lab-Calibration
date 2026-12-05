@@ -6,15 +6,15 @@ build served by `vite preview` on `http://localhost:4173`) on 2026-12-04.
 
 ## 1. Summary
 
-| Question                                    | Answer                                                                                          |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Does the application start quickly?         | Yes: 0.5 s on a cold load, 0.2 s when the shell is cached                                       |
-| Is the calculation slow?                    | No: 0.3 s for a whole session with 30 flow readings                                             |
-| Is data entry slow?                         | No: 2.4 s for the 30-row flow table, 32 s for a complete test through the keyboard              |
-| Is the audit history slow with many events? | No: 0.15 s with 25 events, 0.17 s to display the table with 20,000 events                       |
-| What is slow?                               | The PDF export: 25 s for 28 pages, about 0.9 s per page                                         |
-| Is memory a problem?                        | No: 16 MB of JavaScript heap in normal use, 40–48 MB during a PDF export                        |
-| Is the download large?                      | 5.3 MB precached, 2.5 MB gzipped in total; it is downloaded once and then served from the cache |
+| Question                                    | Answer                                                                                                                                                           |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Does the application start quickly?         | Yes: 0.5 s on a cold load, 0.2 s when the shell is cached                                                                                                        |
+| Is the calculation slow?                    | No: 0.3 s for a whole session with 30 flow readings                                                                                                              |
+| Is data entry slow?                         | No: 2.4 s for the 30-row flow table, 32 s for a complete test through the keyboard                                                                               |
+| Is the audit history slow with many events? | No: 0.15 s with 25 events, 0.17 s to display the table with 20,000 events                                                                                        |
+| What is slow?                               | The PDF export: 25 s for 28 pages, about 0.9 s per page                                                                                                          |
+| Is memory a problem?                        | No: 16 MB of JavaScript heap in normal use, 40–48 MB during a PDF export                                                                                         |
+| Is the download large?                      | 5.4 MB precached (3.4 MB of code, 1.4 MB of fonts, 0.6 MB of images); the code is 1.1 MB after compression; it is downloaded once and then served from the cache |
 
 The application is offline-first: the size of the download matters only on the first
 visit of a workstation.
@@ -23,24 +23,25 @@ visit of a workstation.
 
 ### 2.1 Bundles
 
-| Bundle                                        | Raw          | Gzipped    | Loaded                   |
-| --------------------------------------------- | ------------ | ---------- | ------------------------ |
-| `antd` (Ant Design and icons)                 | 1,350 kB     | 424 kB     | at start                 |
-| `index` (application code)                    | 623 kB       | 183 kB     | at start                 |
-| `charts` (ECharts)                            | 567 kB       | 193 kB     | at start                 |
-| `data` (Dexie, Zod)                           | 155 kB       | 45 kB      | at start                 |
-| `i18n` (i18next, dayjs)                       | 55 kB        | 18 kB      | at start                 |
-| `react`                                       | 39 kB        | 14 kB      | at start                 |
-| `dist` (a dependency of the charting library) | 26 kB        | 10 kB      | at start                 |
-| CSS                                           | 59 kB        | 19 kB      | at start                 |
-| `jspdf.es.min`                                | 389 kB       | 128 kB     | on the first PDF export  |
-| `index.es` (dependency of jsPDF)              | 159 kB       | 53 kB      | on the first PDF export  |
-| `html2canvas.esm`                             | 202 kB       | 48 kB      | never (see 2.3)          |
-| `purify.es`                                   | 32 kB        | 12 kB      | never (see 2.3)          |
-| Fonts (Latin, Arabic, 3 families)             | about 1.6 MB | —          | on demand by the browser |
-| **Total**                                     | **5.1 MB**   | **2.5 MB** |                          |
+| Bundle                                        | Raw          | Gzipped                | Loaded                   |
+| --------------------------------------------- | ------------ | ---------------------- | ------------------------ |
+| `antd` (Ant Design and icons)                 | 1,350 kB     | 424 kB                 | at start                 |
+| `index` (application code)                    | 623 kB       | 183 kB                 | at start                 |
+| `charts` (ECharts)                            | 567 kB       | 193 kB                 | at start                 |
+| `data` (Dexie, Zod)                           | 155 kB       | 45 kB                  | at start                 |
+| `i18n` (i18next, dayjs)                       | 55 kB        | 18 kB                  | at start                 |
+| `react`                                       | 39 kB        | 14 kB                  | at start                 |
+| `dist` (a dependency of the charting library) | 26 kB        | 10 kB                  | at start                 |
+| CSS                                           | 59 kB        | 19 kB                  | at start                 |
+| `jspdf.es.min`                                | 389 kB       | 128 kB                 | on the first PDF export  |
+| `index.es` (dependency of jsPDF)              | 159 kB       | 53 kB                  | on the first PDF export  |
+| `html2canvas.esm`                             | 202 kB       | 48 kB                  | never (see 2.3)          |
+| `purify.es`                                   | 32 kB        | 12 kB                  | never (see 2.3)          |
+| Fonts (Latin, Arabic, 3 families)             | about 1.4 MB | —                      | on demand by the browser |
+| **Total**                                     | **5.1 MB**   | **1.1 MB** (code only) |                          |
 
-The sizes are those printed by `npm run build`.
+The sizes are those printed by `npm run build`. The fonts are already compressed,
+so gzip does not reduce them; the 1.1 MB is the JavaScript and the CSS together.
 
 The vendor libraries are separate chunks (`react`, `antd`, `data`, `i18n`, `charts`),
 so a change in the application code does not force the browser to download the
@@ -48,10 +49,10 @@ interface library again.
 
 ### 2.2 Precache of the service worker
 
-The service worker precaches 104 entries (100 files, 5.3 MB): the page, the manifest,
-the icons, every bundle, the stylesheet and the fonts. The PDF library and its
-dependency (548 kB) are part of the precache, so a PDF can be exported without a
-network connection.
+The service worker precaches 104 entries, which are 100 different files (5.4 MB): the
+page, the manifest, the icons, the stylesheet, the fonts and every bundle except the
+two unused files of section 2.3. The PDF library and its dependency (548 kB) are part
+of the precache, so a PDF can be exported without a network connection.
 
 ### 2.3 Files that are emitted but never used
 
@@ -65,7 +66,7 @@ This is recorded as a known limitation, not as a defect.
 
 ### 2.4 What was not done
 
-- No route-level code splitting: every page is in the single `index` bundle (181 kB
+- No route-level code splitting: every page is in the single `index` bundle (183 kB
   gzipped). With an offline-first application that is precached as a whole, the gain
   of splitting is small, and it would complicate the precache.
 - No lazy loading of the charting library: it is used by the data-entry page and the

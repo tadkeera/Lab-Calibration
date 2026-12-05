@@ -171,8 +171,8 @@ the workstation or to the browser profile can alter the underlying storage.
   verified.
 - The production build loads the Ant Design library as a separate cached chunk of about 1.35 MB
   (424 kB gzipped) and the charting library as another chunk of about 567 kB (193 kB gzipped);
-  the application code itself is about 619 kB (181 kB gzipped). The PDF libraries are loaded
-  only when a PDF is exported. The service worker precaches 104 files (about 5.3 MB).
+  the application code itself is about 623 kB (183 kB gzipped). The PDF libraries are loaded
+  only when a PDF is exported. The service worker precaches 100 files (about 5.4 MB).
 
 ### Dependency advisories
 
